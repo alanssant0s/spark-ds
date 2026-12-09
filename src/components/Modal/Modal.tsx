@@ -17,6 +17,8 @@ export type ModalProps = {
   /** `lg`/`xl` for dense operational detail (Legis detail dialog). */
   size?: ModalSize;
   description?: string;
+  /** Chips / status under the title (detail dialogs). */
+  meta?: ReactNode;
 };
 
 const sizeClass: Record<ModalSize, string> = {
@@ -34,6 +36,7 @@ export function Modal({
   className,
   size = "md",
   description,
+  meta,
 }: ModalProps) {
   useBodyScrollLock(open);
 
@@ -49,7 +52,7 @@ export function Modal({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
         type="button"
         aria-label="Fechar"
@@ -59,23 +62,24 @@ export function Modal({
       <div
         role="dialog"
         aria-modal
-        aria-label={title}
+        aria-labelledby="ds-modal-title"
         className={cn(
-          "relative z-[201] flex w-full flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
+          "relative z-50 flex w-full flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
           sizeClass[size],
           className,
         )}
       >
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ds-hairline px-5 py-4">
-          <div className="min-w-0">
-            <Text variant="tagline" className="truncate">
+          <div className="min-w-0 flex-1">
+            <Text id="ds-modal-title" variant="tagline" className="pr-2">
               {title}
             </Text>
             {description ? (
-              <Text variant="caption" tone="muted-48" className="mt-0.5 block truncate">
+              <Text variant="caption" tone="muted-48" className="mt-1 block">
                 {description}
               </Text>
             ) : null}
+            {meta ? <div className="mt-2.5 flex flex-wrap items-center gap-1.5">{meta}</div> : null}
           </div>
           <IconButton label="Fechar modal" onClick={onClose}>
             <CloseGlyph />
@@ -83,7 +87,7 @@ export function Modal({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer ? (
-          <div className="flex shrink-0 justify-end gap-2 border-t border-ds-hairline px-5 py-3">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-ds-hairline bg-ds-canvas-parchment/40 px-5 py-3">
             {footer}
           </div>
         ) : null}

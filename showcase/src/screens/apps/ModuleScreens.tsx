@@ -28,8 +28,12 @@ import {
   MAILS,
   PROJECTS,
   TASKS,
+  TASK_PRIORITY_SORT,
   TASK_STATUS_LABEL,
+  TASK_STATUS_SORT,
   TICKET_COMMENTS,
+  TICKET_PRIORITY_SORT,
+  TICKET_STATUS_SORT,
   TICKETS,
   type ProjectItem,
   type TaskItem,
@@ -139,6 +143,8 @@ export function TasksPage({
       key: "title",
       header: "Task",
       primary: true,
+      sortable: true,
+      sortValue: (row) => row.title,
       render: (row) => (
         <div>
           <Text variant="body-strong">{row.title}</Text>
@@ -155,6 +161,8 @@ export function TasksPage({
     {
       key: "assignee",
       header: "Assignee",
+      sortable: true,
+      sortValue: (row) => row.assignee,
       render: (row) => (
         <div className="flex items-center gap-2">
           <Avatar name={row.assignee} size="sm" />
@@ -165,12 +173,16 @@ export function TasksPage({
     {
       key: "priority",
       header: "Prioridade",
+      sortable: true,
+      sortValue: (row) => TASK_PRIORITY_SORT[row.priority],
       render: (row) => <Badge tone={PRIORITY_TONE[row.priority]}>{row.priority}</Badge>,
     },
     {
       key: "due",
       header: "Prazo",
       align: "right",
+      sortable: true,
+      sortValue: (row) => row.due,
       render: (row) => (
         <Text variant="caption" tone="muted-48">
           {row.due}
@@ -181,6 +193,8 @@ export function TasksPage({
       key: "status",
       header: "Status",
       align: "right",
+      sortable: true,
+      sortValue: (row) => TASK_STATUS_SORT[row.status],
       render: (row) => {
         const tone: BadgeTone =
           row.status === "done" ? "success" : row.status === "doing" ? "primary" : "neutral";
@@ -673,6 +687,8 @@ export function TicketsPage({
       key: "subject",
       header: "Assunto",
       primary: true,
+      sortable: true,
+      sortValue: (row) => row.subject,
       render: (row) => (
         <div>
           <Text variant="body-strong">{row.subject}</Text>
@@ -685,11 +701,15 @@ export function TicketsPage({
     {
       key: "channel",
       header: "Canal",
+      sortable: true,
+      sortValue: (row) => row.channel,
       render: (row) => <Badge tone="neutral">{row.channel}</Badge>,
     },
     {
       key: "priority",
       header: "Prioridade",
+      sortable: true,
+      sortValue: (row) => TICKET_PRIORITY_SORT[row.priority],
       render: (row) => (
         <Badge tone={row.priority === "high" ? "danger" : row.priority === "medium" ? "warning" : "neutral"}>
           {row.priority}
@@ -700,6 +720,8 @@ export function TicketsPage({
       key: "status",
       header: "Status",
       align: "right",
+      sortable: true,
+      sortValue: (row) => TICKET_STATUS_SORT[row.status],
       render: (row) => (
         <Badge tone={row.status === "closed" ? "success" : "primary"}>{row.status}</Badge>
       ),
@@ -835,11 +857,14 @@ export function ProjectsPage({
     [view],
   );
 
+  const projectStatusSort = { active: 0, paused: 1, archived: 2 } as const;
   const columns: TableColumn<ProjectItem>[] = [
     {
       key: "name",
       header: "Projeto",
       primary: true,
+      sortable: true,
+      sortValue: (row) => row.name,
       render: (row) => (
         <div>
           <Text variant="body-strong">{row.name}</Text>
@@ -852,6 +877,8 @@ export function ProjectsPage({
     {
       key: "owner",
       header: "Owner",
+      sortable: true,
+      sortValue: (row) => row.owner,
       render: (row) => (
         <div className="flex items-center gap-2">
           <Avatar name={row.owner} size="sm" />
@@ -862,6 +889,8 @@ export function ProjectsPage({
     {
       key: "status",
       header: "Status",
+      sortable: true,
+      sortValue: (row) => projectStatusSort[row.status],
       render: (row) => (
         <Badge
           tone={
@@ -876,6 +905,8 @@ export function ProjectsPage({
       key: "progress",
       header: "Progresso",
       width: "12rem",
+      sortable: true,
+      sortValue: (row) => row.progress,
       render: (row) => (
         <div className="min-w-40">
           <ProgressBar value={row.progress} label={row.name} />

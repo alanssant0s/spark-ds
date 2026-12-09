@@ -948,7 +948,7 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
       <Section
         id="data"
         title="Data display"
-        subtitle="StatCard com badge de delta, hint, sparkline e densidade compacta para filtros."
+        subtitle="StatCard, Table com ordenação (clique no header · asc → desc → off) e densidade densa."
       >
         <div className="mb-ds-lg grid gap-ds-lg sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
@@ -1042,12 +1042,15 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
         </div>
         <Table
           density="dense"
+          defaultSort={{ key: "name", direction: "asc" }}
           columns={[
             {
               key: "name",
               header: "Registro",
               primary: true,
               sticky: "left",
+              sortable: true,
+              sortValue: (row) => row.name,
               render: (row) => (
                 <div>
                   <Text variant="body-strong">{row.name}</Text>
@@ -1060,6 +1063,9 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             {
               key: "status",
               header: "Status",
+              sortable: true,
+              sortValue: (row) =>
+                row.status === "open" ? 0 : row.status === "progress" ? 1 : 2,
               render: (row) => (
                 <Badge
                   tone={
@@ -1078,6 +1084,8 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             {
               key: "updated",
               header: "Atualizado",
+              sortable: true,
+              sortValue: (row) => row.updatedSort,
               render: (row) => (
                 <Text variant="caption" tone="muted-80">
                   {row.updated}
@@ -1116,30 +1124,17 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             },
           ]}
           rows={[
-            {
-              id: "1",
-              name: "Cadastro de lideranças",
-              owner: "Ana Silva",
-              status: "progress",
-              updated: "Hoje",
-            },
-            {
-              id: "2",
-              name: "Meta de votos — Parnaíba",
-              owner: "João Lima",
-              status: "open",
-              updated: "Ontem",
-            },
-            {
-              id: "3",
-              name: "Agenda de campo",
-              owner: "Maria Costa",
-              status: "done",
-              updated: "2 dias",
-            },
+            { id: "1", name: "Cadastro de lideranças", owner: "Ana Silva", status: "progress", updated: "Hoje", updatedSort: 0 },
+            { id: "2", name: "Meta de votos — Parnaíba", owner: "João Lima", status: "open", updated: "Ontem", updatedSort: 1 },
+            { id: "3", name: "Agenda de campo", owner: "Maria Costa", status: "done", updated: "2 dias", updatedSort: 2 },
+            { id: "4", name: "Cruzamento de urnas", owner: "Pedro Alves", status: "progress", updated: "3 dias", updatedSort: 3 },
+            { id: "5", name: "Indicações — Barras", owner: "Lucia Mendes", status: "open", updated: "4 dias", updatedSort: 4 },
+            { id: "6", name: "Demanda habitação", owner: "Carlos Nunes", status: "done", updated: "1 sem", updatedSort: 7 },
+            { id: "7", name: "Mapeamento de zona", owner: "Beatriz Rocha", status: "open", updated: "Hoje", updatedSort: 0 },
+            { id: "8", name: "Relatório de cobertura", owner: "Diego Martins", status: "progress", updated: "Ontem", updatedSort: 1 },
           ]}
           rowKey={(row) => row.id}
-          footerLabel="3 registros · ações com IconButton"
+          footerLabel="8 registros · clique no header para ordenar"
         />
       </Section>
 

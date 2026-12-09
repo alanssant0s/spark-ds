@@ -118,8 +118,14 @@ function withNavClose(items: AppNavItem[], onClose: () => void): AppNavItem[] {
   }));
 }
 
-function BrandMark({ onLogoClick }: { onLogoClick?: () => void }) {
-  return <BrandLockup onClick={onLogoClick} />;
+function BrandMark({
+  onLogoClick,
+  size = 28,
+}: {
+  onLogoClick?: () => void;
+  size?: number;
+}) {
+  return <BrandLockup size={size} onClick={onLogoClick} />;
 }
 
 function navItemsToDropdown(items: AppNavItem[]): DropdownItem[] {
@@ -366,7 +372,7 @@ function SidebarNav({
           "flex shrink-0",
           collapsed
             ? "flex-col items-center gap-2 px-2 py-3"
-            : "h-14 items-center gap-2 px-3",
+            : "h-14 items-center justify-between gap-2 px-3",
         )}
       >
         {collapsed ? (
@@ -374,7 +380,7 @@ function SidebarNav({
             <button
               type="button"
               onClick={onLogoClick}
-              className="cursor-pointer rounded-ds-md"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md p-0"
               aria-label="Ir para o início"
             >
               <LumenMark width={32} height={32} />
@@ -384,22 +390,22 @@ function SidebarNav({
               onClick={onToggleCollapsed}
               title="Abrir menu"
               aria-label="Abrir menu"
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
             >
               <SidebarExpandGlyph className="size-[18px]" />
             </button>
           </>
         ) : (
           <>
-            <div className="min-w-0 flex-1">
-              <BrandMark onLogoClick={onLogoClick} />
+            <div className="flex h-8 min-w-0 flex-1 items-center">
+              <BrandMark onLogoClick={onLogoClick} size={32} />
             </div>
             <button
               type="button"
               onClick={onToggleCollapsed}
               title="Ocultar menu"
               aria-label="Ocultar menu"
-              className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+              className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center self-center rounded-ds-md bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
             >
               <SidebarCollapseGlyph className="size-[18px]" />
             </button>

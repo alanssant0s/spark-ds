@@ -97,6 +97,8 @@ export type {
   TableColumnAlign,
   TableDensity,
   TableProps,
+  TableSortDirection,
+  TableSortState,
 } from "./components/Table";
 
 export { Modal } from "./components/Modal";

@@ -47,7 +47,7 @@ export function BrandLockup({
   const classes = cn(
     "inline-flex min-w-0 items-center gap-2.5",
     onClick &&
-      "cursor-pointer rounded-ds-md text-inherit transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary-focus",
+      "cursor-pointer rounded-ds-md p-0 text-inherit transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary-focus",
     className,
   );
 

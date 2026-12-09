@@ -4,4 +4,6 @@ export type {
   TableColumnAlign,
   TableDensity,
   TableProps,
+  TableSortDirection,
+  TableSortState,
 } from "./Table";

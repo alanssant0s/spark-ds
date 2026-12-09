@@ -512,6 +512,8 @@ export function FilesPage() {
       header: "Nome",
       primary: true,
       sticky: "left",
+      sortable: true,
+      sortValue: (row) => row.name,
       render: (row) => (
         <div className="flex min-w-0 items-center gap-3">
           <FileKindTile kind={row.kind} />
@@ -535,6 +537,8 @@ export function FilesPage() {
       key: "kind",
       header: "Tipo",
       className: "hidden md:table-cell",
+      sortable: true,
+      sortValue: (row) => KIND_LABEL[row.kind],
       render: (row) => (
         <Text variant="caption" tone="muted-80">
           {KIND_LABEL[row.kind]}
@@ -545,6 +549,8 @@ export function FilesPage() {
       key: "owner",
       header: "Responsável",
       className: "hidden lg:table-cell",
+      sortable: true,
+      sortValue: (row) => row.owner,
       render: (row) => (
         <Text variant="caption" tone="muted-80">
           {row.owner}
@@ -555,6 +561,8 @@ export function FilesPage() {
       key: "updated",
       header: "Atualizado",
       className: "hidden sm:table-cell",
+      sortable: true,
+      sortValue: (row) => row.updatedAt,
       render: (row) => (
         <Text variant="caption" tone="muted-80">
           {row.updatedAt}
@@ -565,6 +573,9 @@ export function FilesPage() {
       key: "size",
       header: "Tamanho",
       align: "right",
+      sortable: true,
+      sortValue: (row) =>
+        row.kind === "folder" ? row.itemCount ?? 0 : row.size,
       render: (row) => (
         <Text variant="caption" tone="muted-80">
           {row.kind === "folder" ? `${row.itemCount ?? 0} itens` : row.size}

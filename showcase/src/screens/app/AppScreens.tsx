@@ -39,6 +39,7 @@ import {
 import {
   ACTIVITY,
   INVOICES,
+  RECORD_STATUS_SORT,
   RECORDS,
   TEAM,
   type Invoice,
@@ -211,6 +212,127 @@ type RecordRowHandlers = {
   onEdit: (row: RecordItem) => void;
 };
 
+type RecordTimelineItem = {
+  id: string;
+  author: string;
+  body: string;
+  time: string;
+};
+
+function recordTimeline(record: RecordItem): RecordTimelineItem[] {
+  return [
+    {
+      id: `${record.id}-1`,
+      author: record.owner,
+      body: `Atualizou o status para “${statusLabel[record.status]}”.`,
+      time: record.updatedAt,
+    },
+    {
+      id: `${record.id}-2`,
+      author: "Ana Silva",
+      body: `Vinculou o município ${record.municipality} ao registro.`,
+      time: "2 dias",
+    },
+    {
+      id: `${record.id}-3`,
+      author: "Sistema",
+      body: `Registro ${record.id.toUpperCase()} criado no workspace.`,
+      time: "1 sem",
+    },
+  ];
+}
+
+function RecordFact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-ds-md border border-ds-hairline bg-ds-surface-pearl/50 px-3.5 py-3">
+      <Text
+        variant="fine-print"
+        tone="muted-48"
+        className="mb-1.5 block tracking-[0.1em] uppercase"
+      >
+        {label}
+      </Text>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+function RecordViewBody({ record }: { record: RecordItem }) {
+  const timeline = recordTimeline(record);
+
+  return (
+    <div className="space-y-5">
+      <p className="font-ds-text text-[15px] leading-relaxed text-ds-ink-muted-80">
+        Operação em {record.municipality}. Responsável atual{" "}
+        <span className="font-medium text-ds-ink">{record.owner}</span>. Use o
+        histórico abaixo para auditar as últimas mudanças neste registro.
+      </p>
+
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        <RecordFact label="Município">
+          <Text variant="caption-strong">{record.municipality}</Text>
+        </RecordFact>
+        <RecordFact label="Responsável">
+          <div className="flex items-center gap-2">
+            <Avatar name={record.owner} size="sm" />
+            <Text variant="caption-strong">{record.owner}</Text>
+          </div>
+        </RecordFact>
+        <RecordFact label="Atualizado">
+          <Text variant="caption-strong">{record.updatedAt}</Text>
+        </RecordFact>
+        <RecordFact label="Identificador">
+          <Text variant="caption-strong" className="font-mono tracking-tight">
+            {record.id.toUpperCase()}
+          </Text>
+        </RecordFact>
+      </div>
+
+      <div>
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <Text
+            variant="fine-print"
+            tone="muted-48"
+            className="tracking-[0.1em] uppercase"
+          >
+            Histórico recente
+          </Text>
+          <Text variant="fine-print" tone="muted-48">
+            {timeline.length} eventos
+          </Text>
+        </div>
+        <ul className="divide-y divide-ds-hairline overflow-hidden rounded-ds-md border border-ds-hairline">
+          {timeline.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start gap-3 bg-ds-canvas px-3.5 py-3"
+            >
+              <Avatar name={item.author} size="sm" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <Text variant="caption-strong">{item.author}</Text>
+                  <Text variant="fine-print" tone="muted-48">
+                    {item.time}
+                  </Text>
+                </div>
+                <Text variant="caption" tone="muted-80" className="mt-0.5 block">
+                  {item.body}
+                </Text>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function recordColumns(handlers: RecordRowHandlers): TableColumn<RecordItem>[] {
   return [
     {
@@ -218,6 +340,8 @@ function recordColumns(handlers: RecordRowHandlers): TableColumn<RecordItem>[] {
       header: "Registro",
       primary: true,
       width: "28%",
+      sortable: true,
+      sortValue: (row) => row.title,
       render: (row) => (
         <button
           type="button"
@@ -240,6 +364,8 @@ function recordColumns(handlers: RecordRowHandlers): TableColumn<RecordItem>[] {
       key: "owner",
       header: "Responsável",
       width: "22%",
+      sortable: true,
+      sortValue: (row) => row.owner,
       render: (row) => (
         <div className="flex items-center gap-2">
           <Avatar name={row.owner} size="sm" />
@@ -251,6 +377,8 @@ function recordColumns(handlers: RecordRowHandlers): TableColumn<RecordItem>[] {
       key: "status",
       header: "Status",
       width: "16%",
+      sortable: true,
+      sortValue: (row) => RECORD_STATUS_SORT[row.status],
       render: (row) => (
         <Badge size="dense" tone={statusTone[row.status]}>
           {statusLabel[row.status]}
@@ -261,6 +389,8 @@ function recordColumns(handlers: RecordRowHandlers): TableColumn<RecordItem>[] {
       key: "updated",
       header: "Atualizado",
       width: "14%",
+      sortable: true,
+      sortValue: (row) => row.updatedSort,
       render: (row) => (
         <Text variant="fine-print" tone="muted-48">
           {row.updatedAt}
@@ -349,7 +479,7 @@ function MoreGlyph() {
 
 type RecordModalMode = "view" | "edit" | "create" | null;
 
-export function RecordsListPage(_props: Props) {
+export function RecordsListPage({ onNavigate }: Props) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | RecordItem["status"]>("all");
   const [page, setPage] = useState(1);
@@ -360,7 +490,7 @@ export function RecordsListPage(_props: Props) {
   const [formError, setFormError] = useState("");
   const [toast, setToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-  const pageSize = 6;
+  const pageSize = 8;
 
   const counts = useMemo(() => {
     return {
@@ -552,6 +682,7 @@ export function RecordsListPage(_props: Props) {
 
       <Table
         density="dense"
+        defaultSort={{ key: "updated", direction: "asc" }}
         columns={recordColumns(rowHandlers)}
         rows={rows}
         rowKey={(row) => row.id}
@@ -577,13 +708,38 @@ export function RecordsListPage(_props: Props) {
         title={activeRecord?.title ?? "Registro"}
         description={
           activeRecord
-            ? `${activeRecord.municipality} · ${activeRecord.owner}`
+            ? `${activeRecord.municipality} · atualizado ${activeRecord.updatedAt.toLowerCase()}`
             : undefined
+        }
+        meta={
+          activeRecord ? (
+            <>
+              <Badge size="dense" tone={statusTone[activeRecord.status]}>
+                {statusLabel[activeRecord.status]}
+              </Badge>
+              <Badge size="dense" tone="neutral">
+                {activeRecord.id.toUpperCase()}
+              </Badge>
+              <Badge size="dense" tone="neutral">
+                {activeRecord.municipality}
+              </Badge>
+            </>
+          ) : null
         }
         footer={
           <>
             <Button size="sm" variant="pearl" onClick={closeModal}>
               Fechar
+            </Button>
+            <Button
+              size="sm"
+              variant="pearl"
+              onClick={() => {
+                closeModal();
+                onNavigate("record-detail");
+              }}
+            >
+              Abrir página
             </Button>
             <Button
               size="sm"
@@ -597,51 +753,7 @@ export function RecordsListPage(_props: Props) {
           </>
         }
       >
-        {activeRecord ? (
-          <div className="space-y-4">
-            <Badge size="dense" tone={statusTone[activeRecord.status]}>
-              {statusLabel[activeRecord.status]}
-            </Badge>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <Text variant="fine-print" tone="muted-48" className="mb-1 block uppercase tracking-[0.08em]">
-                  Município
-                </Text>
-                <Text variant="caption-strong">{activeRecord.municipality}</Text>
-              </div>
-              <div>
-                <Text variant="fine-print" tone="muted-48" className="mb-1 block uppercase tracking-[0.08em]">
-                  Responsável
-                </Text>
-                <Text variant="caption-strong">{activeRecord.owner}</Text>
-              </div>
-              <div>
-                <Text variant="fine-print" tone="muted-48" className="mb-1 block uppercase tracking-[0.08em]">
-                  Atualizado
-                </Text>
-                <Text variant="caption-strong">{activeRecord.updatedAt}</Text>
-              </div>
-              <div>
-                <Text variant="fine-print" tone="muted-48" className="mb-1 block uppercase tracking-[0.08em]">
-                  ID
-                </Text>
-                <Text variant="caption-strong">{activeRecord.id}</Text>
-              </div>
-            </div>
-            <div>
-              <Text variant="fine-print" tone="muted-48" className="mb-2 block uppercase tracking-[0.08em]">
-                Histórico recente
-              </Text>
-              <div className="space-y-2">
-                {ACTIVITY.slice(0, 3).map((item) => (
-                  <Text key={item} variant="caption" tone="muted-80" className="block">
-                    {item}
-                  </Text>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : null}
+        {activeRecord ? <RecordViewBody record={activeRecord} /> : null}
       </Modal>
 
       <Modal
@@ -945,6 +1057,8 @@ export function TeamPage() {
       key: "name",
       header: "Membro",
       primary: true,
+      sortable: true,
+      sortValue: (row) => row.name,
       render: (row) => (
         <div className="flex items-center gap-3">
           <Avatar name={row.name} size="sm" />
@@ -961,6 +1075,8 @@ export function TeamPage() {
       key: "role",
       header: "Papel",
       align: "right",
+      sortable: true,
+      sortValue: (row) => row.role,
       render: (row) => <Badge>{row.role}</Badge>,
     },
   ];
@@ -1017,16 +1133,21 @@ export function TeamPage() {
 }
 
 export function BillingPage() {
+  const invoiceStatusSort = { paid: 0, pending: 1, overdue: 2 } as const;
   const columns: TableColumn<Invoice>[] = [
     {
       key: "number",
       header: "Fatura",
       primary: true,
+      sortable: true,
+      sortValue: (row) => row.number,
       render: (row) => <Text variant="body-strong">{row.number}</Text>,
     },
     {
       key: "date",
       header: "Data",
+      sortable: true,
+      sortValue: (row) => row.dateSort,
       render: (row) => (
         <Text variant="body" tone="muted-80">
           {row.date}
@@ -1037,12 +1158,16 @@ export function BillingPage() {
       key: "amount",
       header: "Valor",
       align: "right",
+      sortable: true,
+      sortValue: (row) => row.amountValue,
       render: (row) => <Text variant="body-strong">{row.amount}</Text>,
     },
     {
       key: "status",
       header: "Status",
       align: "right",
+      sortable: true,
+      sortValue: (row) => invoiceStatusSort[row.status],
       render: (row) => (
         <Badge
           tone={

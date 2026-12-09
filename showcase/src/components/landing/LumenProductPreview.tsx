@@ -1,4 +1,4 @@
-import { BrandLockup, Text } from "@innova/design-system";
+import { BrandLockup, Text } from "@innova/lumen-ds";
 
 /** Mock do shell Lumen — âncora visual do hero. */
 export function LumenProductPreview() {

@@ -11,8 +11,8 @@
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
-      "@innova/design-system": ["../src"],
-      "@innova/design-system/*": ["../src/*"]
+      "@innova/lumen-ds": ["../src"],
+      "@innova/lumen-ds/*": ["../src/*"]
     }
   },
   "include": ["src", "../src"]

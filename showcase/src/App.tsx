@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { AppShell } from "@innova/design-system";
+import { AppShell } from "@innova/lumen-ds";
 import type { Area, ScreenId } from "./navigation/types";
 import {
   APP_SHELL_SCREENS,

@@ -1,4 +1,4 @@
-import { MoonGlyph, SunGlyph, type DsTheme } from "@innova/design-system";
+import { MoonGlyph, SunGlyph, type DsTheme } from "@innova/lumen-ds";
 
 const THEME_LABEL: Record<DsTheme, string> = {
   light: "Claro",

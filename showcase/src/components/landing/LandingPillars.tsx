@@ -1,4 +1,4 @@
-import { Text } from "@innova/design-system";
+import { Text } from "@innova/lumen-ds";
 
 const PILLARS = [
   {

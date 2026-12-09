@@ -1,4 +1,4 @@
-import { Button, Link, ProductTile, Text } from "@innova/design-system";
+import { Button, Link, ProductTile, Text } from "@innova/lumen-ds";
 
 type LandingClosingProps = {
   onOpenComponents?: () => void;

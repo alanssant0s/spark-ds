@@ -1,4 +1,4 @@
-import { LumenLogo } from "@innova/design-system";
+import { LumenLogo } from "@innova/lumen-ds";
 import {
   defaultScreenForArea,
   SHOWCASE_AREAS,

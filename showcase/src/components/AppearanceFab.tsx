@@ -13,7 +13,7 @@ import {
   type DsBrand,
   type DsNavLayout,
   type DsTheme,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 
 const THEME_ICONS: Record<DsTheme, ReactNode> = {
   light: <SunGlyph className="size-5" />,

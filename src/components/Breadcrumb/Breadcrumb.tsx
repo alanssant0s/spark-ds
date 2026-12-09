@@ -4,6 +4,7 @@ import { Text } from "../Text";
 
 export type BreadcrumbItem = {
   label: string;
+  href?: string;
   onClick?: () => void;
 };
 
@@ -17,6 +18,8 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
     <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-2", className)}>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
+        const interactive = !isLast && (item.onClick || item.href);
+
         return (
           <Fragment key={`${item.label}-${index}`}>
             {index > 0 ? (
@@ -24,10 +27,17 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
                 /
               </Text>
             ) : null}
-            {isLast || !item.onClick ? (
+            {!interactive ? (
               <Text variant="fine-print" tone={isLast ? "ink" : "muted-48"} as="span">
                 {item.label}
               </Text>
+            ) : item.href ? (
+              <a
+                href={item.href}
+                className="cursor-pointer font-ds-text text-ds-fine-print tracking-[-0.12px] text-ds-primary transition-opacity hover:opacity-80"
+              >
+                {item.label}
+              </a>
             ) : (
               <button
                 type="button"

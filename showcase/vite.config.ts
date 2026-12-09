@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {
-      "@innova/design-system": path.resolve(__dirname, "../src"),
+      "@innova/lumen-ds": path.resolve(__dirname, "../src"),
       "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
       react: path.resolve(__dirname, "node_modules/react"),
     },

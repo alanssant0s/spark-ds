@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button } from "@innova/design-system";
+import { Button } from "@innova/lumen-ds";
 import {
   MarketingNav,
   marketingNavLinkClass,

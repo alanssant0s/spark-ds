@@ -46,8 +46,17 @@ export type { TextAreaProps } from "./components/TextArea";
 export { Select } from "./components/Select";
 export type { SelectOption, SelectProps } from "./components/Select";
 
+export { Autocomplete } from "./components/Autocomplete";
+export type {
+  AutocompleteOption,
+  AutocompleteProps,
+} from "./components/Autocomplete";
+
 export { Checkbox } from "./components/Checkbox";
 export type { CheckboxProps } from "./components/Checkbox";
+
+export { Radio, RadioGroup } from "./components/Radio";
+export type { RadioGroupProps, RadioProps } from "./components/Radio";
 
 export { Switch } from "./components/Switch";
 export type { SwitchProps } from "./components/Switch";
@@ -103,6 +112,12 @@ export type {
 
 export { Modal } from "./components/Modal";
 export type { ModalProps, ModalSize } from "./components/Modal";
+
+export { Drawer } from "./components/Drawer";
+export type { DrawerProps, DrawerSide, DrawerSize } from "./components/Drawer";
+
+export { Tooltip } from "./components/Tooltip";
+export type { TooltipProps, TooltipSide } from "./components/Tooltip";
 
 export { ConfirmDialog } from "./components/ConfirmDialog";
 export type { ConfirmDialogProps } from "./components/ConfirmDialog";

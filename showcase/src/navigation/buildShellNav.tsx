@@ -22,7 +22,7 @@ import {
   Tray,
   UsersThree,
 } from "@phosphor-icons/react";
-import type { AppNavItem } from "@innova/design-system";
+import type { AppNavItem } from "@innova/lumen-ds";
 import type { ScreenId } from "./types";
 
 const TASK_SCREENS = new Set<ScreenId>(["tasks", "tasks-board", "tasks-list"]);

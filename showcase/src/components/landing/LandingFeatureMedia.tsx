@@ -1,4 +1,4 @@
-import { LumenMark, Text } from "@innova/design-system";
+import { LumenMark, Text } from "@innova/lumen-ds";
 
 export function ThemesMedia() {
   const brands = ["Apple", "Cursor", "Linear", "Notion"];

@@ -1,4 +1,4 @@
-import { ProductTile } from "@innova/design-system";
+import { ProductTile } from "@innova/lumen-ds";
 import {
   AccentMedia,
   DensityMedia,

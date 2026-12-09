@@ -21,7 +21,7 @@ import {
   Toast,
   type BadgeTone,
   type TableColumn,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import {
   CALENDAR_EVENTS,
   CHATS,

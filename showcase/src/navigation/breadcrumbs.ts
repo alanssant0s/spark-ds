@@ -1,4 +1,4 @@
-import type { BreadcrumbItem } from "@innova/design-system";
+import type { BreadcrumbItem } from "@innova/lumen-ds";
 import type { Navigate, ScreenId } from "./types";
 
 type CrumbDef = { label: string; screen?: ScreenId };

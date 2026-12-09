@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BrandLockup } from "@innova/design-system";
+import { BrandLockup } from "@innova/lumen-ds";
 
 type MarketingNavProps = {
   surface?: "parchment" | "canvas";

@@ -17,7 +17,7 @@ import {
   Toast,
   type DropdownItem,
   type TableColumn,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import {
   FILES,
   FILES_STORAGE,

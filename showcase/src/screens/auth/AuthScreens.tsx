@@ -8,7 +8,7 @@ import {
   Text,
   TextField,
   Toast,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import type { Navigate } from "../../navigation/types";
 
 type AuthProps = { onNavigate: Navigate };

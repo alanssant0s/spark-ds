@@ -5,7 +5,7 @@ import { Text } from "../Text";
 import { Sparkline } from "../Sparkline";
 
 export type StatCardProps = {
-  label: string;
+  label: ReactNode;
   value: string;
   delta?: string;
   deltaTone?: "up" | "down" | "neutral";

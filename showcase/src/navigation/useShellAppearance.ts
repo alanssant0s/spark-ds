@@ -8,7 +8,7 @@ import {
   type DsBrand,
   type DsNavLayout,
   type DsTheme,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 
 const STORAGE_KEY = "innova-ds-shell-appearance";
 

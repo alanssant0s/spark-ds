@@ -4,7 +4,7 @@ import { Text } from "../Text";
 
 export type EmptyStateProps = {
   title: string;
-  description?: string;
+  description?: ReactNode;
   action?: ReactNode;
   icon?: ReactNode;
   className?: string;

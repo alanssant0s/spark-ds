@@ -6,7 +6,7 @@ import {
   SearchInput,
   StoreCard,
   Text,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import {
   MarketingNav,
   marketingNavLinkActiveClass,

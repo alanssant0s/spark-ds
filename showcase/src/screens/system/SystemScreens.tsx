@@ -5,7 +5,7 @@ import {
   LumenMark,
   Skeleton,
   Text,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import type { Navigate } from "../../navigation/types";
 
 type Props = { onNavigate: Navigate };

@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import {
   Alert,
+  Autocomplete,
   Avatar,
   Badge,
   Banner,
@@ -20,6 +21,7 @@ import {
   CommandSearch,
   ConfirmDialog,
   ContentCard,
+  Drawer,
   DropdownMenu,
   EmptyState,
   FilterChip,
@@ -32,6 +34,8 @@ import {
   Pagination,
   ProductTile,
   ProgressBar,
+  Radio,
+  RadioGroup,
   SearchInput,
   Select,
   Skeleton,
@@ -48,12 +52,13 @@ import {
   TextArea,
   TextField,
   Toast,
+  Tooltip,
   type ButtonVariant,
   type CommandSearchItem,
   type DropdownItem,
   type TextTone,
   type TextVariant,
-} from "@innova/design-system";
+} from "@innova/lumen-ds";
 import {
   MarketingNav,
   marketingNavLinkClass,
@@ -167,7 +172,10 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
     "success",
   );
   const [modalOpen, setModalOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [plan, setPlan] = useState("pro");
+  const [city, setCity] = useState("sp");
   const [alertDismissed, setAlertDismissed] = useState(false);
   const [demoTab, setDemoTab] = useState("conta");
   const [page, setPage] = useState(1);
@@ -488,6 +496,29 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
                 placeholder="Contexto opcional"
                 rows={3}
               />
+              <Autocomplete
+                label="Cidade"
+                options={[
+                  { value: "sp", label: "São Paulo" },
+                  { value: "rj", label: "Rio de Janeiro" },
+                  { value: "bh", label: "Belo Horizonte" },
+                  { value: "poa", label: "Porto Alegre" },
+                ]}
+                value={city}
+                onValueChange={setCity}
+                placeholder="Buscar cidade"
+              />
+              <RadioGroup
+                name="plan"
+                label="Plano"
+                value={plan}
+                onValueChange={setPlan}
+                direction="horizontal"
+              >
+                <Radio value="free" label="Free" />
+                <Radio value="pro" label="Pro" />
+                <Radio value="enterprise" label="Enterprise" />
+              </RadioGroup>
               <Checkbox
                 label="Aceito os termos de uso"
                 checked={terms}
@@ -776,18 +807,38 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
       <Section
         id="overlay"
         title="Overlay"
-        subtitle="Modal, ConfirmDialog, DropdownMenu e NotificationsMenu — todos em portal."
+        subtitle="Modal, Drawer, ConfirmDialog, Tooltip, DropdownMenu e NotificationsMenu — portal."
       >
         <div className="grid gap-ds-lg lg:grid-cols-2">
-          <Panel title="Modal & confirm">
+          <Panel title="Modal, drawer & confirm">
             <div className="flex flex-wrap gap-2">
               <Button variant="primary" onClick={() => setModalOpen(true)}>
                 Abrir modal
               </Button>
-              <Button variant="pearl" onClick={() => setConfirmOpen(true)}>
-                Confirmar exclusão
+              <Button variant="pearl" onClick={() => setDrawerOpen(true)}>
+                Abrir drawer
               </Button>
+              <Tooltip content="Exclui o registro (com confirmação).">
+                <Button variant="pearl" onClick={() => setConfirmOpen(true)}>
+                  Confirmar exclusão
+                </Button>
+              </Tooltip>
             </div>
+            <Drawer
+              open={drawerOpen}
+              onClose={() => setDrawerOpen(false)}
+              title="Detalhe lateral"
+              description="Painel para filtros ou inspeção rápida."
+              footer={
+                <Button variant="primary" onClick={() => setDrawerOpen(false)}>
+                  Fechar
+                </Button>
+              }
+            >
+              <Text variant="body" tone="muted-80">
+                Conteúdo do drawer — útil para filtros densos sem sair da lista.
+              </Text>
+            </Drawer>
             <Modal
               open={modalOpen}
               onClose={() => setModalOpen(false)}

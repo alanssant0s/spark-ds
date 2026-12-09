@@ -1,4 +1,4 @@
-# @innova/design-system
+# @innova/lumen-ds
 
 Design System da Innova baseado no catálogo **Apple** do [getdesign.md](https://getdesign.md/apple/design-md).
 
@@ -15,13 +15,13 @@ Design System da Innova baseado no catálogo **Apple** do [getdesign.md](https:/
 
 ```css
 @import "tailwindcss";
-@import "@innova/design-system/tokens";
+@import "@innova/lumen-ds/tokens";
 ```
 
 3. Importe componentes:
 
 ```tsx
-import { Button, ProductTile, Text } from "@innova/design-system";
+import { Button, ProductTile, Text } from "@innova/lumen-ds";
 
 export function Hero() {
   return (

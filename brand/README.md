@@ -9,4 +9,4 @@ Logo do design system **Lumen** — lente / abertura com setor iluminado.
 | `lumen-logo.svg` | Mark + wordmark (fundo escuro) |
 | `lumen-logo-light.svg` | Mark + wordmark (fundos claros) |
 
-No React: `LumenMark` e `LumenLogo` em `@innova/design-system`.
+No React: `LumenMark` e `LumenLogo` em `@innova/lumen-ds`.

@@ -1,4 +1,4 @@
-import { BrandLockup, Button, Text } from "@innova/design-system";
+import { BrandLockup, Button, Text } from "@innova/lumen-ds";
 import { LumenProductPreview } from "./LumenProductPreview";
 
 type LandingHeroProps = {

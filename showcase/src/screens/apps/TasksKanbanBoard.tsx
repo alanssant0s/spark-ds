@@ -1,5 +1,5 @@
 import { useState, type DragEvent } from "react";
-import { Avatar, Badge, Text, type BadgeTone } from "@innova/design-system";
+import { Avatar, Badge, Text, type BadgeTone } from "@innova/lumen-ds";
 import { TASK_STATUS_LABEL, type TaskItem } from "../../data/mock";
 
 const PRIORITY_TONE: Record<TaskItem["priority"], BadgeTone> = {

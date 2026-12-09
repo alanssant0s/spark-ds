@@ -44,6 +44,13 @@ export type AppShellProps = {
   title?: string;
   navItems: AppNavItem[];
   userName?: string;
+  /**
+   * Logo do produto (substitui o BrandLockup Lumen).
+   * Use no consumer (ex.: AdSpark) para não herdar a marca do DS.
+   */
+  logo?: ReactNode;
+  /** Versão compacta da logo (sidebar colapsada). Default: `logo`. */
+  collapsedLogo?: ReactNode;
   /** Clique na logo → home da aplicação. */
   onLogoClick?: () => void;
   onLogout?: () => void;
@@ -55,6 +62,8 @@ export type AppShellProps = {
   /** Extra command-palette entries beyond the nav tree. */
   searchItems?: CommandSearchItem[];
   searchPlaceholder?: string;
+  /** Conteúdo à esquerda da busca (ex.: toolbar da página). */
+  topbarStart?: ReactNode;
   topbarExtra?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -66,6 +75,8 @@ export type AppShellProps = {
   brand?: DsBrand;
   /** Sidebar colapsada (ícones + popout). Só layout vertical. */
   defaultSidebarCollapsed?: boolean;
+  /** Card “Plano Pro” no rodapé da sidebar (showcase). Default: false. */
+  showPlanCard?: boolean;
 };
 
 function flattenNavForSearch(
@@ -119,12 +130,30 @@ function withNavClose(items: AppNavItem[], onClose: () => void): AppNavItem[] {
 }
 
 function BrandMark({
+  logo,
   onLogoClick,
   size = 28,
 }: {
+  logo?: ReactNode;
   onLogoClick?: () => void;
   size?: number;
 }) {
+  if (logo) {
+    if (onLogoClick) {
+      return (
+        <button
+          type="button"
+          onClick={onLogoClick}
+          className="inline-flex cursor-pointer items-center rounded-ds-md border-0 bg-transparent p-0 text-inherit transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary-focus"
+          aria-label="Ir para o início"
+        >
+          {logo}
+        </button>
+      );
+    }
+    return <span className="inline-flex items-center">{logo}</span>;
+  }
+
   return <BrandLockup size={size} onClick={onLogoClick} />;
 }
 
@@ -166,10 +195,10 @@ function NavLeaf({
         title={item.label}
         aria-label={item.label}
         className={cn(
-          "group mx-auto flex size-10 cursor-pointer items-center justify-center rounded-ds-md transition-colors",
+          "group mx-auto flex size-10 cursor-pointer items-center justify-center rounded-ds-md border-0 transition-colors",
           item.active
             ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
-            : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+            : "bg-transparent text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
         )}
       >
         <span className="inline-flex size-5 items-center justify-center" aria-hidden>
@@ -186,7 +215,7 @@ function NavLeaf({
       type="button"
       onClick={item.onSelect}
       className={cn(
-        "group flex cursor-pointer items-center text-left transition-all duration-200",
+        "group flex cursor-pointer items-center border-0 text-left transition-all duration-200",
         compact
           ? "inline-flex w-auto shrink-0 gap-2 rounded-ds-pill px-3.5 py-2"
           : cn("w-full gap-3 rounded-ds-md px-3 py-2.5", nested && "pl-10"),
@@ -196,7 +225,7 @@ function NavLeaf({
               !compact &&
                 "shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ds-primary)_22%,transparent)]",
             )
-          : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+          : "bg-transparent text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
       )}
     >
       {item.icon ? (
@@ -235,10 +264,10 @@ function NavBranch({ item }: { item: AppNavItem }) {
           item.onSelect?.();
         }}
         className={cn(
-          "group flex w-full cursor-pointer items-center gap-3 rounded-ds-md px-3 py-2.5 text-left transition-all duration-200",
+          "group flex w-full cursor-pointer items-center gap-3 rounded-ds-md border-0 px-3 py-2.5 text-left transition-all duration-200",
           childActive && !item.children?.some((c) => c.active)
             ? "bg-ds-surface-pearl text-ds-ink"
-            : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+            : "bg-transparent text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
         )}
         aria-expanded={open}
       >
@@ -283,10 +312,10 @@ function NavCollapsedBranch({ item }: { item: AppNavItem }) {
           aria-label={item.label}
           aria-haspopup="menu"
           className={cn(
-            "flex size-10 cursor-pointer items-center justify-center rounded-ds-md transition-colors",
+            "flex size-10 cursor-pointer items-center justify-center rounded-ds-md border-0 transition-colors",
             active
               ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
-              : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+              : "bg-transparent text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
           )}
         >
           <span className="inline-flex size-5 items-center justify-center" aria-hidden>
@@ -354,13 +383,17 @@ function NavItem({
 
 function SidebarNav({
   sections,
-  showPlanCard = true,
+  showPlanCard = false,
+  logo,
+  collapsedLogo,
   onLogoClick,
   collapsed,
   onToggleCollapsed,
 }: {
   sections: Record<string, AppNavItem[]>;
   showPlanCard?: boolean;
+  logo?: ReactNode;
+  collapsedLogo?: ReactNode;
   onLogoClick?: () => void;
   collapsed: boolean;
   onToggleCollapsed: () => void;
@@ -380,17 +413,17 @@ function SidebarNav({
             <button
               type="button"
               onClick={onLogoClick}
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md p-0"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md border-0 bg-transparent p-0"
               aria-label="Ir para o início"
             >
-              <LumenMark width={32} height={32} />
+              {collapsedLogo ?? logo ?? <LumenMark width={32} height={32} />}
             </button>
             <button
               type="button"
               onClick={onToggleCollapsed}
               title="Abrir menu"
               aria-label="Abrir menu"
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md border-0 bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
             >
               <SidebarExpandGlyph className="size-[18px]" />
             </button>
@@ -398,14 +431,14 @@ function SidebarNav({
         ) : (
           <>
             <div className="flex h-8 min-w-0 flex-1 items-center">
-              <BrandMark onLogoClick={onLogoClick} size={32} />
+              <BrandMark logo={logo} onLogoClick={onLogoClick} size={32} />
             </div>
             <button
               type="button"
               onClick={onToggleCollapsed}
               title="Ocultar menu"
               aria-label="Ocultar menu"
-              className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center self-center rounded-ds-md bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+              className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center self-center rounded-ds-md border-0 bg-ds-surface-pearl p-0 text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
             >
               <SidebarCollapseGlyph className="size-[18px]" />
             </button>
@@ -458,6 +491,8 @@ function MobileNavDrawer({
   onClose,
   sections,
   stickyTopOffsetPx,
+  logo,
+  showPlanCard: _showPlanCard = false,
   onLogoClick,
   accentStyle,
 }: {
@@ -465,9 +500,12 @@ function MobileNavDrawer({
   onClose: () => void;
   sections: Record<string, AppNavItem[]>;
   stickyTopOffsetPx: number;
+  logo?: ReactNode;
+  showPlanCard?: boolean;
   onLogoClick?: () => void;
   accentStyle?: { backgroundColor: string; backgroundImage: string };
 }) {
+  void _showPlanCard;
   useBodyScrollLock(open);
 
   useEffect(() => {
@@ -506,6 +544,7 @@ function MobileNavDrawer({
       >
         <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-ds-hairline px-4">
           <BrandMark
+            logo={logo}
             onLogoClick={
               onLogoClick
                 ? () => {
@@ -564,6 +603,8 @@ export function AppShell({
   title: _title = "Lumen DS",
   navItems,
   userName = "Ana Silva",
+  logo,
+  collapsedLogo,
   onLogoClick,
   onLogout,
   onOpenProfile,
@@ -572,7 +613,8 @@ export function AppShell({
   notifications = [],
   breadcrumb,
   searchItems = [],
-  searchPlaceholder = "Buscar no Lumen…",
+  searchPlaceholder = "Buscar…",
+  topbarStart,
   topbarExtra,
   children,
   className,
@@ -582,6 +624,7 @@ export function AppShell({
   navLayout = "vertical",
   brand = "apple",
   defaultSidebarCollapsed = false,
+  showPlanCard = false,
 }: AppShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
@@ -688,7 +731,7 @@ export function AppShell({
     <button
       type="button"
       onClick={() => setMobileNavOpen(true)}
-      className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-ds-md text-ds-ink transition-colors hover:bg-ds-surface-pearl md:hidden"
+      className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-ds-md border-0 bg-transparent text-ds-ink transition-colors hover:bg-ds-surface-pearl md:hidden"
       aria-label="Abrir menu"
       aria-expanded={mobileNavOpen}
       aria-controls="ds-mobile-nav"
@@ -762,6 +805,9 @@ export function AppShell({
           >
             <SidebarNav
               sections={sections}
+              logo={logo}
+              collapsedLogo={collapsedLogo}
+              showPlanCard={showPlanCard}
               onLogoClick={onLogoClick}
               collapsed={sidebarCollapsed}
               onToggleCollapsed={toggleSidebarCollapsed}
@@ -791,7 +837,7 @@ export function AppShell({
           >
             {isHorizontalSingle ? (
               <>
-                <BrandMark onLogoClick={onLogoClick} />
+                <BrandMark logo={logo} onLogoClick={onLogoClick} />
                 <nav
                   className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] md:gap-2.5 [&::-webkit-scrollbar]:hidden"
                   aria-label="Navegação principal"
@@ -812,7 +858,7 @@ export function AppShell({
             ) : isTopNav ? (
               <>
                 <div className="flex h-14 items-center gap-3 px-4 md:gap-4 md:px-6">
-                  <BrandMark onLogoClick={onLogoClick} />
+                  <BrandMark logo={logo} onLogoClick={onLogoClick} />
                   <div className="hidden min-w-0 flex-1 md:block md:pl-2">
                     <CommandSearch
                       items={commandItems}
@@ -833,12 +879,24 @@ export function AppShell({
             ) : (
               <>
                 {menuButton}
-                <div className="min-w-0 flex-1">
-                  <CommandSearch
-                    items={commandItems}
-                    placeholder={searchPlaceholder}
-                  />
-                </div>
+                {topbarStart ? (
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <div className="min-w-0 flex-1">{topbarStart}</div>
+                    <div className="hidden shrink-0 sm:block sm:max-w-[16rem] sm:flex-1">
+                      <CommandSearch
+                        items={commandItems}
+                        placeholder={searchPlaceholder}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="min-w-0 flex-1">
+                    <CommandSearch
+                      items={commandItems}
+                      placeholder={searchPlaceholder}
+                    />
+                  </div>
+                )}
                 {topActions}
               </>
             )}
@@ -857,6 +915,8 @@ export function AppShell({
           open={mobileNavOpen}
           onClose={closeMobileNav}
           sections={mobileSections}
+          logo={logo}
+          showPlanCard={showPlanCard}
           stickyTopOffsetPx={stickyTopOffsetPx}
           onLogoClick={onLogoClick}
           accentStyle={accentChromeStyle}

@@ -30,7 +30,7 @@ export function PageHeader({
     return (
       <div
         className={cn(
-          "mb-ds-lg flex min-h-14 flex-col gap-3 border-b border-ds-hairline pb-4 md:flex-row md:items-center md:justify-between",
+          "mb-ds-lg flex min-h-14 flex-col gap-3 border-b border-ds-hairline pb-4 md:flex-row md:items-end md:justify-between",
           className,
         )}
       >
@@ -46,7 +46,9 @@ export function PageHeader({
           ) : null}
         </div>
         {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5">{actions}</div>
+          <div className="flex max-w-full shrink-0 flex-wrap items-end justify-end gap-2">
+            {actions}
+          </div>
         ) : null}
       </div>
     );

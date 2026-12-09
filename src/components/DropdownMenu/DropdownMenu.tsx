@@ -47,18 +47,19 @@ export function DropdownMenu({
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<MenuCoords | null>(null);
+  const [ready, setReady] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const updatePosition = useCallback(() => {
     const triggerEl = triggerRef.current;
     const menuEl = menuRef.current;
-    if (!triggerEl) return;
+    if (!triggerEl || !menuEl) return false;
 
     const rect = triggerEl.getBoundingClientRect();
-    const menuWidth = menuEl?.offsetWidth ?? 200;
-    const menuHeight = menuEl?.offsetHeight ?? 0;
-    const gap = 8;
+    const menuWidth = Math.max(menuEl.offsetWidth, 180);
+    const menuHeight = Math.max(menuEl.offsetHeight, 1);
+    const gap = 6;
     const viewportPadding = 8;
 
     let left: number;
@@ -90,14 +91,30 @@ export function DropdownMenu({
     }
 
     setCoords({ top, left });
+    return true;
   }, [align, side]);
 
   useLayoutEffect(() => {
     if (!open) {
       setCoords(null);
+      setReady(false);
       return;
     }
-    updatePosition();
+
+    // Mede depois do paint do portal (altura real do menu).
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      updatePosition();
+      raf2 = window.requestAnimationFrame(() => {
+        updatePosition();
+        setReady(true);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
   }, [open, updatePosition, items.length, header]);
 
   useEffect(() => {
@@ -136,25 +153,21 @@ export function DropdownMenu({
             <div
               ref={menuRef}
               role="menu"
-              style={
-                coords
-                  ? {
-                      position: "fixed",
-                      top: coords.top,
-                      left: coords.left,
-                    }
-                  : {
-                      position: "fixed",
-                      top: 0,
-                      left: 0,
-                      visibility: "hidden",
-                    }
-              }
               data-ds-floating=""
-              className="z-[300] min-w-[200px] overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas py-1 text-ds-ink shadow-[0_8px_28px_rgba(0,0,0,0.14)]"
+              style={{
+                position: "fixed",
+                top: coords?.top ?? 0,
+                left: coords?.left ?? 0,
+                // Opaco de verdade — evita ver a grade da tabela por baixo.
+                backgroundColor: "var(--color-ds-canvas, #ffffff)",
+                color: "var(--color-ds-ink, #1d1d1f)",
+                opacity: ready ? 1 : 0,
+                pointerEvents: ready ? "auto" : "none",
+              }}
+              className="z-[400] min-w-[200px] overflow-hidden rounded-ds-lg border border-ds-hairline py-1 shadow-[0_8px_28px_rgba(0,0,0,0.18)]"
             >
               {header ? (
-                <div className="border-b border-ds-hairline px-4 pb-2 pt-2.5 font-ds-text text-[13px] font-semibold tracking-[-0.02em] text-ds-ink">
+                <div className="border-b border-ds-hairline px-4 pb-2 pt-2.5 font-ds-text text-[13px] font-semibold tracking-[-0.02em]">
                   {header}
                 </div>
               ) : null}
@@ -164,8 +177,8 @@ export function DropdownMenu({
                   type="button"
                   role="menuitem"
                   className={cn(
-                    "block w-full px-4 py-2.5 text-left font-ds-text text-ds-caption tracking-[-0.224px] text-ds-ink hover:bg-ds-surface-pearl",
-                    item.danger && "text-ds-primary",
+                    "block w-full cursor-pointer appearance-none border-0 bg-transparent px-4 py-2.5 text-left font-ds-text text-ds-caption tracking-[-0.224px] transition-colors hover:bg-ds-surface-pearl",
+                    item.danger ? "text-ds-primary" : "text-ds-ink",
                   )}
                   onClick={() => {
                     item.onSelect();

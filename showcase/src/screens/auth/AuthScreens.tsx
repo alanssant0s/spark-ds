@@ -4,6 +4,7 @@ import {
   AuthLayout,
   Button,
   Checkbox,
+  IconButton,
   Link,
   Text,
   TextField,
@@ -13,9 +14,23 @@ import type { Navigate } from "../../navigation/types";
 
 type AuthProps = { onNavigate: Navigate };
 
+function EyeGlyph({ open }: { open: boolean }) {
+  return open ? (
+    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A9.8 9.8 0 0112 5c5 0 9.3 3.1 11 7-1.1 2.6-3.1 4.7-5.7 6M6.1 6.1C4.2 7.4 2.7 9.2 2 12c1.7 3.9 6 7 11 7a10 10 0 004.1-.9" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
 export function LoginPage({ onNavigate }: AuthProps) {
   const [email, setEmail] = useState("ana@innova.com");
   const [password, setPassword] = useState("pulse123");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   const submit = (event: FormEvent) => {
@@ -49,7 +64,25 @@ export function LoginPage({ onNavigate }: AuthProps) {
       <form className="space-y-4" onSubmit={submit}>
         {error ? <Alert tone="error">{error}</Alert> : null}
         <TextField label="E-mail" type="email" value={email} onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} required />
-        <TextField label="Senha" type="password" value={password} onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} required />
+        <TextField
+          label="Senha"
+          type={showPassword ? "text" : "password"}
+          value={password}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+          required
+          trailing={
+            <IconButton
+              type="button"
+              size="sm"
+              label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+              className="rounded-full hover:bg-black/5"
+              onClick={() => setShowPassword((value) => !value)}
+              onMouseDown={(event) => event.preventDefault()}
+            >
+              <EyeGlyph open={showPassword} />
+            </IconButton>
+          }
+        />
         <div className="flex justify-between">
           <button type="button" className="font-ds-text text-ds-caption text-ds-primary" onClick={() => onNavigate("forgot")}>
             Esqueci a senha

@@ -46,6 +46,12 @@ export type { TextAreaProps } from "./components/TextArea";
 export { Select } from "./components/Select";
 export type { SelectOption, SelectProps } from "./components/Select";
 
+export { DateRangePicker } from "./components/DateRangePicker";
+export type {
+  DateRangePickerProps,
+  DateRangeValue,
+} from "./components/DateRangePicker";
+
 export { Autocomplete } from "./components/Autocomplete";
 export type {
   AutocompleteOption,

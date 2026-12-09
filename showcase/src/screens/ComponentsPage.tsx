@@ -543,6 +543,16 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
               <div className="space-y-4">
                 <TextField label="Normal" placeholder="Placeholder" />
                 <TextField
+                  label="Com trailing"
+                  type="password"
+                  defaultValue="••••••••"
+                  trailing={
+                    <span className="px-1 font-ds-text text-ds-caption text-ds-ink-muted-48" aria-hidden>
+                      ver
+                    </span>
+                  }
+                />
+                <TextField
                   label="Com erro"
                   defaultValue="texto inválido"
                   error="Informe um e-mail válido."

@@ -1,16 +1,31 @@
 import { cn } from "./cn";
 
-/** Shared Apple-pill control surface for TextField / Select trigger. */
+export type FieldControlSize = "sm" | "md";
+
+const sizeClass: Record<FieldControlSize, string> = {
+  // Toolbar / page header — alinha com Button sm (h-9, radius md).
+  sm: "h-9 rounded-ds-md px-3 font-ds-text text-ds-caption tracking-[-0.224px]",
+  // Form padrão — radius md (no Snowflake = 8px; evita cápsula do pill 45px).
+  md: "h-10 rounded-ds-md px-3.5 font-ds-text text-ds-body tracking-[-0.374px]",
+};
+
+/** Shared control surface for TextField / Select trigger / Autocomplete. */
 export function fieldControlClass({
   error,
+  size = "md",
   className,
 }: {
   error?: boolean;
+  size?: FieldControlSize;
   className?: string;
 } = {}) {
   return cn(
-    "h-11 w-full rounded-ds-pill border bg-ds-canvas px-5 font-ds-text text-ds-body font-normal tracking-[-0.374px] text-ds-ink transition-colors placeholder:text-ds-ink-muted-48 focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-    error ? "border-ds-primary" : "border-black/8 hover:border-black/16",
+    // appearance/border reset: hosts sem preflight (ex.: AdSpark) — Select é <button>.
+    "w-full appearance-none border border-solid bg-ds-canvas font-normal leading-none text-ds-ink transition-colors placeholder:text-ds-ink-muted-48 focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+    sizeClass[size],
+    error
+      ? "border-ds-primary"
+      : "border-ds-hairline hover:border-ds-ink-muted-48",
     className,
   );
 }
@@ -24,8 +39,10 @@ export function fieldAreaClass({
   className?: string;
 } = {}) {
   return cn(
-    "w-full resize-y rounded-ds-lg border bg-ds-canvas px-4 py-3 font-ds-text text-ds-body font-normal tracking-[-0.374px] text-ds-ink transition-colors placeholder:text-ds-ink-muted-48 focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-    error ? "border-ds-primary" : "border-black/8 hover:border-black/16",
+    "w-full resize-y rounded-ds-lg border border-solid bg-ds-canvas px-3.5 py-2.5 font-ds-text text-ds-body font-normal tracking-[-0.374px] text-ds-ink transition-colors placeholder:text-ds-ink-muted-48 focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+    error
+      ? "border-ds-primary"
+      : "border-ds-hairline hover:border-ds-ink-muted-48",
     className,
   );
 }

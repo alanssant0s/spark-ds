@@ -139,7 +139,9 @@ export function CommandSearch({
       setActiveIndex(0);
       return;
     }
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
+    const frame = window.requestAnimationFrame(() =>
+      inputRef.current?.focus({ preventScroll: true }),
+    );
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
 

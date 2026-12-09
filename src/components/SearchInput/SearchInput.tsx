@@ -21,7 +21,7 @@ export function SearchInput({ className, trailing, ...props }: SearchInputProps)
         {...props}
       />
       {trailing ? (
-        <span className="absolute inset-y-0 right-2 flex items-center">{trailing}</span>
+        <span className="absolute inset-y-0 right-2.5 flex items-center">{trailing}</span>
       ) : null}
     </div>
   );

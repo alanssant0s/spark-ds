@@ -1,4 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 import { cn } from "../../lib/cn";
 
 export type ButtonVariant =
@@ -12,17 +16,30 @@ export type ButtonVariant =
 
 export type ButtonSize = "sm" | "md" | "lg";
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonShared = {
   variant?: ButtonVariant;
   /**
    * `sm` ≈ nav · `md` default do app · `lg` signup / LP.
    * Raio vem dos tokens do brand (`rounded-ds-sm|md|lg`).
    */
   size?: ButtonSize;
-  /** Ajusta secondary / ghost / icon para fundo escuro (Sky Blue / on-dark). */
+  /** Ajusta secondary / ghost / icon / pearl para fundo escuro. */
   onDark?: boolean;
   children: ReactNode;
+  className?: string;
 };
+
+export type ButtonAsButton = ButtonShared &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & {
+    href?: undefined;
+  };
+
+export type ButtonAsLink = ButtonShared &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children"> & {
+    href: string;
+  };
+
+export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const onDarkVariantClass: Partial<Record<ButtonVariant, string>> = {
   secondary:
@@ -102,29 +119,23 @@ const sizeClass: Record<ButtonSize, Partial<Record<ButtonVariant, string>>> = {
   },
 };
 
-export function Button({
-  variant = "primary",
-  size = "md",
-  onDark = false,
+function buttonClassName({
+  variant,
+  size,
+  onDark,
   className,
-  type = "button",
-  children,
-  ...props
-}: ButtonProps) {
+}: {
+  variant: ButtonVariant;
+  size: ButtonSize;
+  onDark: boolean;
+  className?: string;
+}) {
   if (variant === "store-hero") {
-    return (
-      <button
-        type={type}
-        className={cn(
-          "inline-flex h-[50px] items-center justify-center rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em] transition-opacity duration-100 disabled:pointer-events-none disabled:opacity-50 hover:opacity-90 active:opacity-80",
-          variantClass["store-hero"],
-          elevationLg,
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </button>
+    return cn(
+      "inline-flex h-[50px] items-center justify-center rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em] transition-opacity duration-100 disabled:pointer-events-none disabled:opacity-50 hover:opacity-90 active:opacity-80",
+      variantClass["store-hero"],
+      elevationLg,
+      className,
     );
   }
 
@@ -133,17 +144,42 @@ export function Button({
       ? onDarkVariantClass[variant]
       : variantClass[variant];
 
+  return cn(
+    "inline-flex cursor-pointer items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:opacity-80",
+    surfaceClass,
+    sizeClass[size][variant],
+    className,
+  );
+}
+
+export function Button(props: ButtonProps) {
+  const {
+    variant = "primary",
+    size = "md",
+    onDark = false,
+    className,
+    children,
+    ...rest
+  } = props;
+
+  const classes = buttonClassName({ variant, size, onDark, className });
+
+  if ("href" in props && props.href) {
+    const { href, ...anchorProps } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & {
+      href: string;
+    };
+    return (
+      <a href={href} className={classes} {...anchorProps}>
+        {children}
+      </a>
+    );
+  }
+
+  const { type = "button", ...buttonProps } =
+    rest as ButtonHTMLAttributes<HTMLButtonElement>;
+
   return (
-    <button
-      type={type}
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:opacity-80",
-        surfaceClass,
-        sizeClass[size][variant],
-        className,
-      )}
-      {...props}
-    >
+    <button type={type} className={classes} {...buttonProps}>
       {children}
     </button>
   );

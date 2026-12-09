@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { fieldControlClass } from "../../lib/fieldStyles";
+import { focusWithoutScroll, scrollChildIntoContainer } from "../../lib/focus";
 import { CheckGlyph } from "../../lib/icons";
 import { useClickOutside } from "../../lib/useClickOutside";
 import { FormField } from "../FormField";
@@ -36,7 +37,10 @@ export type AutocompleteProps = {
   id?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Classes no wrapper (`FormField`) — use para largura/flex em toolbars. */
   className?: string;
+  /** Classes extras no input. */
+  controlClassName?: string;
   emptyMessage?: string;
   onChange?: (event: AutocompleteChangeEvent) => void;
   onValueChange?: (value: string) => void;
@@ -55,6 +59,7 @@ export function Autocomplete({
   required,
   disabled,
   className,
+  controlClassName,
   emptyMessage = "Nenhum resultado",
   onChange,
   onValueChange,
@@ -65,6 +70,7 @@ export function Autocomplete({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   const isControlled = valueProp !== undefined;
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
@@ -73,7 +79,7 @@ export function Autocomplete({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [menuStyle, setMenuStyle] = useState<CSSProperties>({});
+  const [menuStyle, setMenuStyle] = useState<CSSProperties | null>(null);
 
   const selected = useMemo(
     () => options.find((option) => option.value === value),
@@ -102,7 +108,8 @@ export function Autocomplete({
     onChange?.({ target: { value: next, name } });
     setQuery(option?.label ?? "");
     setOpen(false);
-    inputRef.current?.focus();
+    setMenuStyle(null);
+    focusWithoutScroll(inputRef.current);
   };
 
   const clear = () => {
@@ -111,7 +118,7 @@ export function Autocomplete({
     onChange?.({ target: { value: "", name } });
     setQuery("");
     setOpen(true);
-    inputRef.current?.focus();
+    focusWithoutScroll(inputRef.current);
   };
 
   useLayoutEffect(() => {
@@ -147,14 +154,22 @@ export function Autocomplete({
     setActiveIndex(0);
   }, [open, query]);
 
-  useClickOutside(open, () => setOpen(false), rootRef, listRef);
+  useClickOutside(
+    open,
+    () => {
+      setOpen(false);
+      setMenuStyle(null);
+    },
+    rootRef,
+    listRef,
+  );
 
   useEffect(() => {
     if (!open) return;
     const option = listRef.current?.querySelector<HTMLElement>(
       `[data-autocomplete-index="${activeIndex}"]`,
     );
-    option?.scrollIntoView({ block: "nearest" });
+    scrollChildIntoContainer(viewportRef.current, option);
   }, [activeIndex, open]);
 
   const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -188,7 +203,7 @@ export function Autocomplete({
   };
 
   const menu =
-    open && typeof document !== "undefined"
+    open && menuStyle && typeof document !== "undefined"
       ? createPortal(
           <div
             ref={listRef}
@@ -198,7 +213,11 @@ export function Autocomplete({
             style={menuStyle}
             className="overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas py-1 shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
           >
-            <div className="max-h-[280px] overflow-y-auto p-1">
+            <div
+              ref={viewportRef}
+              data-autocomplete-viewport
+              className="max-h-[280px] overflow-y-auto p-1"
+            >
               {filtered.length === 0 ? (
                 <Text variant="caption" tone="muted-48" className="block px-3 py-2">
                   {emptyMessage}
@@ -259,6 +278,7 @@ export function Autocomplete({
       hint={hint}
       error={error}
       required={required}
+      className={cn(!className && "w-full", className)}
     >
       <div ref={rootRef} className="relative w-full">
         {name ? (
@@ -296,7 +316,7 @@ export function Autocomplete({
             className={cn(
               fieldControlClass({ error: Boolean(error) }),
               "pr-9",
-              className,
+              controlClassName,
             )}
           />
           {(value || query) && !disabled ? (
@@ -304,7 +324,7 @@ export function Autocomplete({
               type="button"
               aria-label="Limpar"
               onClick={clear}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-ds-sm p-0.5 text-ds-ink-muted-48 transition-colors hover:text-ds-ink"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-ds-sm border-0 bg-transparent p-0.5 text-ds-ink-muted-48 transition-colors hover:text-ds-ink"
             >
               <svg viewBox="0 0 16 16" width={12} height={12} fill="none" aria-hidden>
                 <path

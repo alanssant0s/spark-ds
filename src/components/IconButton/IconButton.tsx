@@ -34,7 +34,8 @@ export function IconButton({
       aria-label={props["aria-label"] ?? label}
       title={props.title ?? label}
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 active:scale-95",
+        // Hosts sem preflight Tailwind: botão nativo traz padding/borda e o ícone estoura o size-*.
+        "inline-flex shrink-0 cursor-pointer appearance-none items-center justify-center border-0 bg-transparent p-0 leading-none text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 active:scale-95",
         sizeClass[size],
         className,
       )}

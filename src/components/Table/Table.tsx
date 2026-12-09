@@ -111,7 +111,7 @@ function SortGlyph({
     <span
       className={cn(
         "inline-flex flex-col leading-none",
-        active ? "text-ds-primary" : "text-ds-ink-muted-48/70",
+        active ? "text-ds-primary" : "text-ds-ink-muted-80",
       )}
       aria-hidden
     >
@@ -260,8 +260,8 @@ export function Table<T>({
                         type="button"
                         onClick={() => toggleSort(column)}
                         className={cn(
-                          "inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-ds-sm font-ds-text text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors",
-                          "text-ds-ink-muted-48 hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary",
+                          "inline-flex max-w-full cursor-pointer appearance-none items-center gap-1.5 border-0 bg-transparent p-0 font-ds-text text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors",
+                          "text-ds-ink-muted-80 hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary",
                           active && "text-ds-ink",
                           (column.align ?? "left") === "right" && "ml-auto",
                           (column.align ?? "left") === "center" && "mx-auto",
@@ -271,7 +271,7 @@ export function Table<T>({
                         <SortGlyph direction={direction} active={Boolean(active)} />
                       </button>
                     ) : (
-                      <span className="font-ds-text text-[11px] font-semibold tracking-[0.08em] text-ds-ink-muted-48 uppercase">
+                      <span className="font-ds-text text-[11px] font-semibold tracking-[0.08em] text-ds-ink-muted-80 uppercase">
                         {column.header}
                       </span>
                     )}

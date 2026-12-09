@@ -10,7 +10,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
-import { fieldControlClass } from "../../lib/fieldStyles";
+import { fieldControlClass, type FieldControlSize } from "../../lib/fieldStyles";
+import { focusWithoutScroll, scrollChildIntoContainer } from "../../lib/focus";
 import { CheckGlyph, ChevronGlyph } from "../../lib/icons";
 import { useClickOutside } from "../../lib/useClickOutside";
 import { FormField } from "../FormField";
@@ -36,11 +37,35 @@ export type SelectProps = {
   id?: string;
   required?: boolean;
   disabled?: boolean;
+  /** `sm` = toolbar (h-9); `md` = formulário. */
+  size?: FieldControlSize;
+  /** Classes no wrapper (`FormField`) — use para largura/flex em toolbars. */
   className?: string;
+  /** Classes extras no botão-trigger. */
+  controlClassName?: string;
   /** Native-like change handler used across the showcase. */
   onChange?: (event: SelectChangeEvent) => void;
   onValueChange?: (value: string) => void;
 };
+
+function menuPositionFor(
+  trigger: HTMLElement,
+  optionCount: number,
+): CSSProperties {
+  const rect = trigger.getBoundingClientRect();
+  const menuHeight = Math.min(280, optionCount * 44 + 16);
+  const spaceBelow = window.innerHeight - rect.bottom - 12;
+  const openUp = spaceBelow < menuHeight && rect.top > spaceBelow;
+
+  return {
+    position: "fixed",
+    left: rect.left,
+    width: Math.max(rect.width, 180),
+    top: openUp ? undefined : rect.bottom + 8,
+    bottom: openUp ? window.innerHeight - rect.top + 8 : undefined,
+    zIndex: 340,
+  };
+}
 
 export function Select({
   options,
@@ -54,7 +79,9 @@ export function Select({
   id,
   required,
   disabled,
+  size = "md",
   className,
+  controlClassName,
   onChange,
   onValueChange,
 }: SelectProps) {
@@ -64,6 +91,7 @@ export function Select({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   const isControlled = valueProp !== undefined;
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
@@ -71,7 +99,7 @@ export function Select({
 
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [menuStyle, setMenuStyle] = useState<CSSProperties>({});
+  const [menuStyle, setMenuStyle] = useState<CSSProperties | null>(null);
 
   const selected = useMemo(
     () => options.find((option) => option.value === value),
@@ -88,29 +116,36 @@ export function Select({
     onValueChange?.(next);
     onChange?.({ target: { value: next, name } });
     setOpen(false);
-    triggerRef.current?.focus();
+    setMenuStyle(null);
+    focusWithoutScroll(triggerRef.current);
+  };
+
+  const openMenu = () => {
+    if (disabled) return;
+    const trigger = triggerRef.current;
+    if (trigger) {
+      setMenuStyle(menuPositionFor(trigger, enabledOptions.length));
+    }
+    setOpen(true);
+  };
+
+  const closeMenu = () => {
+    setOpen(false);
+    setMenuStyle(null);
   };
 
   useLayoutEffect(() => {
     if (!open || !triggerRef.current) return;
 
     const update = () => {
-      const rect = triggerRef.current!.getBoundingClientRect();
-      const menuHeight = Math.min(280, enabledOptions.length * 44 + 16);
-      const spaceBelow = window.innerHeight - rect.bottom - 12;
-      const openUp = spaceBelow < menuHeight && rect.top > spaceBelow;
-
-      setMenuStyle({
-        position: "fixed",
-        left: rect.left,
-        width: Math.max(rect.width, 180),
-        top: openUp ? undefined : rect.bottom + 8,
-        bottom: openUp ? window.innerHeight - rect.top + 8 : undefined,
-        zIndex: 340,
-      });
+      if (!triggerRef.current) return;
+      setMenuStyle(menuPositionFor(triggerRef.current, enabledOptions.length));
     };
 
     update();
+    // Position first, then focus without scrolling the page.
+    focusWithoutScroll(listRef.current);
+
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, true);
     return () => {
@@ -128,21 +163,21 @@ export function Select({
     setActiveIndex(selectedIndex);
   }, [open, enabledOptions, value]);
 
-  useClickOutside(open, () => setOpen(false), rootRef, listRef);
+  useClickOutside(open, closeMenu, rootRef, listRef);
 
   useEffect(() => {
     if (!open) return;
     const option = listRef.current?.querySelector<HTMLElement>(
       `[data-select-index="${activeIndex}"]`,
     );
-    option?.scrollIntoView({ block: "nearest" });
+    scrollChildIntoContainer(viewportRef.current, option);
   }, [activeIndex, open]);
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setOpen(true);
+      openMenu();
     }
   };
 
@@ -150,8 +185,8 @@ export function Select({
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      setOpen(false);
-      triggerRef.current?.focus();
+      closeMenu();
+      focusWithoutScroll(triggerRef.current);
       return;
     }
     if (event.key === "ArrowDown") {
@@ -182,7 +217,7 @@ export function Select({
   };
 
   const menu =
-    open && typeof document !== "undefined"
+    open && menuStyle && typeof document !== "undefined"
       ? createPortal(
           <div
             ref={listRef}
@@ -194,7 +229,11 @@ export function Select({
             className="overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas py-1 shadow-[0_8px_30px_rgba(0,0,0,0.12)] outline-none"
             onKeyDown={onListKeyDown}
           >
-            <div className="max-h-[280px] overflow-y-auto p-1">
+            <div
+              ref={viewportRef}
+              data-select-viewport
+              className="max-h-[280px] overflow-y-auto p-1"
+            >
               {options.length === 0 ? (
                 <Text variant="caption" tone="muted-48" className="block px-3 py-2">
                   Sem opções
@@ -224,7 +263,7 @@ export function Select({
                         if (!option.disabled) commit(option.value);
                       }}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-ds-md px-3 py-2.5 text-left font-ds-text text-ds-body tracking-[-0.374px] transition-colors",
+                        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-ds-md border-0 bg-transparent px-3 py-2.5 text-left font-ds-text text-ds-body tracking-[-0.374px] transition-colors",
                         option.disabled && "cursor-not-allowed opacity-40",
                         active && !option.disabled
                           ? "bg-ds-primary/10 text-ds-ink"
@@ -246,13 +285,6 @@ export function Select({
         )
       : null;
 
-  useEffect(() => {
-    if (open) {
-      const frame = window.requestAnimationFrame(() => listRef.current?.focus());
-      return () => window.cancelAnimationFrame(frame);
-    }
-  }, [open]);
-
   return (
     <FormField
       label={label}
@@ -260,6 +292,8 @@ export function Select({
       hint={hint}
       error={error}
       required={required}
+      size={size}
+      className={cn(!className && "w-full", className)}
     >
       <div ref={rootRef} className="relative w-full">
         {name ? (
@@ -275,19 +309,22 @@ export function Select({
           aria-controls={open ? listboxId : undefined}
           aria-invalid={Boolean(error)}
           aria-required={required}
-          onClick={() => setOpen((current) => !current)}
+          onClick={() => {
+            if (open) closeMenu();
+            else openMenu();
+          }}
           onKeyDown={onTriggerKeyDown}
           className={cn(
-            fieldControlClass({ error: Boolean(error) }),
-            "inline-flex items-center justify-between gap-3 text-left",
+            fieldControlClass({ error: Boolean(error), size }),
+            "inline-flex items-center justify-between gap-2 text-left",
             !selected && "text-ds-ink-muted-48",
-            className,
+            controlClassName,
           )}
         >
           <span className="min-w-0 truncate">
             {selected?.label ?? placeholder}
           </span>
-          <ChevronGlyph open={open} className="text-ds-ink-muted-48" />
+          <ChevronGlyph open={open} className="shrink-0 text-ds-ink-muted-48" />
         </button>
         {menu}
       </div>

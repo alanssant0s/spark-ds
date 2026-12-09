@@ -1,0 +1,51 @@
+{
+  "name": "@innova/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lumen Design System — multi-brand via getdesign.md",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles": "./src/styles/globals.css",
+    "./tokens": "./src/styles/design-tokens.css",
+    "./design.md": "./DESIGN.md",
+    "./design-loom.md": "./DESIGN-LOOM.md",
+    "./design-basecamp.md": "./DESIGN-BASECAMP.md",
+    "./design-snowflake.md": "./DESIGN-SNOWFLAKE.md",
+    "./design-databricks.md": "./DESIGN-DATABRICKS.md",
+    "./design-circleci.md": "./DESIGN-CIRCLECI.md",
+    "./design-algolia.md": "./DESIGN-ALGOLIA.md",
+    "./design-paypal.md": "./DESIGN-PAYPAL.md",
+    "./design-sap.md": "./DESIGN-SAP.md"
+  },
+  "files": [
+    "src",
+    "DESIGN.md",
+    "DESIGN-LOOM.md",
+    "DESIGN-BASECAMP.md",
+    "DESIGN-SNOWFLAKE.md",
+    "DESIGN-DATABRICKS.md",
+    "DESIGN-CIRCLECI.md",
+    "DESIGN-ALGOLIA.md",
+    "DESIGN-PAYPAL.md",
+    "DESIGN-SAP.md",
+    "AGENTS.md"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

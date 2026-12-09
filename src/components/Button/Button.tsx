@@ -1,0 +1,132 @@
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "../../lib/cn";
+
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "dark-utility"
+  | "pearl"
+  | "store-hero"
+  | "icon"
+  | "ghost";
+
+export type ButtonSize = "sm" | "md" | "lg";
+
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  /**
+   * `sm` ≈ nav · `md` default do app · `lg` signup / LP.
+   * Raio vem dos tokens do brand (`rounded-ds-sm|md|lg`).
+   */
+  size?: ButtonSize;
+  children: ReactNode;
+};
+
+/** Soft elevation — Basecamp-style level-3 on larger CTAs. */
+const elevationLg =
+  "shadow-[0_1px_2px_rgba(41,53,60,0.06),0_4px_14px_rgba(41,53,60,0.10)]";
+
+const variantClass: Record<ButtonVariant, string> = {
+  primary:
+    "bg-ds-primary text-ds-on-primary focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  secondary:
+    "bg-transparent text-ds-primary border border-ds-primary focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  "dark-utility":
+    "bg-ds-ink text-ds-on-dark focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  pearl:
+    "bg-ds-canvas text-ds-ink border border-ds-hairline focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  "store-hero":
+    "bg-ds-primary text-ds-on-primary focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  icon: "inline-flex items-center justify-center bg-ds-surface-pearl text-ds-ink border border-transparent hover:border-ds-hairline focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+  ghost:
+    "bg-transparent text-ds-ink hover:bg-ds-surface-pearl focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+};
+
+const sizeClass: Record<ButtonSize, Partial<Record<ButtonVariant, string>>> = {
+  sm: {
+    primary:
+      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    secondary:
+      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    "dark-utility":
+      "h-9 rounded-ds-sm px-[14px] text-[14px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    pearl:
+      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    ghost:
+      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    icon: "size-9 rounded-ds-sm text-[15px]",
+  },
+  md: {
+    primary:
+      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    secondary:
+      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    "dark-utility":
+      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    pearl:
+      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    ghost:
+      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    icon: "size-10 rounded-ds-md text-[15px]",
+  },
+  lg: {
+    primary: cn(
+      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      elevationLg,
+    ),
+    secondary:
+      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    "dark-utility": cn(
+      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      elevationLg,
+    ),
+    pearl: cn(
+      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      elevationLg,
+    ),
+    ghost:
+      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+    icon: cn("size-[50px] rounded-ds-lg text-[17px]", elevationLg),
+  },
+};
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  className,
+  type = "button",
+  children,
+  ...props
+}: ButtonProps) {
+  if (variant === "store-hero") {
+    return (
+      <button
+        type={type}
+        className={cn(
+          "inline-flex h-[50px] items-center justify-center rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em] transition-opacity duration-100 disabled:pointer-events-none disabled:opacity-50 hover:opacity-90 active:opacity-80",
+          variantClass["store-hero"],
+          elevationLg,
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      className={cn(
+        "inline-flex items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:opacity-50 hover:opacity-90 active:opacity-80",
+        variantClass[variant],
+        sizeClass[size][variant],
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}

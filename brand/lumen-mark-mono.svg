@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Lumen">
+  <title>Lumen</title>
+  <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2.5" opacity="0.28"/>
+  <circle cx="32" cy="32" r="13.5" stroke="currentColor" stroke-width="2" opacity="0.55"/>
+  <path
+    d="M32 12
+       A20 20 0 0 1 49.32 41.18
+       L32 32
+       Z"
+    fill="currentColor"
+  />
+  <circle cx="32" cy="32" r="6.5" fill="currentColor" opacity="0.92"/>
+  <circle cx="44.5" cy="19.5" r="2.25" fill="currentColor"/>
+</svg>

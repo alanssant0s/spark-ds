@@ -1,0 +1,1582 @@
+/**
+ * Brand / design-language variations.
+ * Apple (default) lives in design-tokens.css.
+ * Remaps semantic `ds-*` tokens so components stay brand-agnostic.
+ *
+ * Primary / accent colors are NOT set here — they come from
+ * applyAccentToDocument (brand default when accent id is `blue`).
+ * Brand blocks must not redefine --color-ds-primary* or they win over
+ * the accent inline vars on :root for any nested [data-ds-brand].
+ */
+
+:root,
+[data-ds-brand="apple"] {
+  /* Apple is the @theme default — attribute kept for explicit switching. */
+}
+
+[data-ds-brand="loom"] {
+  /* Colors — cobalt paper system */
+  --color-ds-ink: #292a2e;
+  --color-ds-body: #292a2e;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #8c8f97;
+  --color-ds-ink-muted-80: #7d818a;
+  --color-ds-ink-muted-48: #8c8f97;
+  --color-ds-divider-soft: #f0f1f2;
+  --color-ds-hairline: #e4e2e7;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f0f1f2;
+  --color-ds-surface-pearl: #f0f1f2;
+  --color-ds-surface-tile-1: #1f1f21;
+  --color-ds-surface-tile-2: #2b2c2f;
+  --color-ds-surface-tile-3: #1f1f21;
+  --color-ds-surface-black: #1f1f21;
+  --color-ds-surface-chip-translucent: #e9f2fe;
+  --color-ds-on-dark: #ffffff;
+
+  /* Type — Plus Jakarta Sans stands in for proprietary Charlie */
+  --font-ds-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Type scale — friendlier, heavier display + relaxed body */
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.03;
+  --text-ds-hero-display--letter-spacing: 0;
+  --text-ds-hero-display--font-weight: 700;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.1;
+  --text-ds-display-lg--letter-spacing: 0;
+  --text-ds-display-lg--font-weight: 700;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.2;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 700;
+  --text-ds-lead: 24px;
+  --text-ds-lead--line-height: 1.5;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 20px;
+  --text-ds-lead-airy--line-height: 1.55;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 21px;
+  --text-ds-tagline--line-height: 1.27;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 700;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 700;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 700;
+  --text-ds-caption: 13px;
+  --text-ds-caption--line-height: 1.5;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 600;
+  --text-ds-caption-strong: 13px;
+  --text-ds-caption-strong--line-height: 1.5;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 700;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.5;
+  --text-ds-button-large--letter-spacing: 0.16px;
+  --text-ds-button-large--font-weight: 600;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.3;
+  --text-ds-button-utility--letter-spacing: 0.14px;
+  --text-ds-button-utility--font-weight: 600;
+  --text-ds-fine-print: 13px;
+  --text-ds-fine-print--line-height: 1.45;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 600;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.4;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 600;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.3;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 600;
+
+  /* Pillowy radius */
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 2px;
+  --radius-ds-sm: 12px;
+  --radius-ds-md: 24px;
+  --radius-ds-lg: 44px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  /* Spacing — 8px base, tighter sections than Apple */
+  --spacing-ds-xxs: 6px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 20px;
+  --spacing-ds-xl: 24px;
+  --spacing-ds-xxl: 32px;
+  --spacing-ds-section: 40px;
+
+  /* Soft layered card shadow (Loom elevation 2) */
+  --shadow-ds-product:
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 5px 18px rgba(0, 0, 0, 0.06),
+    0 24px 83px rgba(0, 0, 0, 0.1);
+}
+
+/* Loom + dark: keep dark surfaces, keep Loom type/radius */
+[data-ds-brand="loom"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="loom"] {
+  --color-ds-ink: #f5f5f7;
+  --color-ds-body: #f5f5f7;
+  --color-ds-body-muted: #8c8f97;
+  --color-ds-ink-muted-80: #c5c7cc;
+  --color-ds-ink-muted-48: #8c8f97;
+  --color-ds-divider-soft: #2b2c2f;
+  --color-ds-hairline: #3a3a3c;
+  --color-ds-canvas: #1f1f21;
+  --color-ds-canvas-parchment: #141416;
+  --color-ds-surface-pearl: #2b2c2f;
+  --color-ds-surface-chip-translucent: #2b2c2f;
+}
+
+[data-ds-brand="loom"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="loom"] .ds-shell-chrome {
+  --color-ds-ink: #f5f5f7;
+  --color-ds-body: #f5f5f7;
+  --color-ds-ink-muted-80: #c5c7cc;
+  --color-ds-ink-muted-48: #8c8f97;
+  --color-ds-divider-soft: #2b2c2f;
+  --color-ds-hairline: #3a3a3c;
+  --color-ds-canvas: #1f1f21;
+  --color-ds-canvas-parchment: #141416;
+  --color-ds-surface-pearl: #2b2c2f;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #3a3a3c;
+}
+
+/**
+ * Basecamp — document-like pastel paper, soft blue action, tight radii.
+ * Graphik → Source Sans 3 substitute. Source: getdesign.md / basecamp.
+ */
+[data-ds-brand="basecamp"] {
+  --color-ds-ink: #29353c;
+  --color-ds-body: #29353c;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #6d767b;
+  --color-ds-ink-muted-80: #1b2930;
+  --color-ds-ink-muted-48: #6d767b;
+  --color-ds-divider-soft: #f0f0f0;
+  --color-ds-hairline: #eaebec;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f5faf6;
+  --color-ds-surface-pearl: #f4f5f5;
+  --color-ds-surface-tile-1: #131f25;
+  --color-ds-surface-tile-2: #1b2930;
+  --color-ds-surface-tile-3: #0b151b;
+  --color-ds-surface-black: #000000;
+  --color-ds-surface-chip-translucent: #eff5fc;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "Source Sans 3", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Source Sans 3", "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 42px;
+  --text-ds-hero-display--line-height: 1.15;
+  --text-ds-hero-display--letter-spacing: -0.94px;
+  --text-ds-hero-display--font-weight: 600;
+  --text-ds-display-lg: 38px;
+  --text-ds-display-lg--line-height: 1.15;
+  --text-ds-display-lg--letter-spacing: -0.86px;
+  --text-ds-display-lg--font-weight: 600;
+  --text-ds-display-md: 27px;
+  --text-ds-display-md--line-height: 1.3;
+  --text-ds-display-md--letter-spacing: -0.6px;
+  --text-ds-display-md--font-weight: 600;
+  --text-ds-lead: 19px;
+  --text-ds-lead--line-height: 1.5;
+  --text-ds-lead--letter-spacing: -0.36px;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 17px;
+  --text-ds-lead-airy--line-height: 1.5;
+  --text-ds-lead-airy--letter-spacing: -0.32px;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 19px;
+  --text-ds-tagline--line-height: 1.5;
+  --text-ds-tagline--letter-spacing: -0.36px;
+  --text-ds-tagline--font-weight: 600;
+  --text-ds-body-strong: 15px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: -0.29px;
+  --text-ds-body-strong--font-weight: 600;
+  --text-ds-body: 15px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: -0.29px;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 15px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: -0.29px;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 13px;
+  --text-ds-caption--line-height: 1.3;
+  --text-ds-caption--letter-spacing: -0.15px;
+  --text-ds-caption--font-weight: 600;
+  --text-ds-caption-strong: 13px;
+  --text-ds-caption-strong--line-height: 1.5;
+  --text-ds-caption-strong--letter-spacing: -0.15px;
+  --text-ds-caption-strong--font-weight: 600;
+  --text-ds-button-large: 17px;
+  --text-ds-button-large--line-height: 1.5;
+  --text-ds-button-large--letter-spacing: -0.32px;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 15px;
+  --text-ds-button-utility--line-height: 1.5;
+  --text-ds-button-utility--letter-spacing: -0.29px;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 13px;
+  --text-ds-fine-print--line-height: 1.5;
+  --text-ds-fine-print--letter-spacing: -0.15px;
+  --text-ds-fine-print--font-weight: 500;
+  --text-ds-micro-legal: 13px;
+  --text-ds-micro-legal--line-height: 1;
+  --text-ds-micro-legal--letter-spacing: -0.15px;
+  --text-ds-micro-legal--font-weight: 600;
+  --text-ds-nav-link: 13px;
+  --text-ds-nav-link--line-height: 1.5;
+  --text-ds-nav-link--letter-spacing: -0.15px;
+  --text-ds-nav-link--font-weight: 500;
+
+  /* Tight document radii (not Loom-pillowy) */
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 3px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 12px;
+  --radius-ds-pill: 8px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 6px;
+  --spacing-ds-xs: 9px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 15px;
+  --spacing-ds-lg: 23px;
+  --spacing-ds-xl: 30px;
+  --spacing-ds-xxl: 46px;
+  --spacing-ds-section: 92px;
+
+  /* Stacked soft shadow rings */
+  --shadow-ds-product:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(41, 53, 60, 0.08);
+}
+
+[data-ds-brand="basecamp"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="basecamp"] {
+  --color-ds-ink: #f5faf6;
+  --color-ds-body: #f5faf6;
+  --color-ds-body-muted: #6d767b;
+  --color-ds-ink-muted-80: #c5cbcf;
+  --color-ds-ink-muted-48: #6d767b;
+  --color-ds-divider-soft: #1b2930;
+  --color-ds-hairline: #29353c;
+  --color-ds-canvas: #0b151b;
+  --color-ds-canvas-parchment: #131f25;
+  --color-ds-surface-pearl: #1b2930;
+  --color-ds-surface-chip-translucent: #1b2930;
+  /* Yellow marker → purple in dark mode (Basecamp) */
+}
+
+[data-ds-brand="basecamp"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="basecamp"] .ds-shell-chrome {
+  --color-ds-ink: #f5faf6;
+  --color-ds-body: #f5faf6;
+  --color-ds-ink-muted-80: #c5cbcf;
+  --color-ds-ink-muted-48: #6d767b;
+  --color-ds-divider-soft: #1b2930;
+  --color-ds-hairline: #29353c;
+  --color-ds-canvas: #0b151b;
+  --color-ds-canvas-parchment: #131f25;
+  --color-ds-surface-pearl: #1b2930;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #29353c;
+}
+
+/**
+ * Snowflake — cool grey bands, sky-blue action, heavy display + Lato body.
+ * Texta → Archivo substitute. Source: getdesign.md / snowflake.
+ */
+[data-ds-brand="snowflake"] {
+  --color-ds-ink: #101314;
+  --color-ds-body: #535862;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #666666;
+  --color-ds-ink-muted-80: #1a1a1a;
+  --color-ds-ink-muted-48: #666666;
+  --color-ds-divider-soft: #f6f9fa;
+  --color-ds-hairline: #e5e5e5;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f6f9fa;
+  --color-ds-surface-pearl: #fafafa;
+  --color-ds-surface-tile-1: #042130;
+  --color-ds-surface-tile-2: #031d2a;
+  --color-ds-surface-tile-3: #031a26;
+  --color-ds-surface-black: #000000;
+  --color-ds-surface-chip-translucent: #ecf1f5;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Lato", "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 0.9;
+  --text-ds-hero-display--letter-spacing: -0.5px;
+  --text-ds-hero-display--font-weight: 900;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 0.95;
+  --text-ds-display-lg--letter-spacing: 0;
+  --text-ds-display-lg--font-weight: 900;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 800;
+  --text-ds-lead: 24px;
+  --text-ds-lead--line-height: 1.1;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 800;
+  --text-ds-lead-airy: 18px;
+  --text-ds-lead-airy--line-height: 1.4;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 500;
+  --text-ds-tagline: 22px;
+  --text-ds-tagline--line-height: 1.2;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 800;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 700;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 700;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.5;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 14px;
+  --text-ds-caption-strong--line-height: 1.3;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 700;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.25;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 800;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.3;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 800;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.35;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 500;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.35;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 400;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.2;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 800;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 2px;
+  --radius-ds-sm: 4px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 16px;
+  --radius-ds-pill: 45px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 96px;
+
+  --shadow-ds-product:
+    0 1px 2px rgba(16, 19, 20, 0.06),
+    0 8px 24px rgba(4, 33, 48, 0.08);
+}
+
+[data-ds-brand="snowflake"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="snowflake"] {
+  --color-ds-ink: #f6f9fa;
+  --color-ds-body: #b4bcc1;
+  --color-ds-body-muted: #68777f;
+  --color-ds-ink-muted-80: #ecf1f5;
+  --color-ds-ink-muted-48: #68777f;
+  --color-ds-divider-soft: #031d2a;
+  --color-ds-hairline: #68777f;
+  --color-ds-canvas: #042130;
+  --color-ds-canvas-parchment: #031a26;
+  --color-ds-surface-pearl: #031d2a;
+  --color-ds-surface-chip-translucent: #11567f;
+}
+
+[data-ds-brand="snowflake"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="snowflake"] .ds-shell-chrome {
+  --color-ds-ink: #f6f9fa;
+  --color-ds-body: #b4bcc1;
+  --color-ds-ink-muted-80: #ecf1f5;
+  --color-ds-ink-muted-48: #68777f;
+  --color-ds-divider-soft: #031d2a;
+  --color-ds-hairline: #68777f;
+  --color-ds-canvas: #042130;
+  --color-ds-canvas-parchment: #031a26;
+  --color-ds-surface-pearl: #031d2a;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #68777f;
+}
+
+/**
+ * Databricks — warm stone + navy-teal, coral/red action. DM Sans.
+ * Source: getdesign.md / databricks
+ */
+[data-ds-brand="databricks"] {
+  --color-ds-ink: #1b3139;
+  --color-ds-body: #1b3139;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #90a5b1;
+  --color-ds-ink-muted-80: #5a6f77;
+  --color-ds-ink-muted-48: #90a5b1;
+  --color-ds-divider-soft: #eeede9;
+  --color-ds-hairline: #dce0e2;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f9f7f4;
+  --color-ds-surface-pearl: #eeede9;
+  --color-ds-surface-tile-1: #0b2026;
+  --color-ds-surface-tile-2: #162a31;
+  --color-ds-surface-tile-3: #143d4a;
+  --color-ds-surface-black: #0b2026;
+  --color-ds-surface-chip-translucent: #edf2f8;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "DM Sans", "Inter", system-ui, sans-serif;
+  --font-ds-text: "DM Sans", "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.2;
+  --text-ds-hero-display--letter-spacing: 0;
+  --text-ds-hero-display--font-weight: 500;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.2;
+  --text-ds-display-lg--letter-spacing: -0.4px;
+  --text-ds-display-lg--font-weight: 500;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.25;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 500;
+  --text-ds-lead: 24px;
+  --text-ds-lead--line-height: 1.35;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 20px;
+  --text-ds-lead-airy--line-height: 1.4;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 20px;
+  --text-ds-tagline--line-height: 1.4;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 600;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 500;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.4;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 14px;
+  --text-ds-caption-strong--line-height: 1.2;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 600;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.5;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.4;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.5;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.5;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 400;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.4;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 500;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 8px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 11px;
+  --radius-ds-pill: 20px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 40px;
+  --spacing-ds-section: 80px;
+
+  --shadow-ds-product: 0 8px 28px rgba(11, 32, 38, 0.1);
+}
+
+[data-ds-brand="databricks"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="databricks"] {
+  --color-ds-ink: #edf2f8;
+  --color-ds-body: #c4ccd6;
+  --color-ds-ink-muted-80: #90a5b1;
+  --color-ds-ink-muted-48: #5a6f77;
+  --color-ds-divider-soft: #162a31;
+  --color-ds-hairline: #1b5162;
+  --color-ds-canvas: #0b2026;
+  --color-ds-canvas-parchment: #143d4a;
+  --color-ds-surface-pearl: #162a31;
+  --color-ds-surface-chip-translucent: #21353b;
+}
+
+[data-ds-brand="databricks"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="databricks"] .ds-shell-chrome {
+  --color-ds-ink: #edf2f8;
+  --color-ds-body: #c4ccd6;
+  --color-ds-ink-muted-80: #90a5b1;
+  --color-ds-ink-muted-48: #5a6f77;
+  --color-ds-hairline: #1b5162;
+  --color-ds-canvas: #0b2026;
+  --color-ds-canvas-parchment: #143d4a;
+  --color-ds-surface-pearl: #162a31;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #1b5162;
+}
+
+/**
+ * CircleCI — cool-grey bands, navy panels, green action. Inter + Space Grotesk.
+ * Source: getdesign.md / circleci
+ */
+[data-ds-brand="circleci"] {
+  --color-ds-ink: #161616;
+  --color-ds-body: #343434;
+  --color-ds-body-on-dark: #fafafa;
+  --color-ds-body-muted: #6b7284;
+  --color-ds-ink-muted-80: #343434;
+  --color-ds-ink-muted-48: #6b7284;
+  --color-ds-divider-soft: #f4f6f9;
+  --color-ds-hairline: #d7dbe3;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f4f6f9;
+  --color-ds-surface-pearl: #f4f6f9;
+  --color-ds-surface-tile-1: #1c273a;
+  --color-ds-surface-tile-2: #2e3c52;
+  --color-ds-surface-tile-3: #273244;
+  --color-ds-surface-black: #1c273a;
+  --color-ds-surface-chip-translucent: #d7dbe3;
+  --color-ds-on-dark: #fafafa;
+
+  --font-ds-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.2;
+  --text-ds-hero-display--letter-spacing: 0;
+  --text-ds-hero-display--font-weight: 500;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.25;
+  --text-ds-display-lg--letter-spacing: 0;
+  --text-ds-display-lg--font-weight: 500;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.3;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 400;
+  --text-ds-lead: 24px;
+  --text-ds-lead--line-height: 1.3;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 18px;
+  --text-ds-lead-airy--line-height: 1.6;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 20px;
+  --text-ds-tagline--line-height: 1.5;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 500;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 600;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.6;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 14px;
+  --text-ds-caption-strong--line-height: 1.4;
+  --text-ds-caption-strong--letter-spacing: 1.75px;
+  --text-ds-caption-strong--font-weight: 700;
+  --text-ds-button-large: 18px;
+  --text-ds-button-large--line-height: 1.6;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 16px;
+  --text-ds-button-utility--line-height: 1.25;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.5;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.5;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 400;
+  --text-ds-nav-link: 15px;
+  --text-ds-nav-link--line-height: 1.5;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 400;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 6px;
+  --radius-ds-sm: 8px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 16px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 112px;
+
+  --shadow-ds-product: 0 12px 32px rgba(28, 39, 58, 0.12);
+}
+
+[data-ds-brand="circleci"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="circleci"] {
+  --color-ds-ink: #fafafa;
+  --color-ds-body: #b7bbc0;
+  --color-ds-ink-muted-80: #b7bbc0;
+  --color-ds-ink-muted-48: #6b7284;
+  --color-ds-divider-soft: #273244;
+  --color-ds-hairline: #3d4f6c;
+  --color-ds-canvas: #1c273a;
+  --color-ds-canvas-parchment: #273244;
+  --color-ds-surface-pearl: #2e3c52;
+  --color-ds-surface-chip-translucent: #3d4f6c;
+}
+
+[data-ds-brand="circleci"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="circleci"] .ds-shell-chrome {
+  --color-ds-ink: #fafafa;
+  --color-ds-body: #b7bbc0;
+  --color-ds-ink-muted-80: #b7bbc0;
+  --color-ds-ink-muted-48: #6b7284;
+  --color-ds-hairline: #3d4f6c;
+  --color-ds-canvas: #1c273a;
+  --color-ds-canvas-parchment: #273244;
+  --color-ds-surface-pearl: #2e3c52;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #3d4f6c;
+}
+
+/**
+ * Algolia — midnight navy + electric blue, Sora display.
+ * Source: getdesign.md / algolia
+ */
+[data-ds-brand="algolia"] {
+  --color-ds-ink: #23263b;
+  --color-ds-body: #374151;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #9698c3;
+  --color-ds-ink-muted-80: #484c7a;
+  --color-ds-ink-muted-48: #9698c3;
+  --color-ds-divider-soft: #f5f5fa;
+  --color-ds-hairline: #d6d6e7;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f6f6f6;
+  --color-ds-surface-pearl: #f9f9f9;
+  --color-ds-surface-tile-1: #000033;
+  --color-ds-surface-tile-2: #111247;
+  --color-ds-surface-tile-3: #242757;
+  --color-ds-surface-black: #000033;
+  --color-ds-surface-chip-translucent: #f5f5fa;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.1;
+  --text-ds-hero-display--letter-spacing: -2px;
+  --text-ds-hero-display--font-weight: 700;
+  --text-ds-display-lg: 42px;
+  --text-ds-display-lg--line-height: 1.2;
+  --text-ds-display-lg--letter-spacing: -1px;
+  --text-ds-display-lg--font-weight: 700;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.3;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 700;
+  --text-ds-lead: 24px;
+  --text-ds-lead--line-height: 1.33;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 300;
+  --text-ds-lead-airy: 19px;
+  --text-ds-lead-airy--line-height: 1.47;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 21px;
+  --text-ds-tagline--line-height: 1.33;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 600;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 600;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0.32px;
+  --text-ds-dense-link--font-weight: 600;
+  --text-ds-caption: 13px;
+  --text-ds-caption--line-height: 1.6;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 13px;
+  --text-ds-caption-strong--line-height: 1.4;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 700;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.5;
+  --text-ds-button-large--letter-spacing: 0.32px;
+  --text-ds-button-large--font-weight: 600;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.7;
+  --text-ds-button-utility--letter-spacing: 0.28px;
+  --text-ds-button-utility--font-weight: 700;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.6;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 11px;
+  --text-ds-micro-legal--line-height: 1.6;
+  --text-ds-micro-legal--letter-spacing: 0.88px;
+  --text-ds-micro-legal--font-weight: 700;
+  --text-ds-nav-link: 16px;
+  --text-ds-nav-link--line-height: 1.5;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 400;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 10px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 40px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 112px;
+
+  --shadow-ds-product: 0 16px 40px rgba(0, 0, 51, 0.12);
+}
+
+[data-ds-brand="algolia"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="algolia"] {
+  --color-ds-ink: #f5f5fa;
+  --color-ds-body: #9698c3;
+  --color-ds-ink-muted-80: #d6d6e7;
+  --color-ds-ink-muted-48: #484c7a;
+  --color-ds-divider-soft: #111247;
+  --color-ds-hairline: #242757;
+  --color-ds-canvas: #000033;
+  --color-ds-canvas-parchment: #111247;
+  --color-ds-surface-pearl: #242757;
+  --color-ds-surface-chip-translucent: #242757;
+}
+
+[data-ds-brand="algolia"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="algolia"] .ds-shell-chrome {
+  --color-ds-ink: #f5f5fa;
+  --color-ds-body: #9698c3;
+  --color-ds-ink-muted-80: #d6d6e7;
+  --color-ds-ink-muted-48: #484c7a;
+  --color-ds-hairline: #242757;
+  --color-ds-canvas: #000033;
+  --color-ds-canvas-parchment: #111247;
+  --color-ds-surface-pearl: #242757;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #242757;
+}
+
+/**
+ * PayPal — monochrome ink + sky moments, heavy display.
+ * PayPal Pro → Inter 900. Source: getdesign.md / paypal
+ */
+[data-ds-brand="paypal"] {
+  --color-ds-ink: #000000;
+  --color-ds-body: #545d68;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #696969;
+  --color-ds-ink-muted-80: #545d68;
+  --color-ds-ink-muted-48: #696969;
+  --color-ds-divider-soft: #f0f2f9;
+  --color-ds-hairline: #cccccc;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f0f2f9;
+  --color-ds-surface-pearl: #f0f2f9;
+  --color-ds-surface-tile-1: #001c64;
+  --color-ds-surface-tile-2: #002991;
+  --color-ds-surface-tile-3: #001c64;
+  --color-ds-surface-black: #000000;
+  --color-ds-surface-chip-translucent: #f0f2f9;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "Inter", system-ui, sans-serif;
+  --font-ds-text: "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1;
+  --text-ds-hero-display--letter-spacing: 0;
+  --text-ds-hero-display--font-weight: 900;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.05;
+  --text-ds-display-lg--letter-spacing: 0;
+  --text-ds-display-lg--font-weight: 900;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.1;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 900;
+  --text-ds-lead: 25px;
+  --text-ds-lead--line-height: 1.4;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 500;
+  --text-ds-lead-airy: 20px;
+  --text-ds-lead-airy--line-height: 1.45;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 500;
+  --text-ds-tagline: 20px;
+  --text-ds-tagline--line-height: 1.4;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 700;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 700;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 500;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.4;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 900;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.45;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 500;
+  --text-ds-caption-strong: 14px;
+  --text-ds-caption-strong--line-height: 1.4;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 700;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.4;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 700;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.45;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.4;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 500;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.4;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 700;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.45;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 500;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 12px;
+  --radius-ds-lg: 25px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 20px;
+  --spacing-ds-xl: 24px;
+  --spacing-ds-xxl: 40px;
+  --spacing-ds-section: 80px;
+
+  --shadow-ds-product: 0 12px 40px rgba(0, 28, 100, 0.12);
+}
+
+[data-ds-brand="paypal"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="paypal"] {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #cccccc;
+  --color-ds-ink-muted-80: #929496;
+  --color-ds-ink-muted-48: #696969;
+  --color-ds-divider-soft: #001c64;
+  --color-ds-hairline: #002991;
+  --color-ds-canvas: #001c64;
+  --color-ds-canvas-parchment: #000000;
+  --color-ds-surface-pearl: #002991;
+  --color-ds-surface-chip-translucent: #002991;
+}
+
+[data-ds-brand="paypal"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="paypal"] .ds-shell-chrome {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #cccccc;
+  --color-ds-ink-muted-80: #929496;
+  --color-ds-ink-muted-48: #696969;
+  --color-ds-hairline: #002991;
+  --color-ds-canvas: #001c64;
+  --color-ds-canvas-parchment: #000000;
+  --color-ds-surface-pearl: #002991;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #002991;
+}
+
+/**
+ * SAP — white canvas, flat blue bands, enterprise chrome.
+ * 72 Brand → IBM Plex Sans. Source: getdesign.md / sap
+ */
+[data-ds-brand="sap"] {
+  --color-ds-ink: #000000;
+  --color-ds-body: #223548;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #475e75;
+  --color-ds-ink-muted-80: #3c3c3c;
+  --color-ds-ink-muted-48: #545454;
+  --color-ds-divider-soft: #f5f6f7;
+  --color-ds-hairline: #eaecee;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f5f6f7;
+  --color-ds-surface-pearl: #eaecee;
+  --color-ds-surface-tile-1: #022879;
+  --color-ds-surface-tile-2: #0040b0;
+  --color-ds-surface-tile-3: #022879;
+  --color-ds-surface-black: #000000;
+  --color-ds-surface-chip-translucent: #ebf8ff;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+  --font-ds-text: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 48px;
+  --text-ds-hero-display--line-height: 1.1;
+  --text-ds-hero-display--letter-spacing: 0;
+  --text-ds-hero-display--font-weight: 700;
+  --text-ds-display-lg: 36px;
+  --text-ds-display-lg--line-height: 1.1;
+  --text-ds-display-lg--letter-spacing: 0;
+  --text-ds-display-lg--font-weight: 500;
+  --text-ds-display-md: 32px;
+  --text-ds-display-md--line-height: 1.1;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 500;
+  --text-ds-lead: 28px;
+  --text-ds-lead--line-height: 1.1;
+  --text-ds-lead--letter-spacing: 0;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 20px;
+  --text-ds-lead-airy--line-height: 1.5;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 20px;
+  --text-ds-tagline--line-height: 1.1;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 500;
+  --text-ds-body-strong: 18px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 500;
+  --text-ds-body: 18px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 400;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.5;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 15px;
+  --text-ds-caption-strong--line-height: 1.4;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 500;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.1;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 15px;
+  --text-ds-button-utility--line-height: 1.4;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 400;
+  --text-ds-fine-print: 14px;
+  --text-ds-fine-print--line-height: 1.5;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 14px;
+  --text-ds-micro-legal--line-height: 1.5;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 400;
+  --text-ds-nav-link: 15px;
+  --text-ds-nav-link--line-height: 1.4;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 400;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 4px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 12px;
+  --radius-ds-pill: 8px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 72px;
+
+  --shadow-ds-product: 0 4px 16px rgba(2, 40, 121, 0.08);
+}
+
+[data-ds-brand="sap"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="sap"] {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #eaecee;
+  --color-ds-ink-muted-80: #c5cbcf;
+  --color-ds-ink-muted-48: #475e75;
+  --color-ds-divider-soft: #022879;
+  --color-ds-hairline: #0040b0;
+  --color-ds-canvas: #022879;
+  --color-ds-canvas-parchment: #001a4d;
+  --color-ds-surface-pearl: #0040b0;
+  --color-ds-surface-chip-translucent: #0040b0;
+}
+
+[data-ds-brand="sap"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="sap"] .ds-shell-chrome {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #eaecee;
+  --color-ds-ink-muted-80: #c5cbcf;
+  --color-ds-ink-muted-48: #475e75;
+  --color-ds-hairline: #0040b0;
+  --color-ds-canvas: #022879;
+  --color-ds-canvas-parchment: #001a4d;
+  --color-ds-surface-pearl: #0040b0;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #0040b0;
+}
+
+/* ─── Cursor — warm cream editorial · Inter @ 400 display · 8px CTAs ─── */
+[data-ds-brand="cursor"] {
+  --color-ds-ink: #26251e;
+  --color-ds-body: #5a5852;
+  --color-ds-body-on-dark: #f7f7f4;
+  --color-ds-body-muted: #a09c92;
+  --color-ds-ink-muted-80: #807d72;
+  --color-ds-ink-muted-48: #a09c92;
+  --color-ds-divider-soft: #efeee8;
+  --color-ds-hairline: #e6e5e0;
+  --color-ds-canvas: #f7f7f4;
+  --color-ds-canvas-parchment: #fafaf7;
+  --color-ds-surface-pearl: #ffffff;
+  --color-ds-surface-tile-1: #26251e;
+  --color-ds-surface-tile-2: #3a3933;
+  --color-ds-surface-tile-3: #26251e;
+  --color-ds-surface-black: #26251e;
+  --color-ds-surface-chip-translucent: #e6e5e0;
+  --color-ds-on-dark: #f7f7f4;
+
+  /* CursorGothic → Outfit (editorial grotesque; Inter was the documented fallback) */
+  --font-ds-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-ds-text: "Outfit", "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.1;
+  --text-ds-hero-display--letter-spacing: -1.68px;
+  --text-ds-hero-display--font-weight: 400;
+  --text-ds-display-lg: 36px;
+  --text-ds-display-lg--line-height: 1.2;
+  --text-ds-display-lg--letter-spacing: -0.72px;
+  --text-ds-display-lg--font-weight: 400;
+  --text-ds-display-md: 26px;
+  --text-ds-display-md--line-height: 1.25;
+  --text-ds-display-md--letter-spacing: -0.325px;
+  --text-ds-display-md--font-weight: 400;
+  --text-ds-lead: 22px;
+  --text-ds-lead--line-height: 1.3;
+  --text-ds-lead--letter-spacing: -0.11px;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 18px;
+  --text-ds-lead-airy--line-height: 1.4;
+  --text-ds-lead-airy--letter-spacing: 0;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 18px;
+  --text-ds-tagline--line-height: 1.4;
+  --text-ds-tagline--letter-spacing: 0;
+  --text-ds-tagline--font-weight: 600;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 600;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 16px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 13px;
+  --text-ds-caption--line-height: 1.4;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 13px;
+  --text-ds-caption-strong--line-height: 1.4;
+  --text-ds-caption-strong--letter-spacing: 0;
+  --text-ds-caption-strong--font-weight: 600;
+  --text-ds-button-large: 14px;
+  --text-ds-button-large--line-height: 1;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.3;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 13px;
+  --text-ds-fine-print--line-height: 1.4;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 11px;
+  --text-ds-micro-legal--line-height: 1.4;
+  --text-ds-micro-legal--letter-spacing: 0.88px;
+  --text-ds-micro-legal--font-weight: 600;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.4;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 500;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 12px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 80px;
+
+  --shadow-ds-product: none;
+}
+
+[data-ds-brand="cursor"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="cursor"] {
+  --color-ds-ink: #f7f7f4;
+  --color-ds-body: #cfcbc3;
+  --color-ds-ink-muted-80: #a09c92;
+  --color-ds-ink-muted-48: #807d72;
+  --color-ds-divider-soft: #3a3933;
+  --color-ds-hairline: #3a3933;
+  --color-ds-canvas: #1a1916;
+  --color-ds-canvas-parchment: #26251e;
+  --color-ds-surface-pearl: #2e2d28;
+  --color-ds-surface-chip-translucent: #3a3933;
+}
+
+[data-ds-brand="cursor"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="cursor"] .ds-shell-chrome {
+  --color-ds-ink: #f7f7f4;
+  --color-ds-body: #cfcbc3;
+  --color-ds-ink-muted-80: #a09c92;
+  --color-ds-ink-muted-48: #807d72;
+  --color-ds-hairline: #3a3933;
+  --color-ds-canvas: #1a1916;
+  --color-ds-canvas-parchment: #26251e;
+  --color-ds-surface-pearl: #2e2d28;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #3a3933;
+}
+
+/* ─── Linear — precise product · Inter @ 600 display · lavender ─── */
+[data-ds-brand="linear"] {
+  --color-ds-ink: #0f1011;
+  --color-ds-body: #3e3e44;
+  --color-ds-body-on-dark: #f7f8f8;
+  --color-ds-body-muted: #8a8f98;
+  --color-ds-ink-muted-80: #62666d;
+  --color-ds-ink-muted-48: #8a8f98;
+  --color-ds-divider-soft: #f5f6f6;
+  --color-ds-hairline: #e6e7e8;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f5f6f6;
+  --color-ds-surface-pearl: #f6f7f7;
+  --color-ds-surface-tile-1: #0f1011;
+  --color-ds-surface-tile-2: #141516;
+  --color-ds-surface-tile-3: #18191a;
+  --color-ds-surface-black: #010102;
+  --color-ds-surface-chip-translucent: #eceef8;
+  --color-ds-on-dark: #f7f8f8;
+
+  --font-ds-display: "Inter", system-ui, sans-serif;
+  --font-ds-text: "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 56px;
+  --text-ds-hero-display--line-height: 1.1;
+  --text-ds-hero-display--letter-spacing: -1.8px;
+  --text-ds-hero-display--font-weight: 600;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.15;
+  --text-ds-display-lg--letter-spacing: -1px;
+  --text-ds-display-lg--font-weight: 600;
+  --text-ds-display-md: 28px;
+  --text-ds-display-md--line-height: 1.2;
+  --text-ds-display-md--letter-spacing: -0.6px;
+  --text-ds-display-md--font-weight: 600;
+  --text-ds-lead: 20px;
+  --text-ds-lead--line-height: 1.4;
+  --text-ds-lead--letter-spacing: -0.2px;
+  --text-ds-lead--font-weight: 400;
+  --text-ds-lead-airy: 18px;
+  --text-ds-lead-airy--line-height: 1.5;
+  --text-ds-lead-airy--letter-spacing: -0.1px;
+  --text-ds-lead-airy--font-weight: 400;
+  --text-ds-tagline: 22px;
+  --text-ds-tagline--line-height: 1.25;
+  --text-ds-tagline--letter-spacing: -0.4px;
+  --text-ds-tagline--font-weight: 500;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: -0.05px;
+  --text-ds-body-strong--font-weight: 500;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: -0.05px;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 14px;
+  --text-ds-dense-link--line-height: 1.5;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 12px;
+  --text-ds-caption--line-height: 1.4;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 13px;
+  --text-ds-caption-strong--line-height: 1.3;
+  --text-ds-caption-strong--letter-spacing: 0.4px;
+  --text-ds-caption-strong--font-weight: 500;
+  --text-ds-button-large: 14px;
+  --text-ds-button-large--line-height: 1.2;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 14px;
+  --text-ds-button-utility--line-height: 1.2;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 12px;
+  --text-ds-fine-print--line-height: 1.4;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.4;
+  --text-ds-micro-legal--letter-spacing: 0;
+  --text-ds-micro-legal--font-weight: 400;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.5;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 400;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 12px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 32px;
+  --spacing-ds-xxl: 48px;
+  --spacing-ds-section: 96px;
+
+  --shadow-ds-product: none;
+}
+
+[data-ds-brand="linear"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="linear"] {
+  --color-ds-ink: #f7f8f8;
+  --color-ds-body: #d0d6e0;
+  --color-ds-ink-muted-80: #8a8f98;
+  --color-ds-ink-muted-48: #62666d;
+  --color-ds-divider-soft: #18191a;
+  --color-ds-hairline: #23252a;
+  --color-ds-canvas: #010102;
+  --color-ds-canvas-parchment: #0f1011;
+  --color-ds-surface-pearl: #141516;
+  --color-ds-surface-chip-translucent: #191a1b;
+}
+
+[data-ds-brand="linear"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="linear"] .ds-shell-chrome {
+  --color-ds-ink: #f7f8f8;
+  --color-ds-body: #d0d6e0;
+  --color-ds-ink-muted-80: #8a8f98;
+  --color-ds-ink-muted-48: #62666d;
+  --color-ds-hairline: #23252a;
+  --color-ds-canvas: #010102;
+  --color-ds-canvas-parchment: #0f1011;
+  --color-ds-surface-pearl: #141516;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #23252a;
+}
+
+/* ─── Notion — warm paper · Inter @ 700 display · pill CTAs ─── */
+[data-ds-brand="notion"] {
+  --color-ds-ink: #000000;
+  --color-ds-body: #31302e;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #a39e98;
+  --color-ds-ink-muted-80: #615d59;
+  --color-ds-ink-muted-48: #a39e98;
+  --color-ds-divider-soft: #f6f5f4;
+  --color-ds-hairline: #e6e6e6;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f6f5f4;
+  --color-ds-surface-pearl: #f6f5f4;
+  --color-ds-surface-tile-1: #213183;
+  --color-ds-surface-tile-2: #31302e;
+  --color-ds-surface-tile-3: #213183;
+  --color-ds-surface-black: #000000;
+  --color-ds-surface-chip-translucent: #eef5fc;
+  --color-ds-on-dark: #ffffff;
+
+  --font-ds-display: "Inter", system-ui, sans-serif;
+  --font-ds-text: "Inter", system-ui, sans-serif;
+
+  --text-ds-hero-display: 54px;
+  --text-ds-hero-display--line-height: 1.04;
+  --text-ds-hero-display--letter-spacing: -1.875px;
+  --text-ds-hero-display--font-weight: 700;
+  --text-ds-display-lg: 40px;
+  --text-ds-display-lg--line-height: 1.1;
+  --text-ds-display-lg--letter-spacing: -1px;
+  --text-ds-display-lg--font-weight: 700;
+  --text-ds-display-md: 26px;
+  --text-ds-display-md--line-height: 1.23;
+  --text-ds-display-md--letter-spacing: -0.625px;
+  --text-ds-display-md--font-weight: 700;
+  --text-ds-lead: 22px;
+  --text-ds-lead--line-height: 1.27;
+  --text-ds-lead--letter-spacing: -0.25px;
+  --text-ds-lead--font-weight: 700;
+  --text-ds-lead-airy: 20px;
+  --text-ds-lead-airy--line-height: 1.4;
+  --text-ds-lead-airy--letter-spacing: -0.125px;
+  --text-ds-lead-airy--font-weight: 600;
+  --text-ds-tagline: 20px;
+  --text-ds-tagline--line-height: 1.4;
+  --text-ds-tagline--letter-spacing: -0.125px;
+  --text-ds-tagline--font-weight: 600;
+  --text-ds-body-strong: 16px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 600;
+  --text-ds-body: 16px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-dense-link: 15px;
+  --text-ds-dense-link--line-height: 1.33;
+  --text-ds-dense-link--letter-spacing: 0;
+  --text-ds-dense-link--font-weight: 500;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.43;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-caption-strong: 12px;
+  --text-ds-caption-strong--line-height: 1.33;
+  --text-ds-caption-strong--letter-spacing: 0.125px;
+  --text-ds-caption-strong--font-weight: 600;
+  --text-ds-button-large: 16px;
+  --text-ds-button-large--line-height: 1.5;
+  --text-ds-button-large--letter-spacing: 0;
+  --text-ds-button-large--font-weight: 500;
+  --text-ds-button-utility: 15px;
+  --text-ds-button-utility--line-height: 1.33;
+  --text-ds-button-utility--letter-spacing: 0;
+  --text-ds-button-utility--font-weight: 500;
+  --text-ds-fine-print: 14px;
+  --text-ds-fine-print--line-height: 1.43;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-fine-print--font-weight: 400;
+  --text-ds-micro-legal: 12px;
+  --text-ds-micro-legal--line-height: 1.33;
+  --text-ds-micro-legal--letter-spacing: 0.125px;
+  --text-ds-micro-legal--font-weight: 600;
+  --text-ds-nav-link: 15px;
+  --text-ds-nav-link--line-height: 1.33;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 400;
+
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 5px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 12px;
+  --radius-ds-pill: 9999px;
+  --radius-ds-full: 9999px;
+
+  --spacing-ds-xxs: 4px;
+  --spacing-ds-xs: 8px;
+  --spacing-ds-sm: 12px;
+  --spacing-ds-md: 16px;
+  --spacing-ds-lg: 24px;
+  --spacing-ds-xl: 28px;
+  --spacing-ds-xxl: 32px;
+  --spacing-ds-section: 64px;
+
+  --shadow-ds-product:
+    rgba(0, 0, 0, 0.01) 0 0.175px 1.041px,
+    rgba(0, 0, 0, 0.02) 0 0.8px 2.925px,
+    rgba(0, 0, 0, 0.027) 0 2.025px 7.847px,
+    rgba(0, 0, 0, 0.04) 0 4px 18px;
+}
+
+[data-ds-brand="notion"][data-ds-theme="dark"],
+[data-ds-theme="dark"][data-ds-brand="notion"] {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #e6e6e6;
+  --color-ds-ink-muted-80: #a39e98;
+  --color-ds-ink-muted-48: #615d59;
+  --color-ds-divider-soft: #2a2a3a;
+  --color-ds-hairline: #3a3a4a;
+  --color-ds-canvas: #213183;
+  --color-ds-canvas-parchment: #1a275f;
+  --color-ds-surface-pearl: #2a3a8a;
+  --color-ds-surface-chip-translucent: #2a3a8a;
+}
+
+[data-ds-brand="notion"][data-ds-theme="semi-dark"] .ds-shell-chrome,
+[data-ds-theme="semi-dark"][data-ds-brand="notion"] .ds-shell-chrome {
+  --color-ds-ink: #ffffff;
+  --color-ds-body: #e6e6e6;
+  --color-ds-ink-muted-80: #a39e98;
+  --color-ds-ink-muted-48: #615d59;
+  --color-ds-hairline: #3a3a4a;
+  --color-ds-canvas: #213183;
+  --color-ds-canvas-parchment: #1a275f;
+  --color-ds-surface-pearl: #2a3a8a;
+  background-color: var(--color-ds-primary);
+  background-image: linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48));
+  box-shadow: none;
+  border-color: #3a3a4a;
+}

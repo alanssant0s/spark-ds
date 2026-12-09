@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "./design-tokens.css";
+@import "./themes.css";
+@import "./brands.css";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-ds-text);
+    font-size: var(--text-ds-body);
+    line-height: var(--text-ds-body--line-height);
+    letter-spacing: var(--text-ds-body--letter-spacing);
+    font-weight: var(--text-ds-body--font-weight);
+    color: var(--color-ds-ink);
+    background-color: var(--color-ds-canvas);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-ds-primary) 22%, transparent);
+  }
+}

@@ -1,0 +1,46 @@
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "../../lib/cn";
+
+export type IconButtonSize = "sm" | "md" | "lg";
+
+export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Visual label for accessibility — required unless aria-label is set. */
+  label: string;
+  size?: IconButtonSize;
+  children: ReactNode;
+};
+
+const sizeClass: Record<IconButtonSize, string> = {
+  sm: "size-7 rounded-ds-md text-[15px]",
+  md: "size-9 rounded-ds-md text-[17px]",
+  lg: "size-11 rounded-ds-full text-[18px]",
+};
+
+/**
+ * Compact glyph control for toolbars and table row actions.
+ * Prefer labeled Button for import/export-class verbs in page chrome.
+ */
+export function IconButton({
+  label,
+  size = "sm",
+  className,
+  type = "button",
+  children,
+  ...props
+}: IconButtonProps) {
+  return (
+    <button
+      type={type}
+      aria-label={props["aria-label"] ?? label}
+      title={props.title ?? label}
+      className={cn(
+        "inline-flex items-center justify-center text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40 active:scale-95",
+        sizeClass[size],
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}

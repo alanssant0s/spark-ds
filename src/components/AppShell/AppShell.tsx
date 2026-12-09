@@ -1,0 +1,827 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { cn } from "../../lib/cn";
+import {
+  CloseGlyph,
+  MenuGlyph,
+  SideChevronGlyph,
+  SidebarCollapseGlyph,
+  SidebarExpandGlyph,
+} from "../../lib/icons";
+import { useBodyScrollLock } from "../../lib/useBodyScrollLock";
+import type { DsBrand } from "../../theme/brands";
+import type { DsNavLayout, DsTheme } from "../../theme/types";
+import { Text } from "../Text";
+import { Avatar } from "../Avatar";
+import { Breadcrumb, type BreadcrumbItem } from "../Breadcrumb";
+import {
+  CommandSearch,
+  type CommandSearchItem,
+} from "../CommandSearch";
+import { DropdownMenu, type DropdownItem } from "../DropdownMenu";
+import { BrandLockup, LumenMark } from "../LumenLogo";
+import {
+  NotificationsMenu,
+  type NotificationPreviewItem,
+} from "../NotificationsMenu";
+
+const SIDEBAR_COLLAPSED_KEY = "lumen-ds-sidebar-collapsed";
+const SIDEBAR_WIDTH_EXPANDED = 248;
+/** Legis VerticalNav `collapsedWidth={71}` */
+const SIDEBAR_WIDTH_COLLAPSED = 71;
+
+export type AppNavItem = {
+  id: string;
+  label: string;
+  active?: boolean;
+  onSelect?: () => void;
+  icon?: ReactNode;
+  section?: string;
+  children?: AppNavItem[];
+};
+
+export type AppShellProps = {
+  title?: string;
+  navItems: AppNavItem[];
+  userName?: string;
+  /** Clique na logo → home da aplicação. */
+  onLogoClick?: () => void;
+  onLogout?: () => void;
+  onOpenProfile?: () => void;
+  onOpenSettings?: () => void;
+  onOpenNotifications?: () => void;
+  notifications?: NotificationPreviewItem[];
+  breadcrumb?: BreadcrumbItem[];
+  /** Extra command-palette entries beyond the nav tree. */
+  searchItems?: CommandSearchItem[];
+  searchPlaceholder?: string;
+  topbarExtra?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  notificationCount?: number;
+  stickyTopOffsetPx?: number;
+  theme?: DsTheme;
+  navLayout?: DsNavLayout;
+  /** Visual language — mirrors document `data-ds-brand`. */
+  brand?: DsBrand;
+  /** Sidebar colapsada (ícones + popout). Só layout vertical. */
+  defaultSidebarCollapsed?: boolean;
+};
+
+function flattenNavForSearch(
+  items: AppNavItem[],
+  parentLabel?: string,
+): CommandSearchItem[] {
+  const results: CommandSearchItem[] = [];
+  for (const item of items) {
+    const pathLabel = parentLabel ? `${parentLabel} › ${item.label}` : item.label;
+    if (item.children?.length) {
+      results.push(...flattenNavForSearch(item.children, item.label));
+    } else if (item.onSelect) {
+      results.push({
+        id: `nav-${item.id}`,
+        label: item.label,
+        description: parentLabel ? pathLabel : item.section,
+        section: item.section ?? parentLabel ?? "Navegação",
+        icon: item.icon,
+        onSelect: item.onSelect,
+      });
+    }
+  }
+  return results;
+}
+
+function groupNav(navItems: AppNavItem[]) {
+  return navItems.reduce<Record<string, AppNavItem[]>>((acc, item) => {
+    const key = item.section ?? "Principal";
+    acc[key] = acc[key] ? [...acc[key], item] : [item];
+    return acc;
+  }, {});
+}
+
+function itemOrChildActive(item: AppNavItem): boolean {
+  if (item.active) return true;
+  return Boolean(item.children?.some((child) => itemOrChildActive(child)));
+}
+
+/** Wraps leaf `onSelect` so the mobile drawer can close after navigation. */
+function withNavClose(items: AppNavItem[], onClose: () => void): AppNavItem[] {
+  return items.map((item) => ({
+    ...item,
+    onSelect: item.onSelect
+      ? () => {
+          item.onSelect?.();
+          if (!item.children?.length) onClose();
+        }
+      : undefined,
+    children: item.children ? withNavClose(item.children, onClose) : undefined,
+  }));
+}
+
+function BrandMark({ onLogoClick }: { onLogoClick?: () => void }) {
+  return <BrandLockup onClick={onLogoClick} />;
+}
+
+function navItemsToDropdown(items: AppNavItem[]): DropdownItem[] {
+  return items.flatMap((child) => {
+    if (child.children?.length) {
+      return child.children.map((nested) => ({
+        id: nested.id,
+        label: `${child.label} · ${nested.label}`,
+        onSelect: () => nested.onSelect?.(),
+      }));
+    }
+    return [
+      {
+        id: child.id,
+        label: child.label,
+        onSelect: () => child.onSelect?.(),
+      },
+    ];
+  });
+}
+
+function NavLeaf({
+  item,
+  compact = false,
+  nested = false,
+  collapsed = false,
+}: {
+  item: AppNavItem;
+  compact?: boolean;
+  nested?: boolean;
+  collapsed?: boolean;
+}) {
+  if (collapsed) {
+    return (
+      <button
+        type="button"
+        onClick={item.onSelect}
+        title={item.label}
+        aria-label={item.label}
+        className={cn(
+          "group mx-auto flex size-10 cursor-pointer items-center justify-center rounded-ds-md transition-colors",
+          item.active
+            ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
+            : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+        )}
+      >
+        <span className="inline-flex size-5 items-center justify-center" aria-hidden>
+          {item.icon ?? (
+            <span className="size-1.5 rounded-full bg-current opacity-70" />
+          )}
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={item.onSelect}
+      className={cn(
+        "group flex w-full cursor-pointer items-center text-left transition-all duration-200",
+        compact
+          ? "gap-2 rounded-ds-pill px-3 py-2"
+          : cn("gap-3 rounded-ds-md px-3 py-2.5", nested && "pl-10"),
+        item.active
+          ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ds-primary)_22%,transparent)]"
+          : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+      )}
+    >
+      {item.icon ? (
+        <span
+          className={cn(
+            "inline-flex size-5 shrink-0 items-center justify-center",
+            item.active ? "opacity-100" : "opacity-70 group-hover:opacity-100",
+          )}
+          aria-hidden
+        >
+          {item.icon}
+        </span>
+      ) : null}
+      <span className="font-ds-text text-ds-caption font-medium tracking-[-0.224px] whitespace-nowrap">
+        {item.label}
+      </span>
+    </button>
+  );
+}
+
+/** Expandido: accordion inline. */
+function NavBranch({ item }: { item: AppNavItem }) {
+  const childActive = itemOrChildActive(item);
+  const [open, setOpen] = useState(childActive);
+
+  useEffect(() => {
+    if (childActive) setOpen(true);
+  }, [childActive]);
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((value) => !value);
+          item.onSelect?.();
+        }}
+        className={cn(
+          "group flex w-full cursor-pointer items-center gap-3 rounded-ds-md px-3 py-2.5 text-left transition-all duration-200",
+          childActive && !item.children?.some((c) => c.active)
+            ? "bg-ds-surface-pearl text-ds-ink"
+            : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+        )}
+        aria-expanded={open}
+      >
+        {item.icon ? (
+          <span className="inline-flex size-5 shrink-0 items-center justify-center opacity-70" aria-hidden>
+            {item.icon}
+          </span>
+        ) : null}
+        <span className="flex-1 font-ds-text text-ds-caption font-medium tracking-[-0.224px]">
+          {item.label}
+        </span>
+        <SideChevronGlyph open={open} />
+      </button>
+      {open && item.children ? (
+        <div className="mt-0.5 flex flex-col gap-0.5">
+          {item.children.map((child) =>
+            child.children?.length ? (
+              <NavBranch key={child.id} item={child} />
+            ) : (
+              <NavLeaf key={child.id} item={child} nested />
+            ),
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Colapsado: só menu suspenso (sem filhos inline). */
+function NavCollapsedBranch({ item }: { item: AppNavItem }) {
+  const active = itemOrChildActive(item);
+  return (
+    <DropdownMenu
+      side="right"
+      align="left"
+      header={item.label}
+      className="w-full justify-center"
+      trigger={
+        <button
+          type="button"
+          title={item.label}
+          aria-label={item.label}
+          aria-haspopup="menu"
+          className={cn(
+            "flex size-10 cursor-pointer items-center justify-center rounded-ds-md transition-colors",
+            active
+              ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
+              : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+          )}
+        >
+          <span className="inline-flex size-5 items-center justify-center" aria-hidden>
+            {item.icon ?? (
+              <span className="size-1.5 rounded-full bg-current opacity-70" />
+            )}
+          </span>
+        </button>
+      }
+      items={navItemsToDropdown(item.children ?? [])}
+    />
+  );
+}
+
+function NavItem({
+  item,
+  compact = false,
+  collapsed = false,
+}: {
+  item: AppNavItem;
+  compact?: boolean;
+  collapsed?: boolean;
+}) {
+  if (collapsed) {
+    if (item.children?.length) {
+      return <NavCollapsedBranch item={item} />;
+    }
+    return <NavLeaf item={item} collapsed />;
+  }
+
+  if (item.children?.length && !compact) {
+    return <NavBranch item={item} />;
+  }
+
+  if (item.children?.length && compact) {
+    return (
+      <DropdownMenu
+        side="bottom"
+        align="left"
+        header={item.label}
+        trigger={
+          <button
+            type="button"
+            aria-haspopup="menu"
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-2 rounded-ds-pill px-3 py-2 font-ds-text text-ds-caption font-medium transition-colors",
+              itemOrChildActive(item)
+                ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
+                : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
+            )}
+          >
+            {item.icon}
+            {item.label}
+            <SideChevronGlyph open={false} />
+          </button>
+        }
+        items={navItemsToDropdown(item.children)}
+      />
+    );
+  }
+
+  return <NavLeaf item={item} compact={compact} />;
+}
+
+function SidebarNav({
+  sections,
+  showPlanCard = true,
+  onLogoClick,
+  collapsed,
+  onToggleCollapsed,
+}: {
+  sections: Record<string, AppNavItem[]>;
+  showPlanCard?: boolean;
+  onLogoClick?: () => void;
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
+}) {
+  return (
+    <>
+      <div
+        className={cn(
+          "flex shrink-0 border-b border-ds-hairline",
+          collapsed
+            ? "flex-col items-center gap-2 px-2 py-3"
+            : "h-14 items-center gap-2 px-3",
+        )}
+      >
+        {collapsed ? (
+          <>
+            <button
+              type="button"
+              onClick={onLogoClick}
+              className="cursor-pointer rounded-ds-md"
+              aria-label="Ir para o início"
+            >
+              <LumenMark width={32} height={32} />
+            </button>
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              title="Abrir menu"
+              aria-label="Abrir menu"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+            >
+              <SidebarExpandGlyph className="size-[18px]" />
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="min-w-0 flex-1">
+              <BrandMark onLogoClick={onLogoClick} />
+            </div>
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              title="Ocultar menu"
+              aria-label="Ocultar menu"
+              className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-ds-md bg-ds-surface-pearl text-ds-ink-muted-80 transition-colors hover:text-ds-ink"
+            >
+              <SidebarCollapseGlyph className="size-[18px]" />
+            </button>
+          </>
+        )}
+      </div>
+      <nav
+        className={cn(
+          "flex flex-1 flex-col overflow-y-auto",
+          collapsed ? "gap-1 p-2" : "gap-5 p-3",
+        )}
+      >
+        {Object.entries(sections).map(([section, items]) => (
+          <div key={section}>
+            {!collapsed ? (
+              <Text
+                variant="micro-legal"
+                tone="muted-48"
+                className="mb-2 block px-3 tracking-[0.12em] uppercase"
+              >
+                {section}
+              </Text>
+            ) : null}
+            <div className={cn("flex flex-col", collapsed ? "gap-1" : "gap-0.5")}>
+              {items.map((item) => (
+                <NavItem key={item.id} item={item} collapsed={collapsed} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+      {showPlanCard && !collapsed ? (
+        <div className="border-t border-ds-hairline p-4">
+          <div className="rounded-ds-lg bg-gradient-to-br from-ds-primary/10 via-ds-canvas-parchment to-ds-canvas p-3">
+            <Text variant="caption-strong" as="p">
+              Plano Pro
+            </Text>
+            <Text variant="fine-print" tone="muted-80" className="mt-1 block">
+              Showcase mock · tokens Apple
+            </Text>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function MobileNavDrawer({
+  open,
+  onClose,
+  sections,
+  stickyTopOffsetPx,
+  onLogoClick,
+  accentStyle,
+}: {
+  open: boolean;
+  onClose: () => void;
+  sections: Record<string, AppNavItem[]>;
+  stickyTopOffsetPx: number;
+  onLogoClick?: () => void;
+  accentStyle?: { backgroundColor: string; backgroundImage: string };
+}) {
+  useBodyScrollLock(open);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[280] md:hidden"
+      style={{ top: stickyTopOffsetPx }}
+      data-ds-mobile-nav
+    >
+      <button
+        type="button"
+        aria-label="Fechar menu"
+        className="absolute inset-0 bg-ds-surface-black/40 backdrop-blur-[2px]"
+        onClick={onClose}
+      />
+      <aside
+        id="ds-mobile-nav"
+        role="dialog"
+        aria-modal
+        aria-label="Navegação"
+        className={cn(
+          "ds-shell-chrome absolute inset-y-0 left-0 flex w-[min(288px,88vw)] flex-col border-r border-ds-hairline shadow-[0_8px_40px_rgba(0,0,0,0.18)]",
+          !accentStyle && "bg-ds-canvas",
+        )}
+        style={accentStyle}
+      >
+        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-ds-hairline px-4">
+          <BrandMark
+            onLogoClick={
+              onLogoClick
+                ? () => {
+                    onLogoClick();
+                    onClose();
+                  }
+                : undefined
+            }
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-ds-md text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink"
+            aria-label="Fechar menu"
+          >
+            <CloseGlyph className="size-4" />
+          </button>
+        </div>
+        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto p-3">
+          {Object.entries(sections).map(([section, items]) => (
+            <div key={section}>
+              <Text
+                variant="micro-legal"
+                tone="muted-48"
+                className="mb-2 block px-3 tracking-[0.12em] uppercase"
+              >
+                {section}
+              </Text>
+              <div className="flex flex-col gap-0.5">
+                {items.map((item) => (
+                  <NavItem key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </aside>
+    </div>,
+    document.body,
+  );
+}
+
+function readSidebarCollapsed(fallback: boolean): boolean {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+    if (stored === "1") return true;
+    if (stored === "0") return false;
+  } catch {
+    /* ignore */
+  }
+  return fallback;
+}
+
+export function AppShell({
+  title: _title = "Lumen DS",
+  navItems,
+  userName = "Ana Silva",
+  onLogoClick,
+  onLogout,
+  onOpenProfile,
+  onOpenSettings,
+  onOpenNotifications,
+  notifications = [],
+  breadcrumb,
+  searchItems = [],
+  searchPlaceholder = "Buscar no Lumen…",
+  topbarExtra,
+  children,
+  className,
+  notificationCount,
+  stickyTopOffsetPx = 0,
+  theme = "light",
+  navLayout = "vertical",
+  brand = "apple",
+  defaultSidebarCollapsed = false,
+}: AppShellProps) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
+    readSidebarCollapsed(defaultSidebarCollapsed),
+  );
+
+  const toggleSidebarCollapsed = () => {
+    setSidebarCollapsed((value) => {
+      const next = !value;
+      try {
+        window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
+
+  const sections = groupNav(navItems);
+  const mobileSections = useMemo(
+    () => groupNav(withNavClose(navItems, () => setMobileNavOpen(false))),
+    [navItems],
+  );
+
+  const commandItems = useMemo(() => {
+    const fromNav = flattenNavForSearch(navItems);
+    const seen = new Set(fromNav.map((item) => item.id));
+    const extras = searchItems.filter((item) => !seen.has(item.id));
+    return [...fromNav, ...extras];
+  }, [navItems, searchItems]);
+
+  const shellMinHeight =
+    stickyTopOffsetPx > 0 ? `calc(100vh - ${stickyTopOffsetPx}px)` : "100vh";
+  const isHorizontal = navLayout === "horizontal";
+  /**
+   * Dark: chrome preto sólido.
+   * Semi-dark: chrome com tint do accent — sidebar (vertical) ou topbar (horizontal);
+   * conteúdo + topbar vertical ficam claros.
+   */
+  const topbarIsDark =
+    theme === "dark" || (theme === "semi-dark" && isHorizontal);
+  /** Semi-dark: accent flat + filtro preto por cima. */
+  const accentChromeStyle =
+    theme === "semi-dark"
+      ? {
+          backgroundColor: "var(--color-ds-primary)",
+          backgroundImage: "linear-gradient(rgb(0 0 0 / 0.48), rgb(0 0 0 / 0.48))",
+          boxShadow: "none",
+        }
+      : undefined;
+  const topbarSurfaceClass =
+    theme === "dark"
+      ? "bg-ds-canvas-parchment"
+      : theme === "semi-dark" && isHorizontal
+        ? undefined
+        : "bg-ds-canvas/80";
+  const sidebarSurfaceClass =
+    theme === "semi-dark"
+      ? undefined
+      : theme === "dark"
+        ? "bg-ds-canvas-parchment"
+        : "bg-ds-canvas/80";
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        setMobileNavOpen(false);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const userMenuItems: DropdownItem[] = [
+    ...(onOpenProfile
+      ? [
+          {
+            id: "profile",
+            label: "Perfil",
+            onSelect: () => onOpenProfile(),
+          } satisfies DropdownItem,
+        ]
+      : []),
+    ...(onOpenSettings
+      ? [
+          {
+            id: "settings",
+            label: "Configurações",
+            onSelect: () => onOpenSettings(),
+          } satisfies DropdownItem,
+        ]
+      : []),
+    {
+      id: "logout",
+      label: "Sair",
+      danger: true,
+      onSelect: () => onLogout?.(),
+    },
+  ];
+
+  const menuButton = !isHorizontal ? (
+    <button
+      type="button"
+      onClick={() => setMobileNavOpen(true)}
+      className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-ds-md text-ds-ink transition-colors hover:bg-ds-surface-pearl md:hidden"
+      aria-label="Abrir menu"
+      aria-expanded={mobileNavOpen}
+      aria-controls="ds-mobile-nav"
+    >
+      <MenuGlyph className="size-5" />
+    </button>
+  ) : null;
+
+  const closeMobileNav = () => setMobileNavOpen(false);
+
+  const topActions = (
+    <div className="ml-auto flex shrink-0 items-center gap-2">
+      {topbarExtra}
+      {onOpenNotifications || notifications.length > 0 ? (
+        <NotificationsMenu
+          items={notifications}
+          unreadCount={notificationCount}
+          onViewAll={onOpenNotifications}
+        />
+      ) : null}
+      <DropdownMenu
+        trigger={
+          <button
+            type="button"
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-ds-pill border border-ds-hairline bg-ds-canvas px-2.5 transition-colors hover:bg-ds-surface-pearl"
+            aria-label={`Conta de ${userName}`}
+          >
+            <Avatar name={userName} size="sm" />
+            <Text variant="caption" className="hidden sm:inline">
+              {userName}
+            </Text>
+          </button>
+        }
+        items={userMenuItems}
+      />
+    </div>
+  );
+
+  return (
+    <div
+      className={cn("ds-shell-root", className)}
+      data-ds-theme={theme}
+      data-ds-nav={navLayout}
+      data-ds-brand={brand}
+      style={{ minHeight: shellMinHeight }}
+    >
+      <div
+        className={cn(
+          "flex",
+          isHorizontal ? "min-h-[inherit] flex-col" : "min-h-[inherit]",
+        )}
+      >
+        {!isHorizontal ? (
+          <aside
+            className={cn(
+              "ds-shell-chrome hidden shrink-0 border-r border-ds-hairline transition-[width] duration-200 ease-out md:flex md:flex-col",
+              sidebarSurfaceClass,
+              theme === "dark" && "backdrop-blur-xl",
+            )}
+            style={{
+              width: sidebarCollapsed
+                ? SIDEBAR_WIDTH_COLLAPSED
+                : SIDEBAR_WIDTH_EXPANDED,
+              ...accentChromeStyle,
+            }}
+          >
+            <SidebarNav
+              sections={sections}
+              onLogoClick={onLogoClick}
+              collapsed={sidebarCollapsed}
+              onToggleCollapsed={toggleSidebarCollapsed}
+            />
+          </aside>
+        ) : null}
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header
+            className={cn(
+              "sticky z-30 shrink-0 border-b border-ds-hairline",
+              topbarIsDark && "ds-shell-chrome",
+              topbarSurfaceClass,
+              theme !== "semi-dark" && "backdrop-blur-xl backdrop-saturate-150",
+              isHorizontal
+                ? "flex flex-col"
+                : "flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:gap-4 md:px-6",
+            )}
+            style={{
+              top: stickyTopOffsetPx,
+              ...(topbarIsDark && theme === "semi-dark"
+                ? accentChromeStyle
+                : undefined),
+            }}
+          >
+            {isHorizontal ? (
+              <>
+                <div className="flex h-14 items-center gap-3 px-4 md:gap-4 md:px-6">
+                  <BrandMark onLogoClick={onLogoClick} />
+                  <div className="hidden min-w-0 flex-1 md:block md:pl-2">
+                    <CommandSearch
+                      items={commandItems}
+                      placeholder={searchPlaceholder}
+                    />
+                  </div>
+                  {topActions}
+                </div>
+                <nav
+                  className="flex gap-1 overflow-x-auto border-t border-ds-hairline px-3 py-2 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden"
+                  aria-label="Navegação principal"
+                >
+                  {navItems.map((item) => (
+                    <NavItem key={item.id} item={item} compact />
+                  ))}
+                </nav>
+              </>
+            ) : (
+              <>
+                {menuButton}
+                <div className="min-w-0 flex-1">
+                  <CommandSearch
+                    items={commandItems}
+                    placeholder={searchPlaceholder}
+                  />
+                </div>
+                {topActions}
+              </>
+            )}
+          </header>
+          <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">
+            {breadcrumb && breadcrumb.length > 0 ? (
+              <Breadcrumb items={breadcrumb} className="mb-4" />
+            ) : null}
+            {children}
+          </main>
+        </div>
+      </div>
+
+      {!isHorizontal ? (
+        <MobileNavDrawer
+          open={mobileNavOpen}
+          onClose={closeMobileNav}
+          sections={mobileSections}
+          stickyTopOffsetPx={stickyTopOffsetPx}
+          onLogoClick={onLogoClick}
+          accentStyle={accentChromeStyle}
+        />
+      ) : null}
+    </div>
+  );
+}

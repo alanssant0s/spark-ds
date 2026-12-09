@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Text } from "../Text";
-import type { AlertTone } from "../Alert";
+import type { AlertTone } from "../feedback/tones";
 
 export type BannerProps = {
   tone?: AlertTone;
@@ -11,10 +11,10 @@ export type BannerProps = {
 };
 
 const toneClass: Record<AlertTone, string> = {
-  info: "bg-ds-primary text-ds-on-primary",
-  success: "bg-[#28c840] text-white",
-  error: "bg-ds-ink text-ds-on-dark",
-  warning: "bg-[#febc2e] text-ds-ink",
+  info: "bg-[#0A84FF] text-white",
+  success: "bg-[#28C840] text-white",
+  error: "bg-[#FF3B30] text-white",
+  warning: "bg-[#FEBC2E] text-[#1d1d1f]",
 };
 
 export function Banner({ tone = "info", children, action, className }: BannerProps) {

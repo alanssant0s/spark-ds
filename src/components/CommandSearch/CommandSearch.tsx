@@ -171,7 +171,7 @@ export function CommandSearch({
               role="dialog"
               aria-modal
               aria-label="Busca rápida"
-              className="relative z-[301] w-full max-w-xl overflow-hidden rounded-ds-xl border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.18)]"
+              className="relative z-[301] w-full max-w-xl overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.18)]"
             >
               <div className="flex items-center gap-3 border-b border-ds-hairline px-4">
                 <SearchGlyph className="size-4 shrink-0 text-ds-ink-muted-48" />

@@ -16,6 +16,9 @@ export type { ProductTileProps, ProductTileSurface } from "./components/ProductT
 export { StoreCard } from "./components/StoreCard";
 export type { StoreCardProps, StoreCardAction } from "./components/StoreCard";
 
+export { ContentCard } from "./components/ContentCard";
+export type { ContentCardProps } from "./components/ContentCard";
+
 export { SearchInput } from "./components/SearchInput";
 export type { SearchInputProps } from "./components/SearchInput";
 
@@ -110,6 +113,9 @@ export type { DropdownItem, DropdownMenuProps } from "./components/DropdownMenu"
 
 export { PageHeader } from "./components/PageHeader";
 export type { PageHeaderDensity, PageHeaderProps } from "./components/PageHeader";
+
+export { SurfaceHero } from "./components/SurfaceHero";
+export type { SurfaceHeroProps } from "./components/SurfaceHero";
 
 export { AuthLayout } from "./components/AuthLayout";
 export type { AuthLayoutProps } from "./components/AuthLayout";

@@ -1,5 +1,6 @@
 export type DsTheme = "light" | "dark" | "semi-dark";
-export type DsNavLayout = "vertical" | "horizontal";
+/** `horizontal` = duas linhas (marca + nav). `horizontal-single` = uma linha (Aerojuris). */
+export type DsNavLayout = "vertical" | "horizontal" | "horizontal-single";
 
 export type { DsAccent, DsAccentId } from "./accents";
 export { DS_ACCENTS, getAccent, applyAccentToDocument } from "./accents";
@@ -21,4 +22,5 @@ export const DS_THEMES: { id: DsTheme; label: string }[] = [
 export const DS_NAV_LAYOUTS: { id: DsNavLayout; label: string }[] = [
   { id: "vertical", label: "Vertical" },
   { id: "horizontal", label: "Horizontal" },
+  { id: "horizontal-single", label: "Horizontal single" },
 ];

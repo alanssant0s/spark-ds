@@ -34,7 +34,7 @@ export function IconButton({
       aria-label={props["aria-label"] ?? label}
       title={props.title ?? label}
       className={cn(
-        "inline-flex items-center justify-center text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40 active:scale-95",
+        "inline-flex cursor-pointer items-center justify-center text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 active:scale-95",
         sizeClass[size],
         className,
       )}

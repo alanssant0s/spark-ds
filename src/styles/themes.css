@@ -71,6 +71,24 @@
   border-color: rgb(255 255 255 / 0.16);
 }
 
+/**
+ * Menus/portais flutuantes: superfície de conteúdo clara no semi-dark,
+ * para não herdar ink branco do chrome.
+ */
+[data-ds-theme="semi-dark"] [data-ds-floating] {
+  --color-ds-ink: #1d1d1f;
+  --color-ds-body: #1d1d1f;
+  --color-ds-ink-muted-80: #333333;
+  --color-ds-ink-muted-48: #7a7a7a;
+  --color-ds-divider-soft: #f0f0f0;
+  --color-ds-hairline: #e0e0e0;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f5f5f7;
+  --color-ds-surface-pearl: #fafafc;
+  color: var(--color-ds-ink);
+  background-color: var(--color-ds-canvas);
+}
+
 .ds-shell-root {
   color: var(--color-ds-ink);
   background-color: var(--color-ds-canvas-parchment);

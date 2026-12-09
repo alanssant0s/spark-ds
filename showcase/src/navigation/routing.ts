@@ -15,6 +15,8 @@ const ALL_SCREEN_IDS = new Set<ScreenId>([
   "invite",
   "two-factor",
   "dashboard",
+  "analytics",
+  "ops",
   "records",
   "record-detail",
   "record-form",

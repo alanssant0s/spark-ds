@@ -180,12 +180,16 @@ function NavLeaf({
       type="button"
       onClick={item.onSelect}
       className={cn(
-        "group flex w-full cursor-pointer items-center text-left transition-all duration-200",
+        "group flex cursor-pointer items-center text-left transition-all duration-200",
         compact
-          ? "gap-2 rounded-ds-pill px-3 py-2"
-          : cn("gap-3 rounded-ds-md px-3 py-2.5", nested && "pl-10"),
+          ? "inline-flex w-auto shrink-0 gap-2 rounded-ds-pill px-3.5 py-2"
+          : cn("w-full gap-3 rounded-ds-md px-3 py-2.5", nested && "pl-10"),
         item.active
-          ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ds-primary)_22%,transparent)]"
+          ? cn(
+              "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]",
+              !compact &&
+                "shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ds-primary)_22%,transparent)]",
+            )
           : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
       )}
     >
@@ -317,12 +321,13 @@ function NavItem({
         side="bottom"
         align="left"
         header={item.label}
+        className="shrink-0"
         trigger={
           <button
             type="button"
             aria-haspopup="menu"
             className={cn(
-              "inline-flex cursor-pointer items-center gap-2 rounded-ds-pill px-3 py-2 font-ds-text text-ds-caption font-medium transition-colors",
+              "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-ds-pill px-3.5 py-2 font-ds-text text-ds-caption font-medium transition-colors",
               itemOrChildActive(item)
                 ? "bg-[var(--ds-nav-active-bg,var(--color-ds-primary))] text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]"
                 : "text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-ds-ink",
@@ -355,10 +360,10 @@ function SidebarNav({
   onToggleCollapsed: () => void;
 }) {
   return (
-    <>
+    <div className="flex h-full min-h-0 flex-col">
       <div
         className={cn(
-          "flex shrink-0 border-b border-ds-hairline",
+          "flex shrink-0",
           collapsed
             ? "flex-col items-center gap-2 px-2 py-3"
             : "h-14 items-center gap-2 px-3",
@@ -403,7 +408,7 @@ function SidebarNav({
       </div>
       <nav
         className={cn(
-          "flex flex-1 flex-col overflow-y-auto",
+          "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
           collapsed ? "gap-1 p-2" : "gap-5 p-3",
         )}
       >
@@ -427,8 +432,8 @@ function SidebarNav({
         ))}
       </nav>
       {showPlanCard && !collapsed ? (
-        <div className="border-t border-ds-hairline p-4">
-          <div className="rounded-ds-lg bg-gradient-to-br from-ds-primary/10 via-ds-canvas-parchment to-ds-canvas p-3">
+        <div className="shrink-0 p-4">
+          <div className="rounded-ds-lg bg-ds-surface-pearl/80 p-3">
             <Text variant="caption-strong" as="p">
               Plano Pro
             </Text>
@@ -438,7 +443,7 @@ function SidebarNav({
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -604,14 +609,16 @@ export function AppShell({
 
   const shellMinHeight =
     stickyTopOffsetPx > 0 ? `calc(100vh - ${stickyTopOffsetPx}px)` : "100vh";
-  const isHorizontal = navLayout === "horizontal";
+  const isTopNav =
+    navLayout === "horizontal" || navLayout === "horizontal-single";
+  const isHorizontalSingle = navLayout === "horizontal-single";
   /**
    * Dark: chrome preto sólido.
    * Semi-dark: chrome com tint do accent — sidebar (vertical) ou topbar (horizontal);
    * conteúdo + topbar vertical ficam claros.
    */
   const topbarIsDark =
-    theme === "dark" || (theme === "semi-dark" && isHorizontal);
+    theme === "dark" || (theme === "semi-dark" && isTopNav);
   /** Semi-dark: accent flat + filtro preto por cima. */
   const accentChromeStyle =
     theme === "semi-dark"
@@ -624,7 +631,7 @@ export function AppShell({
   const topbarSurfaceClass =
     theme === "dark"
       ? "bg-ds-canvas-parchment"
-      : theme === "semi-dark" && isHorizontal
+      : theme === "semi-dark" && isTopNav
         ? undefined
         : "bg-ds-canvas/80";
   const sidebarSurfaceClass =
@@ -671,7 +678,7 @@ export function AppShell({
     },
   ];
 
-  const menuButton = !isHorizontal ? (
+  const menuButton = !isTopNav ? (
     <button
       type="button"
       onClick={() => setMobileNavOpen(true)}
@@ -700,11 +707,11 @@ export function AppShell({
         trigger={
           <button
             type="button"
-            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-ds-pill border border-ds-hairline bg-ds-canvas px-2.5 transition-colors hover:bg-ds-surface-pearl"
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-ds-pill border border-ds-hairline bg-ds-surface-pearl px-2.5 text-ds-ink transition-colors hover:opacity-90"
             aria-label={`Conta de ${userName}`}
           >
             <Avatar name={userName} size="sm" />
-            <Text variant="caption" className="hidden sm:inline">
+            <Text variant="caption" className="hidden text-ds-ink sm:inline">
               {userName}
             </Text>
           </button>
@@ -725,17 +732,22 @@ export function AppShell({
       <div
         className={cn(
           "flex",
-          isHorizontal ? "min-h-[inherit] flex-col" : "min-h-[inherit]",
+          isTopNav ? "min-h-[inherit] flex-col" : "min-h-[inherit]",
         )}
       >
-        {!isHorizontal ? (
+        {!isTopNav ? (
           <aside
             className={cn(
-              "ds-shell-chrome hidden shrink-0 border-r border-ds-hairline transition-[width] duration-200 ease-out md:flex md:flex-col",
+              "ds-shell-chrome sticky z-20 hidden shrink-0 self-start border-r border-ds-hairline transition-[width] duration-200 ease-out md:flex md:flex-col",
               sidebarSurfaceClass,
               theme === "dark" && "backdrop-blur-xl",
             )}
             style={{
+              top: stickyTopOffsetPx,
+              height:
+                stickyTopOffsetPx > 0
+                  ? `calc(100vh - ${stickyTopOffsetPx}px)`
+                  : "100vh",
               width: sidebarCollapsed
                 ? SIDEBAR_WIDTH_COLLAPSED
                 : SIDEBAR_WIDTH_EXPANDED,
@@ -758,9 +770,11 @@ export function AppShell({
               topbarIsDark && "ds-shell-chrome",
               topbarSurfaceClass,
               theme !== "semi-dark" && "backdrop-blur-xl backdrop-saturate-150",
-              isHorizontal
-                ? "flex flex-col"
-                : "flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:gap-4 md:px-6",
+              isHorizontalSingle
+                ? "flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:gap-4 md:px-6"
+                : isTopNav
+                  ? "flex flex-col"
+                  : "flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:gap-4 md:px-6",
             )}
             style={{
               top: stickyTopOffsetPx,
@@ -769,7 +783,27 @@ export function AppShell({
                 : undefined),
             }}
           >
-            {isHorizontal ? (
+            {isHorizontalSingle ? (
+              <>
+                <BrandMark onLogoClick={onLogoClick} />
+                <nav
+                  className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] md:gap-2.5 [&::-webkit-scrollbar]:hidden"
+                  aria-label="Navegação principal"
+                >
+                  {navItems.map((item) => (
+                    <NavItem key={item.id} item={item} compact />
+                  ))}
+                </nav>
+                <div className="hidden shrink-0 lg:block">
+                  <CommandSearch
+                    items={commandItems}
+                    placeholder={searchPlaceholder}
+                    className="max-w-[14rem] border border-ds-hairline bg-ds-canvas/40"
+                  />
+                </div>
+                {topActions}
+              </>
+            ) : isTopNav ? (
               <>
                 <div className="flex h-14 items-center gap-3 px-4 md:gap-4 md:px-6">
                   <BrandMark onLogoClick={onLogoClick} />
@@ -782,7 +816,7 @@ export function AppShell({
                   {topActions}
                 </div>
                 <nav
-                  className="flex gap-1 overflow-x-auto border-t border-ds-hairline px-3 py-2 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden"
+                  className="flex gap-2 overflow-x-auto border-t border-ds-hairline px-4 py-2.5 [scrollbar-width:none] md:gap-2.5 md:px-6 [&::-webkit-scrollbar]:hidden"
                   aria-label="Navegação principal"
                 >
                   {navItems.map((item) => (
@@ -803,7 +837,7 @@ export function AppShell({
               </>
             )}
           </header>
-          <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">
+          <main className="ds-shell-main flex-1 overflow-auto p-4 md:p-6 lg:p-8">
             {breadcrumb && breadcrumb.length > 0 ? (
               <Breadcrumb items={breadcrumb} className="mb-4" />
             ) : null}
@@ -812,7 +846,7 @@ export function AppShell({
         </div>
       </div>
 
-      {!isHorizontal ? (
+      {!isTopNav ? (
         <MobileNavDrawer
           open={mobileNavOpen}
           onClose={closeMobileNav}

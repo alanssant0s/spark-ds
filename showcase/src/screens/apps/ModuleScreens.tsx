@@ -25,7 +25,6 @@ import {
 import {
   CALENDAR_EVENTS,
   CHATS,
-  FILES,
   MAILS,
   PROJECTS,
   TASKS,
@@ -819,76 +818,7 @@ export function TicketsPage({
   );
 }
 
-export function FilesPage() {
-  const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<"all" | string>("all");
-  const kinds = Array.from(new Set(FILES.map((file) => file.kind)));
-  const visible = FILES.filter((file) => {
-    if (kind !== "all" && file.kind !== kind) return false;
-    if (!query.trim()) return true;
-    return file.name.toLowerCase().includes(query.toLowerCase());
-  });
-
-  if (FILES.length === 0) {
-    return (
-      <EmptyState
-        title="Sem arquivos"
-        description="Envie o primeiro arquivo para começar."
-        action={<Button variant="primary">Upload</Button>}
-      />
-    );
-  }
-
-  return (
-    <div>
-      <PageHeader
-        title="Files"
-        description="File manager com busca e filtro por tipo."
-        actions={<Button variant="primary">Upload</Button>}
-      />
-      <div className="mb-ds-lg flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SearchInput
-          className="flex-1"
-          value={query}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
-          placeholder="Buscar arquivo"
-        />
-        <div className="flex flex-wrap gap-2">
-          <Chip selected={kind === "all"} onClick={() => setKind("all")}>
-            Todos
-          </Chip>
-          {kinds.map((value) => (
-            <Chip key={value} selected={kind === value} onClick={() => setKind(value)}>
-              {value}
-            </Chip>
-          ))}
-        </div>
-      </div>
-      {visible.length === 0 ? (
-        <EmptyState title="Nenhum arquivo" description="Ajuste a busca ou o tipo." />
-      ) : (
-        <div className="grid gap-ds-lg sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((file) => (
-            <article
-              key={file.id}
-              className="rounded-ds-lg border border-ds-hairline bg-ds-canvas p-ds-lg"
-            >
-              <div className="mb-4 flex aspect-video items-center justify-center rounded-ds-md bg-ds-surface-pearl">
-                <Text variant="caption-strong" tone="muted-80">
-                  {file.kind}
-                </Text>
-              </div>
-              <Text variant="body-strong">{file.name}</Text>
-              <Text variant="caption" tone="muted-80">
-                {file.size}
-              </Text>
-            </article>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+export { FilesPage } from "./FilesPage";
 
 export function ProjectsPage({
   view,

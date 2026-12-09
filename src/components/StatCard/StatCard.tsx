@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { Badge } from "../Badge";
 import { Text } from "../Text";
 import { Sparkline } from "../Sparkline";
 
@@ -8,6 +9,7 @@ export type StatCardProps = {
   value: string;
   delta?: string;
   deltaTone?: "up" | "down" | "neutral";
+  hint?: string;
   footer?: ReactNode;
   icon?: ReactNode;
   sparkline?: number[];
@@ -23,6 +25,7 @@ export function StatCard({
   value,
   delta,
   deltaTone = "neutral",
+  hint,
   footer,
   icon,
   sparkline,
@@ -42,6 +45,9 @@ export function StatCard({
     interactive && "cursor-pointer",
     className,
   );
+
+  const deltaBadgeTone =
+    deltaTone === "up" ? "success" : deltaTone === "down" ? "danger" : "neutral";
 
   const body = (
     <>
@@ -68,20 +74,29 @@ export function StatCard({
       <Text
         variant={density === "compact" ? "tagline" : "display-md"}
         as="p"
-        className="tracking-[-0.02em]"
+        className="tracking-[-0.03em] tabular-nums"
       >
         {value}
       </Text>
-      {delta ? (
-        <Text
-          variant="caption"
-          tone={deltaTone === "down" ? "primary" : deltaTone === "up" ? "ink" : "muted-80"}
-          as="p"
-          className="mt-1.5"
+      {(delta || hint) && (
+        <div
+          className={cn(
+            "mt-1.5 flex flex-wrap items-center gap-2",
+            density === "compact" && "mt-1",
+          )}
         >
-          {delta}
-        </Text>
-      ) : null}
+          {delta ? (
+            <Badge tone={deltaBadgeTone} size="dense">
+              {delta}
+            </Badge>
+          ) : null}
+          {hint ? (
+            <Text variant="fine-print" tone="muted-48" as="span">
+              {hint}
+            </Text>
+          ) : null}
+        </div>
+      )}
       {sparkline ? (
         <div className={density === "compact" ? "mt-2.5" : "mt-4"}>
           <Sparkline

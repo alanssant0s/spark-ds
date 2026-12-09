@@ -24,6 +24,7 @@ import {
   SearchInput,
   Select,
   StatCard,
+  SurfaceHero,
   Switch,
   Table,
   TabPanel,
@@ -73,29 +74,26 @@ const WEEK_BARS = [
 export function DashboardPage({ onNavigate }: Props) {
   return (
     <div className="space-y-6">
-      <div className="ds-panel overflow-hidden rounded-ds-lg p-6 md:p-7">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Text variant="fine-print" tone="muted-48" className="mb-2 block tracking-[0.14em] uppercase">
-              Operação ao vivo · mock
-            </Text>
-            <PageHeader
-              className="mb-0"
-              title="Bom dia, Ana"
-              description="Resumo do Pulse — densidade dashboard com tokens Apple, ícones e sparklines."
-            />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="pearl" className="cursor-pointer" onClick={() => onNavigate("records")}>
-              Ver registros
+      <SurfaceHero
+        live
+        eyebrow="Operação · Pulse"
+        title="Bom dia, Ana"
+        description="Resumo ao vivo — densidade dashboard com tokens vivos, ícones e sparklines."
+        actions={
+          <>
+            <Button variant="pearl" onClick={() => onNavigate("analytics")}>
+              Analytics
             </Button>
-            <Button variant="primary" className="cursor-pointer" onClick={() => onNavigate("record-form")}>
+            <Button variant="pearl" onClick={() => onNavigate("ops")}>
+              Ops
+            </Button>
+            <Button variant="primary" onClick={() => onNavigate("record-form")}>
               Novo registro
               <ArrowUpRight size={16} className="ml-1 inline" aria-hidden />
             </Button>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="ds-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

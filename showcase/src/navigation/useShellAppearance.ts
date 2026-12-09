@@ -12,9 +12,14 @@ import {
 
 const STORAGE_KEY = "innova-ds-shell-appearance";
 
+/** Tema “diurno” lembrado pelo toggle (light ↔ dark ou semi-dark ↔ dark). */
+type DsDayTheme = Extract<DsTheme, "light" | "semi-dark">;
+
 type ShellAppearance = {
   brand: DsBrand;
   theme: DsTheme;
+  /** Preferência ao sair do dark pelo ícone da topbar. */
+  dayTheme: DsDayTheme;
   navLayout: DsNavLayout;
   accent: DsAccentId;
 };
@@ -22,6 +27,7 @@ type ShellAppearance = {
 const DEFAULTS: ShellAppearance = {
   brand: "apple",
   theme: "light",
+  dayTheme: "light",
   navLayout: "vertical",
   accent: "blue",
 };
@@ -30,8 +36,20 @@ function isTheme(value: string | null): value is DsTheme {
   return value === "light" || value === "dark" || value === "semi-dark";
 }
 
+function isDayTheme(value: string | null): value is DsDayTheme {
+  return value === "light" || value === "semi-dark";
+}
+
+function dayThemeFrom(theme: DsTheme, fallback: DsDayTheme = "light"): DsDayTheme {
+  return theme === "dark" ? fallback : theme;
+}
+
 function isNavLayout(value: string | null): value is DsNavLayout {
-  return value === "vertical" || value === "horizontal";
+  return (
+    value === "vertical" ||
+    value === "horizontal" ||
+    value === "horizontal-single"
+  );
 }
 
 function isAccent(value: string | null): value is DsAccentId {
@@ -66,9 +84,16 @@ function readFromStorage(): Partial<ShellAppearance> {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Partial<ShellAppearance>;
+    const theme = isTheme(parsed.theme ?? null) ? parsed.theme : undefined;
+    const dayTheme = isDayTheme(parsed.dayTheme ?? null)
+      ? parsed.dayTheme
+      : theme
+        ? dayThemeFrom(theme)
+        : undefined;
     return {
       ...(isDsBrand(parsed.brand ?? null) ? { brand: parsed.brand } : {}),
-      ...(isTheme(parsed.theme ?? null) ? { theme: parsed.theme } : {}),
+      ...(theme ? { theme } : {}),
+      ...(dayTheme ? { dayTheme } : {}),
       ...(isNavLayout(parsed.navLayout ?? null)
         ? { navLayout: parsed.navLayout }
         : {}),
@@ -80,10 +105,14 @@ function readFromStorage(): Partial<ShellAppearance> {
 }
 
 function resolveAppearance(): ShellAppearance {
-  return {
+  const merged = {
     ...DEFAULTS,
     ...readFromStorage(),
     ...readFromUrl(),
+  };
+  return {
+    ...merged,
+    dayTheme: dayThemeFrom(merged.theme, merged.dayTheme ?? "light"),
   };
 }
 
@@ -129,7 +158,26 @@ export function useShellAppearance() {
   }, []);
 
   const setTheme = useCallback((theme: DsTheme) => {
-    setAppearance((prev) => ({ ...prev, theme }));
+    setAppearance((prev) => ({
+      ...prev,
+      theme,
+      dayTheme:
+        theme === "dark" ? prev.dayTheme : dayThemeFrom(theme, prev.dayTheme),
+    }));
+  }, []);
+
+  /** Topbar: light↔dark ou semi-dark↔dark (volta ao diurno lembrado). */
+  const toggleDark = useCallback(() => {
+    setAppearance((prev) => {
+      if (prev.theme === "dark") {
+        return { ...prev, theme: prev.dayTheme };
+      }
+      return {
+        ...prev,
+        dayTheme: dayThemeFrom(prev.theme, prev.dayTheme),
+        theme: "dark",
+      };
+    });
   }, []);
 
   const setNavLayout = useCallback((navLayout: DsNavLayout) => {
@@ -143,10 +191,12 @@ export function useShellAppearance() {
   return {
     brand: appearance.brand,
     theme: appearance.theme,
+    dayTheme: appearance.dayTheme,
     navLayout: appearance.navLayout,
     accent: appearance.accent,
     setBrand,
     setTheme,
+    toggleDark,
     setNavLayout,
     setAccent,
   };

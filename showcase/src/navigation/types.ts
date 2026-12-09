@@ -14,6 +14,8 @@ export type ScreenId =
   | "invite"
   | "two-factor"
   | "dashboard"
+  | "analytics"
+  | "ops"
   | "records"
   | "record-detail"
   | "record-form"

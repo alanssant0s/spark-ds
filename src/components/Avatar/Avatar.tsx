@@ -37,8 +37,8 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
     <span
       aria-label={name}
       className={cn(
-        // ink↔canvas inverts cleanly in light and dark (ink-on-dark fails when ink becomes light).
-        "inline-flex items-center justify-center rounded-ds-full bg-ds-ink font-ds-text font-semibold text-ds-canvas",
+        // Não usar ink/canvas: no chrome semi-dark ink vira branco e canvas some → inicial some.
+        "inline-flex items-center justify-center rounded-ds-full bg-ds-surface-black font-ds-text font-semibold text-ds-on-dark",
         sizeClass[size],
         className,
       )}

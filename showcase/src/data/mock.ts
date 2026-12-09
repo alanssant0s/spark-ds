@@ -74,11 +74,20 @@ export type ChatThread = {
   unread: number;
 };
 
+export type FileKind = "folder" | "pdf" | "image" | "doc" | "sheet" | "video";
+
 export type FileItem = {
   id: string;
   name: string;
-  kind: "folder" | "pdf" | "image" | "doc";
+  kind: FileKind;
   size: string;
+  /** Pasta pai; `null` = raiz. */
+  parentId: string | null;
+  owner: string;
+  updatedAt: string;
+  shared?: boolean;
+  /** Itens dentro da pasta (só folders). */
+  itemCount?: number;
 };
 
 export const RECORDS: RecordItem[] = [
@@ -304,12 +313,182 @@ export const CHATS: ChatThread[] = [
 ];
 
 export const FILES: FileItem[] = [
-  { id: "f1", name: "Brand", kind: "folder", size: "12 itens" },
-  { id: "f2", name: "DESIGN.md", kind: "doc", size: "37 KB" },
-  { id: "f3", name: "tokens.css", kind: "doc", size: "8 KB" },
-  { id: "f4", name: "hero.webp", kind: "image", size: "240 KB" },
-  { id: "f5", name: "invoice-2041.pdf", kind: "pdf", size: "112 KB" },
+  {
+    id: "folder-brand",
+    name: "Brand",
+    kind: "folder",
+    size: "—",
+    parentId: null,
+    owner: "Ana Silva",
+    updatedAt: "Hoje",
+    shared: true,
+    itemCount: 4,
+  },
+  {
+    id: "folder-legal",
+    name: "Jurídico",
+    kind: "folder",
+    size: "—",
+    parentId: null,
+    owner: "João Lima",
+    updatedAt: "Ontem",
+    itemCount: 3,
+  },
+  {
+    id: "folder-campaign",
+    name: "Campanha 2026",
+    kind: "folder",
+    size: "—",
+    parentId: null,
+    owner: "Maria Costa",
+    updatedAt: "2 dias",
+    shared: true,
+    itemCount: 5,
+  },
+  {
+    id: "f-design",
+    name: "DESIGN.md",
+    kind: "doc",
+    size: "37 KB",
+    parentId: null,
+    owner: "Ana Silva",
+    updatedAt: "Hoje",
+  },
+  {
+    id: "f-tokens",
+    name: "tokens.css",
+    kind: "doc",
+    size: "8 KB",
+    parentId: null,
+    owner: "Ana Silva",
+    updatedAt: "Ontem",
+  },
+  {
+    id: "f-invoice",
+    name: "invoice-2041.pdf",
+    kind: "pdf",
+    size: "112 KB",
+    parentId: null,
+    owner: "Pedro Alves",
+    updatedAt: "3 dias",
+    shared: true,
+  },
+  {
+    id: "f-hero",
+    name: "hero.webp",
+    kind: "image",
+    size: "240 KB",
+    parentId: "folder-brand",
+    owner: "Ana Silva",
+    updatedAt: "Hoje",
+  },
+  {
+    id: "f-mark",
+    name: "lumen-mark.svg",
+    kind: "image",
+    size: "4 KB",
+    parentId: "folder-brand",
+    owner: "Ana Silva",
+    updatedAt: "Hoje",
+  },
+  {
+    id: "f-logo",
+    name: "lumen-logo.svg",
+    kind: "image",
+    size: "6 KB",
+    parentId: "folder-brand",
+    owner: "Ana Silva",
+    updatedAt: "Ontem",
+  },
+  {
+    id: "f-favicon",
+    name: "favicon.svg",
+    kind: "image",
+    size: "2 KB",
+    parentId: "folder-brand",
+    owner: "Ana Silva",
+    updatedAt: "Ontem",
+  },
+  {
+    id: "f-contrato",
+    name: "Contrato-master.pdf",
+    kind: "pdf",
+    size: "890 KB",
+    parentId: "folder-legal",
+    owner: "João Lima",
+    updatedAt: "Ontem",
+  },
+  {
+    id: "f-nda",
+    name: "NDA-parceiros.pdf",
+    kind: "pdf",
+    size: "210 KB",
+    parentId: "folder-legal",
+    owner: "João Lima",
+    updatedAt: "1 sem",
+  },
+  {
+    id: "f-ata",
+    name: "Ata-conselho.docx",
+    kind: "doc",
+    size: "48 KB",
+    parentId: "folder-legal",
+    owner: "Maria Costa",
+    updatedAt: "2 sem",
+  },
+  {
+    id: "f-brief",
+    name: "Briefing-campanha.docx",
+    kind: "doc",
+    size: "64 KB",
+    parentId: "folder-campaign",
+    owner: "Maria Costa",
+    updatedAt: "2 dias",
+  },
+  {
+    id: "f-planilha",
+    name: "Metas-municipios.xlsx",
+    kind: "sheet",
+    size: "156 KB",
+    parentId: "folder-campaign",
+    owner: "Pedro Alves",
+    updatedAt: "2 dias",
+  },
+  {
+    id: "f-spot",
+    name: "Spot-radio.mp4",
+    kind: "video",
+    size: "18 MB",
+    parentId: "folder-campaign",
+    owner: "Lucia Mendes",
+    updatedAt: "4 dias",
+  },
+  {
+    id: "f-cartaz",
+    name: "Cartaz-A3.png",
+    kind: "image",
+    size: "1.2 MB",
+    parentId: "folder-campaign",
+    owner: "Ana Silva",
+    updatedAt: "5 dias",
+  },
+  {
+    id: "f-cronograma",
+    name: "Cronograma.pdf",
+    kind: "pdf",
+    size: "320 KB",
+    parentId: "folder-campaign",
+    owner: "Maria Costa",
+    updatedAt: "1 sem",
+  },
 ];
+
+export const FILES_STORAGE = {
+  usedGb: 18.4,
+  totalGb: 50,
+  folders: 3,
+  files: 15,
+};
 
 export const ACTIVITY = [
   "Ana atualizou o registro Cadastro de lideranças",

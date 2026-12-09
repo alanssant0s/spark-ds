@@ -32,7 +32,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               <button
                 type="button"
                 onClick={item.onClick}
-                className="font-ds-text text-ds-fine-print tracking-[-0.12px] text-ds-primary"
+                className="cursor-pointer font-ds-text text-ds-fine-print tracking-[-0.12px] text-ds-primary transition-opacity hover:opacity-80"
               >
                 {item.label}
               </button>

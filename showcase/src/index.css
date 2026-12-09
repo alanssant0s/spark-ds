@@ -4,6 +4,7 @@
 @import "../../src/styles/design-tokens.css";
 @import "../../src/styles/themes.css";
 @import "../../src/styles/brands.css";
+@import "../../src/styles/craft.css";
 
 @layer base {
   html {
@@ -59,59 +60,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lp-float,
-  .lp-reveal,
-  .ds-stagger > * {
+  .lp-reveal {
     animation: none;
   }
-}
-
-@keyframes ds-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ds-stagger > * {
-  animation: ds-rise 0.45s ease-out both;
-}
-
-.ds-stagger > *:nth-child(1) { animation-delay: 0.02s; }
-.ds-stagger > *:nth-child(2) { animation-delay: 0.06s; }
-.ds-stagger > *:nth-child(3) { animation-delay: 0.1s; }
-.ds-stagger > *:nth-child(4) { animation-delay: 0.14s; }
-.ds-stagger > *:nth-child(5) { animation-delay: 0.18s; }
-.ds-stagger > *:nth-child(6) { animation-delay: 0.22s; }
-
-.ds-card {
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02), 0 8px 24px rgba(29, 29, 31, 0.04);
-}
-
-.ds-card:hover {
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.03),
-    0 16px 40px color-mix(in srgb, var(--color-ds-primary) 12%, transparent);
-}
-
-.ds-panel {
-  border: 1px solid color-mix(in srgb, var(--color-ds-hairline) 80%, transparent);
-  background: color-mix(in srgb, var(--color-ds-canvas) 92%, transparent);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-ds-ink) 8%, transparent);
-}
-
-[data-ds-theme="dark"] .ds-card {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-[data-ds-theme="dark"] .ds-card:hover {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px rgba(41, 151, 255, 0.12);
-}
-
-.ds-bar {
-  transition: height 400ms ease;
 }

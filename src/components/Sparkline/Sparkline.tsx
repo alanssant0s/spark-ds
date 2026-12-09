@@ -6,11 +6,11 @@ export type SparklineProps = {
   tone?: "primary" | "success" | "danger" | "muted";
 };
 
-const stroke: Record<NonNullable<SparklineProps["tone"]>, string> = {
-  primary: "#0066cc",
-  success: "#28c840",
-  danger: "#cc3d3d",
-  muted: "#7a7a7a",
+const toneClass: Record<NonNullable<SparklineProps["tone"]>, string> = {
+  primary: "text-ds-primary",
+  success: "text-[#28c840]",
+  danger: "text-[#cc3d3d]",
+  muted: "text-ds-ink-muted-48",
 };
 
 export function Sparkline({ values, className, tone = "primary" }: SparklineProps) {
@@ -35,17 +35,13 @@ export function Sparkline({ values, className, tone = "primary" }: SparklineProp
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className={cn("h-9 w-full", className)}
+      className={cn("h-9 w-full", toneClass[tone], className)}
       aria-hidden
     >
-      <polyline
-        fill={`${stroke[tone]}22`}
-        stroke="none"
-        points={area}
-      />
+      <polyline fill="currentColor" fillOpacity={0.12} stroke="none" points={area} />
       <polyline
         fill="none"
-        stroke={stroke[tone]}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -16,6 +16,7 @@ import {
   SHOWCASE_CHROME_HEIGHT_PX,
   ShowcaseChrome,
 } from "./components/ShowcaseChrome";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { LandingPage } from "./screens/LandingPage";
 import { StorePage } from "./screens/StorePage";
 import { ComponentsPage } from "./screens/ComponentsPage";
@@ -42,14 +43,18 @@ import {
   TeamPage,
 } from "./screens/app/AppScreens";
 import {
+  AnalyticsDashboardPage,
+  OpsDashboardPage,
+} from "./screens/app/DashboardScreens";
+import {
   CalendarPage,
   ChatPage,
-  FilesPage,
   MailboxPage,
   ProjectsPage,
   TasksPage,
   TicketsPage,
 } from "./screens/apps/ModuleScreens";
+import { FilesPage } from "./screens/apps/FilesPage";
 import {
   ComingSoonPage,
   EmptyCollectionPage,
@@ -71,6 +76,7 @@ export function App() {
     accent,
     setBrand,
     setTheme,
+    toggleDark,
     setNavLayout,
     setAccent,
   } = useShellAppearance();
@@ -107,6 +113,9 @@ export function App() {
       onOpenProfile={() => navigate("profile")}
       onOpenSettings={() => navigate("settings")}
       onOpenNotifications={() => navigate("notifications")}
+      topbarExtra={
+        <ThemeToggle theme={theme} onToggleDark={toggleDark} />
+      }
       notifications={[
         {
           id: "n1",
@@ -206,6 +215,10 @@ function renderScreen(screen: ScreenId, navigate: (screen: ScreenId) => void) {
       return <TwoFactorPage onNavigate={navigate} />;
     case "dashboard":
       return <DashboardPage onNavigate={navigate} />;
+    case "analytics":
+      return <AnalyticsDashboardPage onNavigate={navigate} />;
+    case "ops":
+      return <OpsDashboardPage onNavigate={navigate} />;
     case "records":
       return <RecordsListPage onNavigate={navigate} />;
     case "record-detail":

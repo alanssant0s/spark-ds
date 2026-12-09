@@ -1,30 +1,56 @@
 import { useState, type ReactNode } from "react";
-import { CurrencyDollar, ListChecks, Ticket } from "@phosphor-icons/react";
+import {
+  ChartLineUp,
+  CurrencyDollar,
+  ListChecks,
+  Pulse,
+  Ticket,
+  UsersThree,
+} from "@phosphor-icons/react";
 import {
   Alert,
   Avatar,
   Badge,
+  Banner,
+  BrandLockup,
+  Breadcrumb,
   Button,
   Checkbox,
   Chip,
   CommandSearch,
+  ConfirmDialog,
+  ContentCard,
+  DropdownMenu,
   EmptyState,
+  FilterChip,
+  IconButton,
   Link,
+  LumenMark,
+  Modal,
+  NotificationsMenu,
+  PageHeader,
+  Pagination,
   ProductTile,
   ProgressBar,
   SearchInput,
   Select,
+  Skeleton,
   Sparkline,
   Spinner,
   StatCard,
   StoreCard,
+  SurfaceHero,
   Switch,
   Table,
+  Tabs,
+  TabPanel,
   Text,
   TextArea,
   TextField,
+  Toast,
   type ButtonVariant,
   type CommandSearchItem,
+  type DropdownItem,
   type TextTone,
   type TextVariant,
 } from "@innova/design-system";
@@ -96,10 +122,13 @@ const SPACING = [
 const SECTIONS = [
   { id: "cores", label: "Cores" },
   { id: "tipo", label: "Tipo" },
+  { id: "marca", label: "Marca" },
   { id: "botoes", label: "Botões" },
   { id: "forms", label: "Forms" },
   { id: "busca", label: "Busca" },
   { id: "feedback", label: "Feedback" },
+  { id: "overlay", label: "Overlay" },
+  { id: "navegacao", label: "Navegação" },
   { id: "data", label: "Data" },
   { id: "cards", label: "Cards" },
   { id: "tiles", label: "Tiles" },
@@ -133,6 +162,27 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
   const [terms, setTerms] = useState(true);
   const [email, setEmail] = useState("ana@innova.com");
   const [notes, setNotes] = useState("");
+  const [demoToast, setDemoToast] = useState(false);
+  const [toastTone, setToastTone] = useState<"success" | "info" | "warning" | "error">(
+    "success",
+  );
+  const [modalOpen, setModalOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [alertDismissed, setAlertDismissed] = useState(false);
+  const [demoTab, setDemoTab] = useState("conta");
+  const [page, setPage] = useState(1);
+  const [filters, setFilters] = useState(["PDF", "Compartilhado"]);
+
+  const dropdownItems: DropdownItem[] = [
+    { id: "open", label: "Abrir", onSelect: () => undefined },
+    { id: "share", label: "Compartilhar", onSelect: () => undefined },
+    {
+      id: "delete",
+      label: "Excluir",
+      danger: true,
+      onSelect: () => setConfirmOpen(true),
+    },
+  ];
 
   const commandItems: CommandSearchItem[] = [
     {
@@ -205,8 +255,8 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
         <div className="mx-auto max-w-[1100px]">
           <Text variant="display-lg">Catálogo do DS</Text>
           <Text variant="lead" className="mt-ds-xs max-w-[48ch]">
-            Primitives Apple via tokens `ds-*` — forms com Select custom, busca ⌘K, Table
-            enriquecida e o restante do sistema.
+            Primitives Lumen via tokens `ds-*` — feedback, overlays, navegação, IconButton,
+            marca e o restante do sistema.
           </Text>
         </div>
       </section>
@@ -267,11 +317,35 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
         </div>
       </Section>
 
+      <Section
+        id="marca"
+        title="Marca"
+        subtitle="LumenMark e BrandLockup — usados no AppShell, Auth e marketing."
+      >
+        <div className="grid gap-ds-lg sm:grid-cols-2">
+          <Panel title="LumenMark">
+            <div className="flex flex-wrap items-end gap-6">
+              <LumenMark width={48} height={48} />
+              <LumenMark width={32} height={32} />
+              <LumenMark variant="mono" width={32} height={32} className="text-ds-ink" />
+            </div>
+          </Panel>
+          <Panel title="BrandLockup">
+            <div className="space-y-4">
+              <BrandLockup />
+              <div className="rounded-ds-md bg-ds-surface-tile-1 p-4">
+                <BrandLockup className="text-ds-on-dark" />
+              </div>
+            </div>
+          </Panel>
+        </div>
+      </Section>
+
       {/* Buttons */}
       <Section
         id="botoes"
         title="Botões"
-        subtitle="Weight 500 · sm 36 · md 40 · lg 50. Raio via tokens do brand (rounded-ds-sm|md|lg)."
+        subtitle="Weight 500 · sm 36 · md 40 · lg 50. IconButton para ações de linha (cursor pointer)."
       >
         <div className="grid gap-ds-lg lg:grid-cols-2">
           <Panel title="Light surface" className="bg-ds-canvas">
@@ -293,13 +367,44 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
                 lg · signup
               </Button>
             </div>
+            <div className="mt-ds-md flex flex-wrap items-center gap-1 border-t border-ds-hairline pt-ds-md">
+              <Text variant="caption" tone="muted-48" className="mr-2">
+                IconButton
+              </Text>
+              <IconButton label="Ver">
+                <EyeGlyph />
+              </IconButton>
+              <IconButton label="Editar">
+                <PencilGlyph />
+              </IconButton>
+              <IconButton label="Mais" size="md">
+                <MoreGlyph />
+              </IconButton>
+              <DropdownMenu
+                align="right"
+                items={dropdownItems}
+                trigger={
+                  <IconButton label="Menu de ações">
+                    <MoreGlyph />
+                  </IconButton>
+                }
+              />
+            </div>
           </Panel>
-          <Panel title="Dark surface" className="bg-ds-surface-tile-1">
+          <Panel title="Dark surface" tone="dark" className="bg-ds-surface-tile-1">
             <div className="flex flex-wrap items-center gap-ds-sm">
               <Button variant="primary">Primary</Button>
-              <Button variant="secondary">Secondary</Button>
-              <Button variant="icon" aria-label="Ícone">
+              <Button variant="secondary" onDark>
+                Secondary
+              </Button>
+              <Button variant="pearl" onDark>
+                Pearl
+              </Button>
+              <Button variant="icon" onDark aria-label="Ícone">
                 ⌕
+              </Button>
+              <Button variant="ghost" onDark>
+                Ghost
               </Button>
               <Link href="#" onDark>
                 Link on dark
@@ -529,7 +634,23 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
         </div>
       </Section>
 
-      <Section id="feedback" title="Feedback" subtitle="Alert, EmptyState, Spinner, Badge.">
+      <Section
+        id="feedback"
+        title="Feedback"
+        subtitle="Alert, Toast, Banner, Skeleton, Badge, EmptyState — tons semânticos estáveis."
+      >
+        <div className="mb-ds-lg overflow-hidden rounded-ds-lg">
+          <Banner
+            tone="info"
+            action={
+              <Button variant="secondary" size="sm">
+                Ver detalhes
+              </Button>
+            }
+          >
+            Banner full-bleed para avisos de sistema ou manutenção.
+          </Banner>
+        </div>
         <div className="grid gap-ds-lg lg:grid-cols-2">
           <Panel title="Alert">
             <div className="space-y-3">
@@ -539,29 +660,303 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
               <Alert tone="success" title="Sucesso">
                 Ação concluída.
               </Alert>
-              <Alert tone="error" title="Erro">
-                Algo falhou no cliente.
+              <Alert tone="warning" title="Atenção">
+                Revise os campos antes de continuar.
               </Alert>
+              {!alertDismissed ? (
+                <Alert
+                  tone="error"
+                  title="Erro"
+                  onClose={() => setAlertDismissed(true)}
+                  action={
+                    <Button variant="pearl" size="sm">
+                      Tentar de novo
+                    </Button>
+                  }
+                >
+                  Algo falhou no cliente.
+                </Alert>
+              ) : (
+                <Button variant="pearl" size="sm" onClick={() => setAlertDismissed(false)}>
+                  Restaurar alerta
+                </Button>
+              )}
             </div>
           </Panel>
-          <Panel title="Empty & loading">
-            <EmptyState title="Sem itens" description="Estado vazio padrão." action={<Button variant="primary">Criar</Button>} />
-            <div className="mt-4 flex items-center gap-3">
-              <Spinner />
+          <Panel title="Toast, badge & skeleton">
+            <div className="mb-4 flex flex-wrap gap-2">
+              {(
+                [
+                  ["success", "Sucesso"],
+                  ["info", "Info"],
+                  ["warning", "Aviso"],
+                  ["error", "Erro"],
+                ] as const
+              ).map(([tone, label]) => (
+                <Button
+                  key={tone}
+                  variant="pearl"
+                  size="sm"
+                  onClick={() => {
+                    setToastTone(tone);
+                    setDemoToast(true);
+                  }}
+                >
+                  Toast {label}
+                </Button>
+              ))}
+            </div>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               <Badge tone="primary">Nova</Badge>
               <Badge tone="success">Pago</Badge>
+              <Badge tone="warning" size="dense">
+                Pendente
+              </Badge>
+              <Badge tone="danger" size="dense">
+                Atrasado
+              </Badge>
+              <Spinner />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-24 w-full" />
+            </div>
+            <Toast
+              open={demoToast}
+              onClose={() => setDemoToast(false)}
+              tone={toastTone}
+              title={
+                toastTone === "success"
+                  ? "Salvo"
+                  : toastTone === "error"
+                    ? "Falha"
+                    : toastTone === "warning"
+                      ? "Atenção"
+                      : "Info"
+              }
+              message="Preferências atualizadas com sucesso."
+              placement="top-right"
+            />
+          </Panel>
+        </div>
+        <div className="mt-ds-lg grid gap-ds-lg lg:grid-cols-2">
+          <Panel title="EmptyState">
+            <EmptyState
+              title="Sem itens"
+              description="Estado vazio padrão."
+              action={<Button variant="primary">Criar</Button>}
+            />
+          </Panel>
+          <Panel title="FilterChip">
+            <div className="flex flex-wrap gap-2">
+              {filters.map((filter) => (
+                <FilterChip
+                  key={filter}
+                  label={filter}
+                  onRemove={() =>
+                    setFilters((prev) => prev.filter((item) => item !== filter))
+                  }
+                />
+              ))}
+              {filters.length === 0 ? (
+                <Button
+                  variant="pearl"
+                  size="sm"
+                  onClick={() => setFilters(["PDF", "Compartilhado"])}
+                >
+                  Restaurar filtros
+                </Button>
+              ) : null}
             </div>
           </Panel>
         </div>
       </Section>
 
-      <Section id="data" title="Data display" subtitle="StatCard + Sparkline, Avatar, ProgressBar.">
-        <div className="mb-ds-lg grid gap-ds-lg sm:grid-cols-3">
+      <Section
+        id="overlay"
+        title="Overlay"
+        subtitle="Modal, ConfirmDialog, DropdownMenu e NotificationsMenu — todos em portal."
+      >
+        <div className="grid gap-ds-lg lg:grid-cols-2">
+          <Panel title="Modal & confirm">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary" onClick={() => setModalOpen(true)}>
+                Abrir modal
+              </Button>
+              <Button variant="pearl" onClick={() => setConfirmOpen(true)}>
+                Confirmar exclusão
+              </Button>
+            </div>
+            <Modal
+              open={modalOpen}
+              onClose={() => setModalOpen(false)}
+              title="Editar registro"
+              description="Exemplo de formulário em modal."
+              footer={
+                <>
+                  <Button variant="pearl" onClick={() => setModalOpen(false)}>
+                    Cancelar
+                  </Button>
+                  <Button
+                    variant="primary"
+                    onClick={() => {
+                      setModalOpen(false);
+                      setToastTone("success");
+                      setDemoToast(true);
+                    }}
+                  >
+                    Salvar
+                  </Button>
+                </>
+              }
+            >
+              <div className="space-y-3">
+                <TextField label="Título" defaultValue="Cadastro de lideranças" />
+                <Select
+                  label="Status"
+                  options={[
+                    { value: "open", label: "Aberto" },
+                    { value: "progress", label: "Em progresso" },
+                    { value: "done", label: "Concluído" },
+                  ]}
+                  defaultValue="progress"
+                />
+              </div>
+            </Modal>
+            <ConfirmDialog
+              open={confirmOpen}
+              title="Excluir item?"
+              description="Essa ação move o registro para a lixeira. Você pode desfazer em até 30 dias."
+              confirmLabel="Excluir"
+              tone="danger"
+              onCancel={() => setConfirmOpen(false)}
+              onConfirm={() => {
+                setConfirmOpen(false);
+                setToastTone("warning");
+                setDemoToast(true);
+              }}
+            />
+          </Panel>
+          <Panel title="Dropdown & alertas">
+            <div className="flex flex-wrap items-center gap-3">
+              <DropdownMenu
+                align="left"
+                header="Ações"
+                items={dropdownItems}
+                trigger={
+                  <Button variant="pearl" size="sm">
+                    Abrir menu
+                  </Button>
+                }
+              />
+              <NotificationsMenu
+                unreadCount={2}
+                onViewAll={() => {
+                  setToastTone("info");
+                  setDemoToast(true);
+                }}
+                items={[
+                  {
+                    id: "n1",
+                    text: "Novo convite de equipe",
+                    read: false,
+                    timeLabel: "há 12 min",
+                  },
+                  {
+                    id: "n2",
+                    text: "Fatura INV-2042 disponível",
+                    read: false,
+                    timeLabel: "há 1 h",
+                  },
+                  {
+                    id: "n3",
+                    text: "Release DS publicado",
+                    read: true,
+                    timeLabel: "ontem",
+                  },
+                ]}
+              />
+            </div>
+            <Text variant="caption" tone="muted-48" className="mt-3 block">
+              Clique no sino — painel em portal com contraste correto no chrome.
+            </Text>
+          </Panel>
+        </div>
+      </Section>
+
+      <Section
+        id="navegacao"
+        title="Navegação"
+        subtitle="PageHeader, Breadcrumb, Tabs e Pagination — padrões de módulo operacional."
+      >
+        <Panel title="PageHeader">
+          <PageHeader
+            title="Registros"
+            description="Lista operacional com breadcrumb e ações."
+            breadcrumb={[
+              { label: "App", onClick: () => undefined },
+              { label: "Registros" },
+            ]}
+            actions={
+              <>
+                <Button variant="pearl" size="sm">
+                  Exportar
+                </Button>
+                <Button variant="primary" size="sm">
+                  Novo
+                </Button>
+              </>
+            }
+          />
+        </Panel>
+        <div className="mt-ds-lg grid gap-ds-lg lg:grid-cols-2">
+          <Panel title="Breadcrumb & Tabs">
+            <Breadcrumb
+              className="mb-4"
+              items={[
+                { label: "Home", onClick: () => undefined },
+                { label: "Configurações", onClick: () => undefined },
+                { label: "Conta" },
+              ]}
+            />
+            <Tabs
+              items={[
+                { id: "conta", label: "Conta" },
+                { id: "seguranca", label: "Segurança" },
+                { id: "aparencia", label: "Aparência" },
+              ]}
+              value={demoTab}
+              onChange={setDemoTab}
+            />
+            <TabPanel when="conta" active={demoTab} className="mt-4">
+              <Text variant="body">Painel Conta — preferências do usuário.</Text>
+            </TabPanel>
+            <TabPanel when="seguranca" active={demoTab} className="mt-4">
+              <Text variant="body">Painel Segurança — 2FA e sessões.</Text>
+            </TabPanel>
+            <TabPanel when="aparencia" active={demoTab} className="mt-4">
+              <Text variant="body">Painel Aparência — tema e layout.</Text>
+            </TabPanel>
+          </Panel>
+          <Panel title="Pagination">
+            <Pagination page={page} totalPages={8} onPageChange={setPage} />
+          </Panel>
+        </div>
+      </Section>
+
+      <Section
+        id="data"
+        title="Data display"
+        subtitle="StatCard com badge de delta, hint, sparkline e densidade compacta para filtros."
+      >
+        <div className="mb-ds-lg grid gap-ds-lg sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Registros"
             value="128"
             delta="+12%"
             deltaTone="up"
+            hint="vs semana"
             icon={<ListChecks size={18} weight="bold" aria-hidden />}
             sparkline={[48, 52, 49, 61, 70, 68, 80, 92]}
           />
@@ -570,6 +965,7 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             value="14"
             delta="-3%"
             deltaTone="down"
+            hint="fila aberta"
             icon={<Ticket size={18} weight="bold" aria-hidden />}
             sparkline={[22, 20, 24, 19, 17, 16, 15, 14]}
           />
@@ -578,12 +974,62 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             value="R$ 8,4k"
             delta="+4,2%"
             deltaTone="up"
+            hint="MoM"
             icon={<CurrencyDollar size={18} weight="bold" aria-hidden />}
             sparkline={[5.2, 5.8, 6.1, 6.4, 7.0, 7.4, 7.9, 8.4]}
+          />
+          <StatCard
+            label="NPS"
+            value="54"
+            delta="+3"
+            deltaTone="up"
+            hint="90 dias"
+            icon={<Pulse size={18} weight="bold" aria-hidden />}
+            sparkline={[44, 46, 48, 49, 50, 51, 52, 54]}
+            footer={<ProgressBar value={54} label="Score" />}
+          />
+        </div>
+        <Text variant="caption-strong" className="mb-3 block">
+          Compact · filtros clicáveis
+        </Text>
+        <div className="mb-ds-lg grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            density="compact"
+            label="Todos"
+            value="248"
+            selected
+            onClick={() => undefined}
+            icon={<UsersThree size={16} weight="bold" aria-hidden />}
+          />
+          <StatCard
+            density="compact"
+            label="Ativos"
+            value="186"
+            delta="+8"
+            deltaTone="up"
+            onClick={() => undefined}
+          />
+          <StatCard
+            density="compact"
+            label="Risco"
+            value="12"
+            delta="P1"
+            deltaTone="down"
+            onClick={() => undefined}
+          />
+          <StatCard
+            density="compact"
+            label="SLA"
+            value="91%"
+            delta="+2 pp"
+            deltaTone="up"
+            onClick={() => undefined}
           />
         </div>
         <div className="mb-ds-lg flex flex-wrap items-center gap-6">
           <Avatar name="Ana Silva" size="lg" />
+          <Avatar name="João Lima" size="md" />
+          <Avatar name="Maria" size="sm" />
           <div className="w-48">
             <ProgressBar value={72} label="Progresso" />
           </div>
@@ -594,10 +1040,220 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
             <Sparkline values={[12, 18, 14, 22, 28, 24, 32]} tone="primary" />
           </div>
         </div>
+        <Table
+          density="dense"
+          columns={[
+            {
+              key: "name",
+              header: "Registro",
+              primary: true,
+              sticky: "left",
+              render: (row) => (
+                <div>
+                  <Text variant="body-strong">{row.name}</Text>
+                  <Text variant="fine-print" tone="muted-48" className="mt-0.5 block">
+                    {row.owner}
+                  </Text>
+                </div>
+              ),
+            },
+            {
+              key: "status",
+              header: "Status",
+              render: (row) => (
+                <Badge
+                  tone={
+                    row.status === "done"
+                      ? "success"
+                      : row.status === "open"
+                        ? "warning"
+                        : "primary"
+                  }
+                  size="dense"
+                >
+                  {row.status}
+                </Badge>
+              ),
+            },
+            {
+              key: "updated",
+              header: "Atualizado",
+              render: (row) => (
+                <Text variant="caption" tone="muted-80">
+                  {row.updated}
+                </Text>
+              ),
+            },
+            {
+              key: "actions",
+              header: "Ações",
+              align: "center",
+              sticky: "right",
+              width: "7.5rem",
+              render: (row) => (
+                <div
+                  className="flex items-center justify-center gap-0"
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
+                >
+                  <IconButton label={`Ver ${row.name}`}>
+                    <EyeGlyph />
+                  </IconButton>
+                  <IconButton label={`Editar ${row.name}`}>
+                    <PencilGlyph />
+                  </IconButton>
+                  <DropdownMenu
+                    align="right"
+                    items={dropdownItems}
+                    trigger={
+                      <IconButton label={`Mais · ${row.name}`}>
+                        <MoreGlyph />
+                      </IconButton>
+                    }
+                  />
+                </div>
+              ),
+            },
+          ]}
+          rows={[
+            {
+              id: "1",
+              name: "Cadastro de lideranças",
+              owner: "Ana Silva",
+              status: "progress",
+              updated: "Hoje",
+            },
+            {
+              id: "2",
+              name: "Meta de votos — Parnaíba",
+              owner: "João Lima",
+              status: "open",
+              updated: "Ontem",
+            },
+            {
+              id: "3",
+              name: "Agenda de campo",
+              owner: "Maria Costa",
+              status: "done",
+              updated: "2 dias",
+            },
+          ]}
+          rowKey={(row) => row.id}
+          footerLabel="3 registros · ações com IconButton"
+        />
       </Section>
 
       {/* Cards */}
-      <Section id="cards" title="Cards" subtitle="Utility cards: hairline, radius lg (18px), padding 24px. Sem sombra no card.">
+      <Section
+        id="cards"
+        title="Cards"
+        subtitle="SurfaceHero, ContentCard, StoreCard — luz do accent, profundidade e indicadores."
+      >
+        <div className="mb-ds-xl">
+          <SurfaceHero
+            live
+            eyebrow="Momento de abertura"
+            title="O tema com presença"
+            description="Abertura limpa com pulso ao vivo — sem wash de accent."
+            actions={
+              <Button variant="primary" size="sm">
+                Sentir o tema
+              </Button>
+            }
+          />
+        </div>
+        <Text variant="caption-strong" className="mb-3 block">
+          ContentCard · indicadores e status
+        </Text>
+        <div className="mb-ds-xl grid gap-ds-lg sm:grid-cols-2 lg:grid-cols-3">
+          <ContentCard
+            eyebrow="Canal"
+            title="Orgânico"
+            description="38% do tráfego · tendência positiva no período."
+            indicator={<Badge tone="success" size="dense">+6,2%</Badge>}
+            meta={<Sparkline values={[22, 28, 26, 34, 40, 44, 48]} tone="success" />}
+            footer={
+              <Text variant="fine-print" tone="muted-48">
+                Últimos 30 dias
+              </Text>
+            }
+          />
+          <ContentCard
+            tone="pearl"
+            eyebrow="Meta"
+            title="Trials do mês"
+            description="Ativar 600 trials até o fechamento."
+            indicator={<Badge tone="primary">420 / 600</Badge>}
+            meta={<ProgressBar value={70} label="Progresso" />}
+            action={
+              <Button variant="secondary" size="sm">
+                Detalhe
+              </Button>
+            }
+          />
+          <ContentCard
+            tone="dark"
+            eyebrow="Alerta"
+            title="Latência API ↑"
+            description="p95 em 780ms · investigar deploy recente."
+            indicator={<Badge tone="warning" size="dense">live</Badge>}
+            meta={<Sparkline values={[320, 360, 410, 520, 640, 780]} tone="danger" />}
+            action={
+              <Button variant="pearl" size="sm" onDark>
+                Investigar
+              </Button>
+            }
+          />
+          <ContentCard
+            eyebrow="Capacidade"
+            title="Seats · workspace"
+            description="9 de 12 seats ocupados neste plano."
+            indicator={
+              <span className="inline-flex size-9 items-center justify-center rounded-ds-md bg-ds-primary/10 text-ds-primary">
+                <ChartLineUp size={18} weight="bold" aria-hidden />
+              </span>
+            }
+            meta={<ProgressBar value={75} label="Uso" />}
+            action={
+              <Button variant="pearl" size="sm">
+                Upgrade
+              </Button>
+            }
+          />
+          <ContentCard
+            eyebrow="Equipe"
+            title="Onboarding CS"
+            description="4 contas novas aguardando kickoff esta semana."
+            indicator={<Badge tone="neutral" size="dense">fila</Badge>}
+            meta={
+              <div className="flex -space-x-2">
+                <Avatar name="Ana Silva" size="sm" />
+                <Avatar name="João Lima" size="sm" />
+                <Avatar name="Maria Costa" size="sm" />
+              </div>
+            }
+            footer={
+              <Text variant="fine-print" tone="muted-48">
+                Responsável: Ana
+              </Text>
+            }
+          />
+          <ContentCard
+            eyebrow="Release"
+            title="DS Apple"
+            description="Tokens e componentes publicados no registry privado."
+            indicator={<Badge tone="success" size="dense">shipped</Badge>}
+            action={
+              <Button variant="secondary" size="sm">
+                Changelog
+              </Button>
+            }
+          />
+        </div>
+
+        <Text variant="caption-strong" className="mb-3 block">
+          StoreCard · vitrine
+        </Text>
         <div className="grid gap-ds-lg sm:grid-cols-2 lg:grid-cols-3">
           {[
             { title: "Store Card", price: "Token ready", tone: "bg-ds-primary" },
@@ -764,17 +1420,64 @@ function Panel({
   title,
   children,
   className = "",
+  tone = "light",
 }: {
   title: string;
   children: ReactNode;
   className?: string;
+  tone?: "light" | "dark";
 }) {
   return (
-    <div className={`rounded-ds-lg border border-ds-hairline p-ds-lg ${className}`}>
-      <Text variant="caption-strong" tone="muted-80" className="mb-4 block">
+    <div
+      className={`rounded-ds-lg border p-ds-lg ${
+        tone === "dark" ? "border-white/12" : "border-ds-hairline"
+      } ${className}`}
+    >
+      <Text
+        variant="caption-strong"
+        className={`mb-4 block ${
+          tone === "dark" ? "text-white/70" : "text-ds-ink-muted-80"
+        }`}
+      >
         {title}
       </Text>
       {children}
     </div>
+  );
+}
+
+function EyeGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width={14} height={14} fill="none" aria-hidden>
+      <path
+        d="M1.5 8s2.5-4 6.5-4 6.5 4 6.5 4-2.5 4-6.5 4-6.5-4-6.5-4Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PencilGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width={14} height={14} fill="none" aria-hidden>
+      <path
+        d="M11.2 2.5 13.5 4.8 5.8 12.5H3.5v-2.3L11.2 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MoreGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width={14} height={14} fill="currentColor" aria-hidden>
+      <circle cx="3.5" cy="8" r="1.2" />
+      <circle cx="8" cy="8" r="1.2" />
+      <circle cx="12.5" cy="8" r="1.2" />
+    </svg>
   );
 }

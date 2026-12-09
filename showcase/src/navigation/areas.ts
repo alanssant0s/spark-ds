@@ -21,6 +21,8 @@ export const AREA_SCREENS: Record<Area, ScreenItem[]> = {
   ],
   app: [
     { id: "dashboard", label: "Dashboard", group: "Core" },
+    { id: "analytics", label: "Analytics", group: "Core" },
+    { id: "ops", label: "Ops", group: "Core" },
     { id: "records", label: "Registros", group: "Core" },
     { id: "record-detail", label: "Detalhe", group: "Core" },
     { id: "record-form", label: "Form", group: "Core" },

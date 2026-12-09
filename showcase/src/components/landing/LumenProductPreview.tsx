@@ -3,7 +3,7 @@ import { BrandLockup, Text } from "@innova/design-system";
 /** Mock do shell Lumen — âncora visual do hero. */
 export function LumenProductPreview() {
   return (
-    <div className="relative mx-auto aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-ds-canvas-parchment shadow-ds-product">
+    <div className="relative mx-auto aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-ds-canvas-parchment shadow-ds-product ring-1 ring-black/5">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_28%_18%,#ffffff_0%,transparent_52%),radial-gradient(ellipse_at_82%_72%,#e8e8ed_0%,transparent_48%)]"

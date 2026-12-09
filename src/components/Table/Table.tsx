@@ -94,7 +94,7 @@ export function Table<T>({
       className={cn(
         "overflow-hidden bg-ds-canvas",
         appearance === "card" &&
-          "rounded-ds-xl border border-ds-hairline shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)]",
+          "rounded-ds-lg border border-ds-hairline shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)]",
         appearance === "flush" && "rounded-ds-lg border border-ds-hairline",
         className,
       )}

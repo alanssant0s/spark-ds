@@ -5,6 +5,8 @@ type CrumbDef = { label: string; screen?: ScreenId };
 
 const TRAILS: Partial<Record<ScreenId, CrumbDef[]>> = {
   dashboard: [{ label: "App" }, { label: "Home" }],
+  analytics: [{ label: "App", screen: "dashboard" }, { label: "Analytics" }],
+  ops: [{ label: "App", screen: "dashboard" }, { label: "Ops" }],
   records: [{ label: "App", screen: "dashboard" }, { label: "Registros" }],
   "record-detail": [
     { label: "App", screen: "dashboard" },

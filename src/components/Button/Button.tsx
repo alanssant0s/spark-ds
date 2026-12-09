@@ -19,7 +19,19 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
    * Raio vem dos tokens do brand (`rounded-ds-sm|md|lg`).
    */
   size?: ButtonSize;
+  /** Ajusta secondary / ghost / icon para fundo escuro (Sky Blue / on-dark). */
+  onDark?: boolean;
   children: ReactNode;
+};
+
+const onDarkVariantClass: Partial<Record<ButtonVariant, string>> = {
+  secondary:
+    "bg-transparent text-ds-primary-on-dark border border-ds-primary-on-dark focus-visible:outline-2 focus-visible:outline-ds-primary-on-dark focus-visible:outline-offset-2",
+  ghost:
+    "bg-transparent text-ds-on-dark hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-ds-primary-on-dark focus-visible:outline-offset-2",
+  icon: "inline-flex items-center justify-center bg-white/10 text-ds-on-dark border border-white/15 hover:bg-white/16 focus-visible:outline-2 focus-visible:outline-ds-primary-on-dark focus-visible:outline-offset-2",
+  pearl:
+    "bg-ds-canvas text-ds-ink border border-transparent focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
 };
 
 /** Soft elevation — Basecamp-style level-3 on larger CTAs. */
@@ -93,6 +105,7 @@ const sizeClass: Record<ButtonSize, Partial<Record<ButtonVariant, string>>> = {
 export function Button({
   variant = "primary",
   size = "md",
+  onDark = false,
   className,
   type = "button",
   children,
@@ -115,12 +128,17 @@ export function Button({
     );
   }
 
+  const surfaceClass =
+    onDark && onDarkVariantClass[variant]
+      ? onDarkVariantClass[variant]
+      : variantClass[variant];
+
   return (
     <button
       type={type}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:opacity-50 hover:opacity-90 active:opacity-80",
-        variantClass[variant],
+        "inline-flex cursor-pointer items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:opacity-80",
+        surfaceClass,
         sizeClass[size][variant],
         className,
       )}

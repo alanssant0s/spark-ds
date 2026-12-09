@@ -150,7 +150,8 @@ export function DropdownMenu({
                       visibility: "hidden",
                     }
               }
-              className="z-[300] min-w-[200px] overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas py-1 shadow-[0_8px_28px_rgba(0,0,0,0.14)]"
+              data-ds-floating=""
+              className="z-[300] min-w-[200px] overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas py-1 text-ds-ink shadow-[0_8px_28px_rgba(0,0,0,0.14)]"
             >
               {header ? (
                 <div className="border-b border-ds-hairline px-4 pb-2 pt-2.5 font-ds-text text-[13px] font-semibold tracking-[-0.02em] text-ds-ink">
@@ -163,8 +164,8 @@ export function DropdownMenu({
                   type="button"
                   role="menuitem"
                   className={cn(
-                    "block w-full px-4 py-2.5 text-left font-ds-text text-ds-caption tracking-[-0.224px] hover:bg-ds-surface-pearl",
-                    item.danger ? "text-ds-primary" : "text-ds-ink",
+                    "block w-full px-4 py-2.5 text-left font-ds-text text-ds-caption tracking-[-0.224px] text-ds-ink hover:bg-ds-surface-pearl",
+                    item.danger && "text-ds-primary",
                   )}
                   onClick={() => {
                     item.onSelect();

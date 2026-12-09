@@ -61,7 +61,7 @@ export function Modal({
         aria-modal
         aria-label={title}
         className={cn(
-          "relative z-[201] flex w-full flex-col overflow-hidden rounded-ds-xl border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
+          "relative z-[201] flex w-full flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
           sizeClass[size],
           className,
         )}

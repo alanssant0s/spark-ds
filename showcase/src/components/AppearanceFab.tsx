@@ -21,8 +21,6 @@ const THEME_ICONS: Record<DsTheme, ReactNode> = {
   "semi-dark": <SemiDarkGlyph className="size-5" />,
 };
 
-const THEME_CYCLE: DsTheme[] = ["light", "semi-dark", "dark"];
-
 type AppearanceFabProps = {
   brand: DsBrand;
   theme: DsTheme;
@@ -188,7 +186,11 @@ export function AppearanceFab({
                         : "bg-ds-surface-pearl text-ds-ink-muted-80 hover:text-ds-ink"
                     }`}
                   >
-                    {item.id === "vertical" ? "Barra vertical" : "Barra horizontal"}
+                    {item.id === "vertical"
+                      ? "Vertical"
+                      : item.id === "horizontal-single"
+                        ? "Horizontal single"
+                        : "Horizontal"}
                   </button>
                 ))}
               </div>
@@ -255,30 +257,15 @@ export function AppearanceFab({
         </div>
       ) : null}
 
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            const index = THEME_CYCLE.indexOf(theme);
-            const next = THEME_CYCLE[(index + 1) % THEME_CYCLE.length];
-            onThemeChange(next);
-          }}
-          className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-ds-hairline bg-ds-canvas text-ds-ink shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-transform hover:scale-[1.03] active:scale-95"
-          aria-label={`Tema: ${theme}. Alternar light / semi-dark / dark`}
-          title="Alternar tema"
-        >
-          {THEME_ICONS[theme]}
-        </button>
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="inline-flex size-14 cursor-pointer items-center justify-center rounded-full bg-ds-primary text-ds-on-primary shadow-[0_12px_32px_rgba(0,0,0,0.28)] transition-transform hover:scale-[1.03] active:scale-95"
-          aria-label={open ? "Fechar aparência" : "Abrir aparência"}
-          aria-expanded={open}
-        >
-          <PaletteIcon />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex size-14 cursor-pointer items-center justify-center rounded-full bg-ds-primary text-ds-on-primary shadow-[0_12px_32px_rgba(0,0,0,0.28)] transition-transform hover:scale-[1.03] active:scale-95"
+        aria-label={open ? "Fechar aparência" : "Abrir aparência"}
+        aria-expanded={open}
+      >
+        <PaletteIcon />
+      </button>
     </div>
   );
 }

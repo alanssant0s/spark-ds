@@ -1,41 +1,62 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { CloseGlyph } from "../../lib/icons";
 import { Text } from "../Text";
+import { FeedbackIcon } from "../feedback/FeedbackIcon";
+import { alertSurfaceClass, type AlertTone } from "../feedback/tones";
 
-export type AlertTone = "info" | "success" | "error" | "warning";
+export type { AlertTone };
 
 export type AlertProps = {
   tone?: AlertTone;
   title?: string;
   children: ReactNode;
+  /** Ação opcional à direita (botão / link). */
+  action?: ReactNode;
+  /** Se definido, mostra botão de fechar. */
+  onClose?: () => void;
   className?: string;
 };
 
-const toneClass: Record<AlertTone, string> = {
-  info: "border-ds-primary/30 bg-ds-primary/5 text-ds-ink",
-  success: "border-[#28c840]/40 bg-[#28c840]/8 text-ds-ink",
-  error: "border-ds-primary/40 bg-ds-primary/8 text-ds-ink",
-  warning: "border-[#febc2e]/50 bg-[#febc2e]/10 text-ds-ink",
-};
-
-export function Alert({ tone = "info", title, children, className }: AlertProps) {
+export function Alert({
+  tone = "info",
+  title,
+  children,
+  action,
+  onClose,
+  className,
+}: AlertProps) {
   return (
     <div
       role="alert"
       className={cn(
-        "rounded-ds-lg border px-4 py-3",
-        toneClass[tone],
+        "flex gap-3 rounded-ds-lg border px-4 py-3",
+        alertSurfaceClass[tone],
         className,
       )}
     >
-      {title ? (
-        <Text variant="body-strong" as="p" className="mb-1">
-          {title}
+      <FeedbackIcon tone={tone} className="mt-0.5" />
+      <div className="min-w-0 flex-1">
+        {title ? (
+          <Text variant="body-strong" as="p" className="mb-0.5 text-ds-ink">
+            {title}
+          </Text>
+        ) : null}
+        <Text variant="body" as="div" className="text-ds-ink">
+          {children}
         </Text>
+        {action ? <div className="mt-2.5">{action}</div> : null}
+      </div>
+      {onClose ? (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar alerta"
+          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-ds-md text-ds-ink-muted-80 transition-colors hover:bg-black/5 hover:text-ds-ink"
+        >
+          <CloseGlyph className="size-3.5" />
+        </button>
       ) : null}
-      <Text variant="body" as="div">
-        {children}
-      </Text>
     </div>
   );
 }

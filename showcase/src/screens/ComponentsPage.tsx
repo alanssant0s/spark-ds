@@ -674,7 +674,7 @@ export function ComponentsPage({ onOpenStore, onOpenLanding }: ComponentsPagePro
           <Banner
             tone="info"
             action={
-              <Button variant="secondary" size="sm">
+              <Button variant="pearl" size="sm" onDark>
                 Ver detalhes
               </Button>
             }

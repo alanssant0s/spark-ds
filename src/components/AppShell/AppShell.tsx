@@ -901,9 +901,15 @@ export function AppShell({
               </>
             )}
           </header>
-          <main className="ds-shell-main flex-1 overflow-auto p-4 md:p-6 lg:p-8">
+          <main
+            className={cn(
+              "ds-shell-main flex-1 overflow-auto",
+              // Top mais baixo que as laterais: o PageHeader/breadcrumb já abrem a página.
+              "px-4 pb-4 pt-3 md:px-6 md:pb-6 md:pt-3.5 lg:px-8 lg:pb-8 lg:pt-4",
+            )}
+          >
             {breadcrumb && breadcrumb.length > 0 ? (
-              <Breadcrumb items={breadcrumb} className="mb-4" />
+              <Breadcrumb items={breadcrumb} className="mb-3" />
             ) : null}
             {children}
           </main>

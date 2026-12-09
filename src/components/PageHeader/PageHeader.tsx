@@ -30,12 +30,12 @@ export function PageHeader({
     return (
       <div
         className={cn(
-          "mb-ds-lg flex min-h-14 flex-col gap-3 border-b border-ds-hairline pb-4 md:flex-row md:items-end md:justify-between",
+          "mb-ds-md flex min-h-12 flex-col gap-2 border-b border-ds-hairline pb-3 md:flex-row md:items-end md:justify-between",
           className,
         )}
       >
         <div className="min-w-0">
-          {breadcrumb ? <Breadcrumb items={breadcrumb} className="mb-1.5" /> : null}
+          {breadcrumb ? <Breadcrumb items={breadcrumb} className="mb-1" /> : null}
           <Text variant="tagline" className="truncate">
             {title}
           </Text>
@@ -57,12 +57,12 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "mb-ds-xl flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
+        "mb-ds-lg flex flex-col gap-3 md:flex-row md:items-end md:justify-between",
         className,
       )}
     >
       <div>
-        {breadcrumb ? <Breadcrumb items={breadcrumb} className="mb-3" /> : null}
+        {breadcrumb ? <Breadcrumb items={breadcrumb} className="mb-2" /> : null}
         <Text variant="display-md">{title}</Text>
         {description ? (
           <Text variant="body" tone="muted-80" className="mt-2 max-w-2xl">

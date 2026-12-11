@@ -43,7 +43,7 @@ export function Breadcrumb({
     <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-1.5", className)}>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
-        const interactive = !isLast && (item.onClick || item.href);
+        const interactive = Boolean(item.onClick || item.href);
 
         return (
           <Fragment key={`${item.label}-${index}`}>

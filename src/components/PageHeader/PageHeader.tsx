@@ -15,7 +15,7 @@ export type PageHeaderProps = {
    * `band` = faixa operacional antiga (~56px, com divisória).
    */
   density?: PageHeaderDensity;
-  /** `end` coloca o breadcrumb na mesma linha do título, à direita. */
+  /** `end` só vale quando não há ações: o caminho fica à direita do título. */
   breadcrumbPlacement?: "above" | "end";
   className?: string;
 };
@@ -26,7 +26,7 @@ export function PageHeader({
   actions,
   breadcrumb,
   density = "page",
-  breadcrumbPlacement = "end",
+  breadcrumbPlacement = "above",
   className,
 }: PageHeaderProps) {
   if (density === "band") {
@@ -57,56 +57,38 @@ export function PageHeader({
     );
   }
 
+  const trailBesideTitle = breadcrumbPlacement === "end" && !actions;
   const trail =
     breadcrumb && breadcrumb.length > 0 ? (
       <Breadcrumb
         items={breadcrumb}
-        size={breadcrumbPlacement === "above" ? "fine" : "body"}
+        size="fine"
         tone="spark"
-        separator={breadcrumbPlacement === "above" ? "/" : undefined}
+        separator="/"
       />
     ) : null;
 
-  if (breadcrumbPlacement === "above") {
-    return (
-      <header className={cn("flex flex-col gap-1.5 pt-4 pb-2", className)}>
-        {trail}
-        <h1 className="m-0 font-ds-secondary text-xl leading-7 font-bold text-ds-ink">
-          {title}
-        </h1>
-        {description ? (
-          <Text variant="caption" tone="muted-80">
-            {description}
-          </Text>
-        ) : null}
-        {actions ? <div className="flex flex-wrap gap-2 pt-1">{actions}</div> : null}
-      </header>
-    );
-  }
-
   return (
-    <header
-      className={cn(
-        "flex min-h-15 flex-col justify-center gap-2 py-2 sm:flex-row sm:items-center sm:justify-between",
-        className,
-      )}
-    >
-      <div className="min-w-0">
-        <h1 className="m-0 font-ds-secondary text-base leading-6 font-bold text-ds-ink">
-          {title}
-        </h1>
-        {description ? (
-          <Text variant="caption" tone="muted-80" className="mt-0.5">
-            {description}
-          </Text>
+    <header className={cn("flex flex-col gap-1 py-2", className)}>
+      {trail && !trailBesideTitle ? trail : null}
+      <div className="flex min-h-12 flex-col justify-center gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="m-0 font-ds-secondary text-base leading-6 font-bold text-ds-ink">
+            {title}
+          </h1>
+          {description ? (
+            <Text variant="caption" tone="muted-80" className="mt-0.5">
+              {description}
+            </Text>
+          ) : null}
+        </div>
+        {trailBesideTitle || actions ? (
+          <div className="flex max-w-full shrink-0 flex-wrap items-end justify-end gap-3">
+            {trailBesideTitle ? trail : null}
+            {actions}
+          </div>
         ) : null}
       </div>
-      {trail || actions ? (
-        <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-3">
-          {trail}
-          {actions}
-        </div>
-      ) : null}
     </header>
   );
 }

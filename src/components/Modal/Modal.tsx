@@ -22,9 +22,9 @@ export type ModalProps = {
 };
 
 const sizeClass: Record<ModalSize, string> = {
-  md: "max-w-lg",
-  lg: "max-w-3xl",
-  xl: "max-w-5xl max-h-[min(88vh,740px)]",
+  md: "max-w-lg max-h-[calc(100dvh-2rem)]",
+  lg: "max-w-3xl max-h-[calc(100dvh-2rem)]",
+  xl: "max-w-5xl max-h-[calc(100dvh-2rem)]",
 };
 
 export function Modal({
@@ -64,7 +64,7 @@ export function Modal({
         aria-modal
         aria-labelledby="ds-modal-title"
         className={cn(
-          "relative z-50 flex w-full flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
+          "relative z-50 flex w-full min-h-0 flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-canvas shadow-[0_8px_40px_rgba(0,0,0,0.16)]",
           sizeClass[size],
           className,
         )}

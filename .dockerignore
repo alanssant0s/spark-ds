@@ -1,0 +1,9 @@
+node_modules
+showcase/node_modules
+.git
+.tasks
+dist
+build
+*.log
+.env
+.env.*

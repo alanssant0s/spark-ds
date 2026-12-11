@@ -62,6 +62,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "vite --config showcase/vite.config.ts",
+    "build": "vite build --config showcase/vite.config.ts",
     "typecheck:showcase": "tsc --noEmit -p showcase/tsconfig.json"
   }
 }

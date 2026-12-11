@@ -1,4 +1,5 @@
 export type DsBrand =
+  | "paces"
   | "apple"
   | "loom"
   | "basecamp"
@@ -13,6 +14,11 @@ export type DsBrand =
   | "notion";
 
 export const DS_BRANDS: { id: DsBrand; label: string; blurb: string }[] = [
+  {
+    id: "paces",
+    label: "Spark",
+    blurb: "Nunito · Blue #236dc9 · sidebar escura",
+  },
   {
     id: "apple",
     label: "Apple",

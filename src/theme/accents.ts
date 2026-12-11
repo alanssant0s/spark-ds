@@ -21,6 +21,14 @@ export type DsAccent = {
 
 /** Brand-default remaps when accent id is still `blue`. */
 const BRAND_PRIMARY: Partial<Record<DsBrand, DsAccent>> = {
+  paces: {
+    id: "blue",
+    label: "Blue",
+    primary: "#236dc9",
+    focus: "#1e5dab",
+    onDark: "#6ea8ef",
+    onPrimary: "#ffffff",
+  },
   loom: {
     id: "blue",
     label: "Cobalt",
@@ -178,9 +186,24 @@ export const DS_ACCENTS: DsAccent[] = [
   },
 ];
 
-export function getAccent(id: DsAccentId, brand: DsBrand = "apple"): DsAccent {
+export function getAccent(id: DsAccentId, brand: DsBrand = "paces"): DsAccent {
   if (id === "blue" && BRAND_PRIMARY[brand]) return BRAND_PRIMARY[brand]!;
   return DS_ACCENTS.find((accent) => accent.id === id) ?? DS_ACCENTS[0];
+}
+
+/** Variáveis CSS do accent para um tema (escuro usa a variante brilhante). */
+export function getAccentCssVars(
+  accent: DsAccent,
+  theme: "light" | "dark" | "semi-dark",
+): Record<string, string> {
+  const useBright = theme === "dark";
+  return {
+    "--color-ds-primary": useBright ? accent.onDark : accent.primary,
+    "--color-ds-primary-focus": accent.focus,
+    "--color-ds-primary-on-dark": accent.onDark,
+    "--color-ds-on-primary":
+      useBright && accent.onPrimary.toLowerCase() === "#ffffff" ? "#000000" : accent.onPrimary,
+  };
 }
 
 export function applyAccentToDocument(
@@ -188,15 +211,8 @@ export function applyAccentToDocument(
   theme: "light" | "dark" | "semi-dark",
 ) {
   const root = document.documentElement;
-  const useBright = theme === "dark";
-  root.style.setProperty("--color-ds-primary", useBright ? accent.onDark : accent.primary);
-  root.style.setProperty("--color-ds-primary-focus", accent.focus);
-  root.style.setProperty("--color-ds-primary-on-dark", accent.onDark);
-  root.style.setProperty(
-    "--color-ds-on-primary",
-    useBright && accent.onPrimary.toLowerCase() === "#ffffff"
-      ? "#000000"
-      : accent.onPrimary,
-  );
+  for (const [name, value] of Object.entries(getAccentCssVars(accent, theme))) {
+    root.style.setProperty(name, value);
+  }
   root.dataset.dsAccent = accent.id;
 }

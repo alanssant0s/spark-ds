@@ -57,7 +57,7 @@ const elevationLg =
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    "bg-ds-primary text-ds-on-primary focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
+    "bg-ds-primary text-ds-on-primary hover:bg-ds-primary-focus focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
   secondary:
     "bg-transparent text-ds-primary border border-ds-primary focus-visible:outline-2 focus-visible:outline-ds-primary-focus focus-visible:outline-offset-2",
   "dark-utility":
@@ -74,48 +74,48 @@ const variantClass: Record<ButtonVariant, string> = {
 const sizeClass: Record<ButtonSize, Partial<Record<ButtonVariant, string>>> = {
   sm: {
     primary:
-      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-7.5 rounded-ds-xs px-3 text-xs font-ds-text font-medium leading-normal",
     secondary:
-      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-7.5 rounded-ds-xs px-3 text-xs font-ds-text font-medium leading-normal",
     "dark-utility":
-      "h-9 rounded-ds-sm px-[14px] text-[14px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-7.5 rounded-ds-xs px-3 text-xs font-ds-text font-medium leading-normal",
     pearl:
-      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-7.5 rounded-ds-xs px-3 text-xs font-ds-text font-medium leading-normal",
     ghost:
-      "h-9 rounded-ds-sm px-[14px] text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
-    icon: "size-9 rounded-ds-sm text-[15px]",
+      "h-7.5 rounded-ds-xs px-3 text-xs font-ds-text font-medium leading-normal",
+    icon: "size-7.5 rounded-ds-xs text-xs",
   },
   md: {
     primary:
-      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-9.25 rounded-ds-xs px-4 text-ds-body font-ds-text font-medium leading-normal",
     secondary:
-      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-9.25 rounded-ds-xs px-4 text-ds-body font-ds-text font-medium leading-normal",
     "dark-utility":
-      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-9.25 rounded-ds-xs px-4 text-ds-body font-ds-text font-medium leading-normal",
     pearl:
-      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-9.25 rounded-ds-xs px-4 text-ds-body font-ds-text font-medium leading-normal",
     ghost:
-      "h-10 rounded-ds-md px-4 text-[15px] font-ds-text font-medium leading-none tracking-[-0.02em]",
-    icon: "size-10 rounded-ds-md text-[15px]",
+      "h-9.25 rounded-ds-xs px-4 text-ds-body font-ds-text font-medium leading-normal",
+    icon: "size-9.25 rounded-ds-xs text-ds-body",
   },
   lg: {
     primary: cn(
-      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-12 rounded-ds-xs px-5 text-lg font-ds-text font-medium leading-normal",
       elevationLg,
     ),
     secondary:
-      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-12 rounded-ds-xs px-5 text-lg font-ds-text font-medium leading-normal",
     "dark-utility": cn(
-      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-12 rounded-ds-xs px-5 text-lg font-ds-text font-medium leading-normal",
       elevationLg,
     ),
     pearl: cn(
-      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
+      "h-12 rounded-ds-xs px-5 text-lg font-ds-text font-medium leading-normal",
       elevationLg,
     ),
     ghost:
-      "h-[50px] rounded-ds-lg px-[22px] text-[17px] font-ds-text font-medium leading-none tracking-[-0.02em]",
-    icon: cn("size-[50px] rounded-ds-lg text-[17px]", elevationLg),
+      "h-12 rounded-ds-xs px-5 text-lg font-ds-text font-medium leading-normal",
+    icon: cn("size-12 rounded-ds-xs text-lg", elevationLg),
   },
 };
 
@@ -145,7 +145,7 @@ function buttonClassName({
       : variantClass[variant];
 
   return cn(
-    "inline-flex cursor-pointer items-center justify-center gap-1.5 transition-opacity duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:opacity-80",
+    "inline-flex cursor-pointer items-center justify-center gap-1.5 transition-colors duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 active:opacity-90",
     surfaceClass,
     sizeClass[size][variant],
     className,

@@ -16,6 +16,11 @@ export type StatCardProps = {
   className?: string;
   /** Compact KPI used as a clickable filter (Legis supporters cards). */
   density?: "comfortable" | "compact";
+  /**
+   * `stack` is the vertical card.
+   * `metric` matches the Paces attendance row: icon, value + delta, label.
+   */
+  layout?: "stack" | "metric";
   selected?: boolean;
   onClick?: () => void;
 };
@@ -31,15 +36,18 @@ export function StatCard({
   sparkline,
   className,
   density = "comfortable",
+  layout = "stack",
   selected = false,
   onClick,
 }: StatCardProps) {
   const interactive = Boolean(onClick);
   const classNames = cn(
     "ds-card group border border-ds-hairline bg-ds-canvas/90 text-left backdrop-blur-sm transition-all duration-200",
-    density === "comfortable" &&
+    layout === "stack" &&
+      density === "comfortable" &&
       "rounded-ds-lg p-5 hover:-translate-y-0.5 hover:border-ds-primary/25",
-    density === "compact" && "rounded-ds-md p-3.5 hover:border-ds-primary/30",
+    layout === "stack" && density === "compact" && "rounded-ds-md p-3.5 hover:border-ds-primary/30",
+    layout === "metric" && "rounded-ds-lg px-4 py-4",
     selected &&
       "border-ds-primary bg-ds-primary/[0.04] shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-ds-primary)_40%,transparent)]",
     interactive && "cursor-pointer",
@@ -48,8 +56,40 @@ export function StatCard({
 
   const deltaBadgeTone =
     deltaTone === "up" ? "success" : deltaTone === "down" ? "danger" : "neutral";
+  const deltaClass =
+    deltaTone === "up"
+      ? "text-ds-success"
+      : deltaTone === "down"
+        ? "text-ds-danger"
+        : "text-ds-ink-muted-48";
 
-  const body = (
+  const metricBody = (
+    <div className="flex items-center gap-3">
+      {icon ? (
+        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-ds-surface-pearl text-ds-ink-muted-80">
+          {icon}
+        </span>
+      ) : null}
+      <div className="min-w-0">
+        <div className="flex items-baseline gap-2">
+          <Text variant="tagline" as="p" className="tabular-nums">
+            {value}
+          </Text>
+          {delta ? (
+            <span className={cn("font-ds-text text-ds-caption font-semibold", deltaClass)}>
+              {delta}
+              {deltaTone === "up" ? " ↑" : deltaTone === "down" ? " ↓" : ""}
+            </span>
+          ) : null}
+        </div>
+        <Text variant="caption" tone="muted-48" as="p" className="mt-0.5">
+          {label}
+        </Text>
+      </div>
+    </div>
+  );
+
+  const body = layout === "metric" ? metricBody : (
     <>
       <div
         className={cn(

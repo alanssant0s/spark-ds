@@ -66,8 +66,8 @@ export function CommandSearchTrigger({
       )}
       aria-label={`${label} (atalho teclado)`}
     >
-      <SearchGlyph className="size-4 shrink-0 text-ds-ink-muted-80" />
-      <span className="hidden min-w-0 truncate font-ds-text text-ds-body tracking-[-0.374px] text-ds-ink-muted-48 sm:inline">
+      <SearchGlyph className="size-4.5 shrink-0 text-ds-ink-muted-80/50" />
+      <span className="hidden min-w-0 truncate font-ds-text text-ds-body text-ds-ink-muted-80/50 sm:inline">
         {label}
       </span>
       <span className="hidden sm:inline">
@@ -154,7 +154,7 @@ export function CommandSearch({
     setOpen(false);
   };
 
-  const triggerLabel = placeholder.replace(/[.…]+$/, "") || "Buscar";
+  const triggerLabel = placeholder || "Buscar";
 
   const palette =
     open && typeof document !== "undefined"

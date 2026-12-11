@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
-export type BadgeTone = "neutral" | "primary" | "success" | "warning" | "danger";
+export type BadgeTone = "neutral" | "primary" | "info" | "success" | "warning" | "danger";
 export type BadgeSize = "md" | "dense";
 
 export type BadgeProps = {
@@ -11,17 +11,21 @@ export type BadgeProps = {
   className?: string;
 };
 
+/** Paces: fundo = cor do tom a 15% de opacidade, texto na cor cheia. */
 const toneClass: Record<BadgeTone, string> = {
-  neutral: "bg-ds-canvas-parchment text-ds-ink-muted-80",
-  primary: "bg-ds-primary/10 text-ds-primary",
-  success: "bg-[#28c840]/15 text-[#1a7f2c]",
-  warning: "bg-[#febc2e]/20 text-[#8a6a00]",
-  danger: "bg-ds-primary/15 text-ds-primary",
+  neutral: "bg-ds-ink-muted-80/15 text-ds-ink-muted-80",
+  primary: "bg-ds-primary/15 text-ds-primary",
+  info: "bg-ds-info/15 text-ds-info",
+  success: "bg-ds-success/15 text-ds-success",
+  warning: "bg-ds-warning/15 text-ds-warning",
+  danger: "bg-ds-danger/15 text-ds-danger",
 };
 
+/** Paces: 10.5px / 600, padding 1.5px 5px, raio 4px. */
+const BADGE_TEXT = "text-[10.5px] leading-normal font-semibold";
 const sizeClass: Record<BadgeSize, string> = {
-  md: "px-2.5 py-1 text-ds-fine-print tracking-[-0.12px]",
-  dense: "h-[22px] px-1.5 text-[11px] leading-none tracking-[-0.08px]",
+  md: `px-1.25 py-[1.5px] ${BADGE_TEXT}`,
+  dense: `px-1.25 py-[1.5px] ${BADGE_TEXT}`,
 };
 
 export function Badge({
@@ -33,7 +37,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-ds-pill font-ds-text font-medium",
+        "ds-badge inline-flex items-center rounded-ds-xs font-ds-text whitespace-nowrap",
         toneClass[tone],
         sizeClass[size],
         className,

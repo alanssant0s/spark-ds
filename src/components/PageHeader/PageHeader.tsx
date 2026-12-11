@@ -15,6 +15,8 @@ export type PageHeaderProps = {
    * `band` = operational chrome (~56px) for Legis-like modules.
    */
   density?: PageHeaderDensity;
+  /** `end` coloca o breadcrumb na mesma linha do título, à direita. */
+  breadcrumbPlacement?: "above" | "end";
   className?: string;
 };
 
@@ -24,6 +26,7 @@ export function PageHeader({
   actions,
   breadcrumb,
   density = "page",
+  breadcrumbPlacement = "above",
   className,
 }: PageHeaderProps) {
   if (density === "band") {
@@ -55,22 +58,28 @@ export function PageHeader({
   }
 
   return (
-    <div
-      className={cn(
-        "mb-ds-lg flex flex-col gap-3 md:flex-row md:items-end md:justify-between",
-        className,
-      )}
-    >
-      <div>
-        {breadcrumb ? <Breadcrumb items={breadcrumb} className="mb-2" /> : null}
+    <div className={cn("mb-4 flex flex-col gap-3", className)}>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <Text variant="display-md">{title}</Text>
-        {description ? (
-          <Text variant="body" tone="muted-80" className="mt-2 max-w-2xl">
-            {description}
-          </Text>
+        {breadcrumb && breadcrumbPlacement === "end" ? (
+          <Breadcrumb items={breadcrumb} />
         ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
+      {breadcrumb && breadcrumbPlacement === "above" ? (
+        <Breadcrumb items={breadcrumb} className="-order-1" />
+      ) : null}
+      {description || actions ? (
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          {description ? (
+            <Text variant="body" tone="muted-80" className="max-w-2xl">
+              {description}
+            </Text>
+          ) : (
+            <span />
+          )}
+          {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
+        </div>
+      ) : null}
     </div>
   );
 }

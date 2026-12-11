@@ -1,20 +1,25 @@
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  root,
   plugins: [react(), tailwindcss()],
   resolve: {
-    dedupe: ["react", "react-dom"],
-    alias: {
-      "@innova/lumen-ds": path.resolve(__dirname, "../src"),
-      "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
-      react: path.resolve(__dirname, "node_modules/react"),
-    },
+    alias: [
+      { find: /^@ds$/, replacement: path.resolve(root, "../src/index.ts") },
+      { find: /^@ds\//, replacement: `${path.resolve(root, "../src")}/` },
+      { find: /^@\//, replacement: `${path.resolve(root, "src")}/` },
+    ],
   },
   server: {
     port: 5173,
-    open: false,
+    fs: {
+      allow: [path.resolve(root, "..")],
+    },
   },
 });

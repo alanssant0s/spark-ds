@@ -15,6 +15,10 @@ export type DropdownItem = {
   label: string;
   onSelect: () => void;
   danger?: boolean;
+  /** Ícone à esquerda do rótulo (variante `menu`). */
+  icon?: ReactNode;
+  /** Desenha um divisor acima deste item. */
+  dividerBefore?: boolean;
 };
 
 export type DropdownMenuProps = {
@@ -24,7 +28,12 @@ export type DropdownMenuProps = {
   /** `bottom` default; `right` = flyout Legis (sidebar colapsada). */
   side?: "bottom" | "right";
   /** Título no topo do menu (popout colapsado). */
-  header?: string;
+  header?: ReactNode;
+  /**
+   * `list` (padrão): lista com divisor sob o título.
+   * `menu`: menu de conta do Paces — itens com ícone, título sem divisor.
+   */
+  variant?: "list" | "menu";
   className?: string;
 };
 
@@ -43,8 +52,10 @@ export function DropdownMenu({
   align = "right",
   side = "bottom",
   header,
+  variant = "list",
   className,
 }: DropdownMenuProps) {
+  const isMenu = variant === "menu";
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<MenuCoords | null>(null);
   const [ready, setReady] = useState(false);
@@ -59,7 +70,7 @@ export function DropdownMenu({
     const rect = triggerEl.getBoundingClientRect();
     const menuWidth = Math.max(menuEl.offsetWidth, 180);
     const menuHeight = Math.max(menuEl.offsetHeight, 1);
-    const gap = 6;
+    const gap = isMenu ? 8 : 6;
     const viewportPadding = 8;
 
     let left: number;
@@ -92,7 +103,7 @@ export function DropdownMenu({
 
     setCoords({ top, left });
     return true;
-  }, [align, side]);
+  }, [align, side, isMenu]);
 
   useLayoutEffect(() => {
     if (!open) {
@@ -164,29 +175,53 @@ export function DropdownMenu({
                 opacity: ready ? 1 : 0,
                 pointerEvents: ready ? "auto" : "none",
               }}
-              className="z-[400] min-w-[200px] overflow-hidden rounded-ds-lg border border-ds-hairline py-1 shadow-[0_8px_28px_rgba(0,0,0,0.18)]"
+              className={cn(
+                "z-[400] overflow-hidden border border-ds-hairline",
+                isMenu
+                  ? "min-w-48 rounded-ds-xs p-1 shadow-[var(--shadow-ds-product)]"
+                  : "min-w-[200px] rounded-ds-lg py-1 shadow-[0_8px_28px_rgba(0,0,0,0.18)]",
+              )}
             >
               {header ? (
-                <div className="border-b border-ds-hairline px-4 pb-2 pt-2.5 font-ds-text text-[13px] font-semibold tracking-[-0.02em]">
+                <div
+                  className={cn(
+                    "font-ds-text",
+                    isMenu
+                      ? "px-3.5 py-2 font-ds-secondary text-ds-caption font-medium"
+                      : "border-b border-ds-hairline px-4 pb-2 pt-2.5 text-[13px] font-semibold tracking-[-0.02em]",
+                  )}
+                >
                   {header}
                 </div>
               ) : null}
               {items.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="menuitem"
-                  className={cn(
-                    "block w-full cursor-pointer appearance-none border-0 bg-transparent px-4 py-2.5 text-left font-ds-text text-ds-caption tracking-[-0.224px] transition-colors hover:bg-ds-surface-pearl",
-                    item.danger ? "text-ds-primary" : "text-ds-ink",
-                  )}
-                  onClick={() => {
-                    item.onSelect();
-                    setOpen(false);
-                  }}
-                >
-                  {item.label}
-                </button>
+                <div key={item.id}>
+                  {item.dividerBefore ? (
+                    <div role="separator" className="-mx-1 my-1 border-t border-ds-hairline" />
+                  ) : null}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className={cn(
+                      "w-full cursor-pointer appearance-none border-0 bg-transparent text-left font-ds-text transition-colors hover:bg-ds-surface-pearl",
+                      isMenu
+                        ? "flex items-center gap-3 rounded-ds-xs px-3.75 py-1.5 text-ds-body"
+                        : "block px-4 py-2.5 text-ds-caption tracking-[-0.224px]",
+                      item.danger ? "text-ds-primary" : "text-ds-ink",
+                    )}
+                    onClick={() => {
+                      item.onSelect();
+                      setOpen(false);
+                    }}
+                  >
+                    {item.icon ? (
+                      <span className="inline-flex size-4 shrink-0 items-center justify-center" aria-hidden>
+                        {item.icon}
+                      </span>
+                    ) : null}
+                    {item.label}
+                  </button>
+                </div>
               ))}
             </div>,
             document.body,

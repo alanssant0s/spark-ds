@@ -43,8 +43,12 @@ export type TableProps<T> = {
   toolbar?: ReactNode;
   /** Footer label; defaults to "{n} itens" when rows exist. */
   footerLabel?: string | false;
+  /** Substitui a faixa padrão do rodapé. */
+  footer?: ReactNode;
   /** `card` (default) is a standalone panel; `flush` nests inside another surface. */
   appearance?: "card" | "flush";
+  /** `false` mantém cada célula em uma linha e rola na horizontal (tabelas largas dentro de cartões). */
+  wrap?: boolean;
   /** Controlled sort state. */
   sort?: TableSortState | null;
   /** Uncontrolled initial sort. */
@@ -58,17 +62,23 @@ const alignClass: Record<TableColumnAlign, string> = {
   right: "text-right",
 };
 
+/**
+ * Paces: células `12px 10px`; cabeçalho `8px`. A primeira coluna tem 18px à
+ * esquerda e a última 18px à direita, para a tabela respirar nas bordas do card.
+ */
 const densityCell: Record<TableDensity, string> = {
-  comfortable: "px-5 py-4",
-  compact: "px-4 py-2.5",
-  dense: "px-4 py-2",
+  comfortable: "px-2.5 py-3.5 first:pl-4.5 last:pr-4.5",
+  compact: "px-2.5 py-3 first:pl-4.5 last:pr-4.5",
+  dense: "px-2.5 py-2 first:pl-4.5 last:pr-4.5",
 };
 
 const densityHead: Record<TableDensity, string> = {
-  comfortable: "px-5 py-3.5",
-  compact: "px-4 py-2.5",
-  dense: "px-4 py-2",
+  comfortable: "p-2 first:pl-4.5 last:pr-4.5",
+  compact: "p-2 first:pl-4.5 last:pr-4.5",
+  dense: "p-1.5 first:pl-4.5 last:pr-4.5",
 };
+
+const headTextClass = "font-ds-text text-[11px] leading-normal font-bold text-ds-ink uppercase";
 
 function stickyClass(sticky: "left" | "right" | undefined) {
   if (!sticky) return undefined;
@@ -100,6 +110,7 @@ function compareSortValues(
   });
 }
 
+/** Ícone `arrows-sort` do Tabler (13px), como no cabeçalho ordenável do Paces. */
 function SortGlyph({
   direction,
   active,
@@ -107,33 +118,23 @@ function SortGlyph({
   direction: TableSortDirection | null;
   active: boolean;
 }) {
+  const dim = "opacity-40";
   return (
-    <span
-      className={cn(
-        "inline-flex flex-col leading-none",
-        active ? "text-ds-primary" : "text-ds-ink-muted-80",
-      )}
+    <svg
+      viewBox="0 0 24 24"
+      width="13"
+      height="13"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden
+      className={cn("ml-1 inline-block align-text-bottom", active ? "text-ds-primary" : "text-ds-ink-muted-80")}
     >
-      <svg width="8" height="6" viewBox="0 0 8 6" className="block">
-        <path
-          d="M4 0.5L7.5 5H0.5L4 0.5Z"
-          fill="currentColor"
-          className={cn(
-            active && direction === "asc" ? "opacity-100" : "opacity-35",
-          )}
-        />
-      </svg>
-      <svg width="8" height="6" viewBox="0 0 8 6" className="-mt-px block">
-        <path
-          d="M4 5.5L0.5 1H7.5L4 5.5Z"
-          fill="currentColor"
-          className={cn(
-            active && direction === "desc" ? "opacity-100" : "opacity-35",
-          )}
-        />
-      </svg>
-    </span>
+      <path d="m3 9 4-4 4 4M7 5v14" className={active && direction === "desc" ? dim : undefined} />
+      <path d="m21 15-4 4-4-4m4 4V5" className={active && direction === "asc" ? dim : undefined} />
+    </svg>
   );
 }
 
@@ -148,7 +149,9 @@ export function Table<T>({
   selectedKey,
   toolbar,
   footerLabel,
+  footer,
   appearance = "card",
+  wrap = true,
   sort: sortControlled,
   defaultSort = null,
   onSortChange,
@@ -208,9 +211,9 @@ export function Table<T>({
   return (
     <div
       className={cn(
-        "overflow-hidden bg-ds-canvas",
+        "min-w-0 max-w-full overflow-hidden bg-ds-canvas",
         appearance === "card" &&
-          "rounded-ds-lg border border-ds-hairline shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)]",
+          "rounded-ds-xs shadow-[var(--shadow-ds-product)]",
         appearance === "flush" && "rounded-ds-lg border border-ds-hairline",
         className,
       )}
@@ -218,18 +221,18 @@ export function Table<T>({
       {toolbar ? (
         <div
           className={cn(
-            "border-b border-ds-hairline bg-ds-surface-pearl/60",
-            density === "dense" ? "px-3 py-2 md:px-4" : "px-4 py-3 md:px-5",
+            "bg-ds-canvas px-5",
+            density === "dense" ? "py-2" : "pt-3.75 pb-4",
           )}
         >
           {toolbar}
         </div>
       ) : null}
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left">
+      <div className="w-full min-w-0 overflow-x-auto">
+        <table className={cn("w-full border-collapse text-left", !wrap && "whitespace-nowrap")}>
           <thead>
-            <tr className="border-b border-ds-hairline bg-ds-canvas-parchment/90">
+            <tr className="border-b border-dashed border-ds-hairline bg-ds-surface-pearl/30">
               {columns.map((column) => {
                 const active = sort?.key === column.key;
                 const direction = active ? sort.direction : null;
@@ -260,18 +263,18 @@ export function Table<T>({
                         type="button"
                         onClick={() => toggleSort(column)}
                         className={cn(
-                          "inline-flex max-w-full cursor-pointer appearance-none items-center gap-1.5 border-0 bg-transparent p-0 font-ds-text text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors",
-                          "text-ds-ink-muted-80 hover:text-ds-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary",
-                          active && "text-ds-ink",
-                          (column.align ?? "left") === "right" && "ml-auto",
-                          (column.align ?? "left") === "center" && "mx-auto",
+                          "max-w-full cursor-pointer appearance-none border-0 bg-transparent p-0 text-left transition-colors",
+                          headTextClass,
+                          "hover:text-ds-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary",
+                          (column.align ?? "left") === "right" && "ml-auto text-right",
+                          (column.align ?? "left") === "center" && "mx-auto text-center",
                         )}
                       >
-                        <span className="truncate">{column.header}</span>
+                        {column.header}
                         <SortGlyph direction={direction} active={Boolean(active)} />
                       </button>
                     ) : (
-                      <span className="font-ds-text text-[11px] font-semibold tracking-[0.08em] text-ds-ink-muted-80 uppercase">
+                      <span className={headTextClass}>
                         {column.header}
                       </span>
                     )}
@@ -281,16 +284,11 @@ export function Table<T>({
             </tr>
           </thead>
           <tbody>
-            {sortedRows.map((row, index) => {
+            {sortedRows.map((row) => {
               const key = rowKey(row);
               const selected = selectedKey !== undefined && selectedKey === key;
               const clickable = Boolean(onRowClick);
-              const rowBg =
-                selected
-                  ? "bg-ds-primary/[0.06]"
-                  : index % 2 === 1
-                    ? "bg-ds-surface-pearl/35"
-                    : "bg-ds-canvas";
+              const rowBg = selected ? "bg-ds-primary/[0.06]" : "bg-ds-canvas";
 
               return (
                 <tr
@@ -337,7 +335,11 @@ export function Table<T>({
         </table>
       </div>
 
-      {resolvedFooter ? (
+      {footer ? (
+        <div className={cn("border-t border-ds-hairline bg-ds-canvas", density === "dense" ? "px-4 py-3" : "px-5 py-3")}>
+          {footer}
+        </div>
+      ) : resolvedFooter ? (
         <div
           className={cn(
             "flex items-center justify-between gap-3 border-t border-ds-hairline bg-ds-canvas-parchment/50",

@@ -1580,3 +1580,318 @@
   box-shadow: none;
   border-color: #3a3a4a;
 }
+
+/**
+ * Paces (CoderThemes) — tema Modern padrão.
+ * Sidebar escura no tema claro; topbar e conteúdo claros.
+ * Medidas tiradas de app-BpvSARh3.css (:root + html[data-menu-color=dark]).
+ */
+[data-ds-brand="paces"] {
+  --color-ds-ink: #4c4c5c;
+  --color-ds-body: #4c4c5c;
+  --color-ds-body-on-dark: #ffffff;
+  --color-ds-body-muted: #8a969c;
+  --color-ds-ink-muted-80: #6c757d;
+  --color-ds-ink-muted-48: #9ba6b7;
+  --color-ds-divider-soft: #f6f7fb;
+  --color-ds-hairline: #e7e9eb;
+  --color-ds-canvas: #ffffff;
+  --color-ds-canvas-parchment: #f6f7fb;
+  --color-ds-surface-pearl: #eef2f7;
+  --color-ds-surface-tile-1: #1e1f27;
+  --color-ds-surface-tile-2: #22232c;
+  --color-ds-surface-tile-3: #2f3742;
+  --color-ds-surface-black: #1e1f27;
+  --color-ds-surface-chip-translucent: #eef2f7;
+  --color-ds-on-dark: #ced6df;
+  --color-ds-sidenav: #1e1f27;
+  --color-ds-secondary: #7b70ef;
+  --color-ds-success: #02bc9c;
+  --color-ds-success-soft: #e5f8f4;
+  --color-ds-warning: #f9bf59;
+  --color-ds-warning-soft: #fff4d6;
+  --color-ds-danger: #f7577e;
+  --color-ds-danger-soft: #fde8ee;
+  --color-ds-info: #5bc3e1;
+  --color-ds-info-soft: #e7f6fb;
+
+  --font-ds-display: "Nunito", system-ui, sans-serif;
+  /* Títulos (h1–h6), menu lateral e nomes: Google Sans, como no Paces. */
+  --font-ds-secondary: "Google Sans", system-ui, sans-serif;
+  --font-ds-text: "Nunito", system-ui, sans-serif;
+
+  --text-ds-display-md: 22px;
+  --text-ds-display-md--line-height: 1.3;
+  --text-ds-display-md--letter-spacing: 0;
+  --text-ds-display-md--font-weight: 600;
+  --text-ds-body: 14px;
+  --text-ds-body--line-height: 1.5;
+  --text-ds-body--letter-spacing: 0;
+  --text-ds-body--font-weight: 400;
+  --text-ds-body-strong: 14px;
+  --text-ds-body-strong--line-height: 1.5;
+  --text-ds-body-strong--letter-spacing: 0;
+  --text-ds-body-strong--font-weight: 600;
+  /* Escala do Paces: text-xs = 13px, text-sm = 14px. */
+  --text-xs: 13px;
+  --text-xs--line-height: 1.5;
+  --text-ds-caption: 14px;
+  --text-ds-caption--line-height: 1.5;
+  --text-ds-caption--letter-spacing: 0;
+  --text-ds-caption--font-weight: 400;
+  --text-ds-fine-print: 13px;
+  --text-ds-fine-print--line-height: 1.5;
+  --text-ds-fine-print--letter-spacing: 0;
+  --text-ds-nav-section: 9.8px;
+  --text-ds-nav-link: 14px;
+  --text-ds-nav-link--line-height: 1.5;
+  --text-ds-nav-link--letter-spacing: 0;
+  --text-ds-nav-link--font-weight: 500;
+
+  --radius-ds-xs: 4px;
+  --radius-ds-sm: 6px;
+  --radius-ds-md: 8px;
+  --radius-ds-lg: 8px;
+  --shadow-ds-product: 0 1px 4px #828fa326;
+  /* Foco dos campos no Paces: só a borda muda de cor, sem anel externo. */
+  --ds-field-focus-border: #a1a9b1;
+
+  --ds-topbar-height: 65px;
+  --spacing-ds-band: 20px;
+}
+
+[data-ds-brand="paces"] .ds-field:is(:focus, :focus-visible) {
+  outline: none;
+  border-color: var(--ds-field-focus-border);
+}
+
+/* Títulos (h1–h6) do Paces: Google Sans. Sem camada, vence `font-ds-text`. */
+[data-ds-brand="paces"] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-ds-secondary);
+}
+
+/* Peso padrão dos títulos = 500; em `base` para que `font-bold` etc. ainda vençam. */
+@layer base {
+  [data-ds-brand="paces"] :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 500;
+  }
+}
+
+[data-ds-brand="paces"]:not([data-ds-theme="semi-dark"]) .ds-sidenav {
+  --color-ds-ink: #ced6df;
+  --color-ds-body: #ced6df;
+  --color-ds-ink-muted-80: #7a8ea7;
+  --color-ds-ink-muted-48: #8494a7;
+  --color-ds-surface-pearl: #2f3742;
+  --color-ds-hairline: #2a2b33;
+  --color-ds-canvas: #1e1f27;
+  --ds-nav-active-bg: #22232c;
+  --ds-nav-active-fg: #ced6df;
+  /* Hover e link ativo do submenu usam `--sidenav-item-hover-color` do Paces. */
+  --ds-nav-hover-fg: #bccee4;
+  --ds-nav-sub-active-fg: #bccee4;
+  /* Submenu: item ativo só muda a cor do texto, sem fundo. */
+  --ds-nav-sub-active-bg: transparent;
+  --ds-nav-indent: 2.5rem;
+  --ds-nav-indent-step: 1rem;
+  color: #ced6df;
+  background-color: var(--color-ds-sidenav);
+  background-image: none;
+  border-color: #1e1f27;
+  border-right-width: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Em `@layer base` para que utilitários (hover/ativo) ainda vençam o reset. */
+@layer base {
+  [data-ds-brand="paces"]:not([data-ds-theme="semi-dark"]) .ds-sidenav button {
+    appearance: none;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    color: inherit;
+  }
+}
+
+/* Topbar: sem borda, só a sombra do card (como o header do Paces). */
+.ds-shell-root[data-ds-brand="paces"] .ds-shell-topbar {
+  border-bottom: 0;
+  background-color: var(--color-ds-canvas);
+  box-shadow: var(--shadow-ds-product);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/*
+ * Scroll da sidebar (simplebar do Paces): overlay, não ocupa layout.
+ * Uma scrollbar nativa clássica reserva ~11px e empurra linhas e setas para a
+ * esquerda, desalinhando-as do botão de recolher no cabeçalho. A rolagem por
+ * roda, trackpad e teclado continua funcionando.
+ */
+.ds-sidenav-scroll {
+  scrollbar-width: none;
+}
+.ds-sidenav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-ds-brand="paces"] .ds-card,
+[data-ds-brand="paces"] .ds-panel {
+  background: var(--color-ds-canvas);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow-ds-product);
+}
+
+/* Card do Paces: sem borda, raio 4px e a mesma sombra também no hover (sem "lift"). */
+[data-ds-brand="paces"] .ds-card {
+  border-width: 0;
+  border-radius: var(--radius-ds-xs);
+}
+
+[data-ds-brand="paces"] .ds-card:hover {
+  box-shadow: var(--shadow-ds-product);
+}
+
+[data-ds-brand="paces"][data-ds-theme="dark"] {
+  --color-ds-ink: #e7e9eb;
+  --color-ds-body: #aab8c5;
+  --color-ds-canvas: #17181e;
+  --color-ds-canvas-parchment: #121318;
+  --color-ds-surface-pearl: #22232c;
+  --color-ds-hairline: #2a2b33;
+  --color-ds-sidenav: #121318;
+}
+
+/* ------------------------------------------------------------------ */
+/* Paces — variações de layout (AppShell `variant`)                    */
+/* ------------------------------------------------------------------ */
+
+/* Sidebar clara */
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="light"] .ds-sidenav {
+  --color-ds-ink: var(--color-ds-primary);
+  --color-ds-body: #4c4c5c;
+  --color-ds-ink-muted-80: #667787;
+  --color-ds-ink-muted-48: #9ba6b7;
+  --color-ds-surface-pearl: transparent;
+  --color-ds-hairline: #e7e9eb;
+  --color-ds-canvas: #ffffff;
+  --ds-nav-active-bg: transparent;
+  --ds-nav-active-fg: var(--color-ds-primary);
+  color: #4c4c5c;
+  background-color: #ffffff;
+  border-color: #e7e9eb;
+}
+
+/* Sidebar cinza */
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gray"] .ds-sidenav {
+  --color-ds-ink: var(--color-ds-primary);
+  --color-ds-body: #4c4c5c;
+  --color-ds-ink-muted-80: #4c4c5c;
+  --color-ds-ink-muted-48: #7a8ea7;
+  --color-ds-surface-pearl: #e8f7f4;
+  --color-ds-hairline: #e7e9eb;
+  --color-ds-canvas: #f1f2f7;
+  --ds-nav-active-bg: #e8e8ed;
+  --ds-nav-active-fg: #212b29;
+  color: #4c4c5c;
+  background-color: #f1f2f7;
+  border-color: #e7e9eb;
+}
+
+/* Sidebar em gradiente e com imagem (fundo escuro, texto claro) */
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gradient"] .ds-sidenav,
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="image"] .ds-sidenav {
+  --color-ds-ink: #bccee4;
+  --color-ds-body: #bccee4;
+  --color-ds-ink-muted-80: #799cb7;
+  --color-ds-ink-muted-48: #799cb7;
+  --color-ds-surface-pearl: #2f374266;
+  --color-ds-hairline: #ffffff1a;
+  --ds-nav-active-bg: #dbecff0d;
+  --ds-nav-active-fg: #cfdff1;
+  color: #bccee4;
+  border-color: transparent;
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gradient"] .ds-sidenav {
+  background-image: linear-gradient(135deg, #195274, #3b215c);
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="image"] .ds-sidenav {
+  background-image: linear-gradient(to bottom right, #10101ed9, #183c52);
+}
+
+/* Topbar */
+.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gray"] .ds-shell-topbar {
+  --color-ds-surface-pearl: #ecedf3;
+  --color-ds-hairline: #ecedf3;
+  background-color: #f6f7fb;
+  border-color: #ecedf3;
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="dark"] .ds-shell-topbar,
+.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
+  --color-ds-ink: #e0eeff;
+  --color-ds-body: #adb5bf;
+  --color-ds-ink-muted-80: #adb5bf;
+  --color-ds-ink-muted-48: #adb5bf;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="dark"] .ds-shell-topbar {
+  --color-ds-surface-pearl: #272937;
+  --color-ds-hairline: #272937;
+  background-color: #1e1f27;
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
+  --color-ds-surface-pearl: #ffffff1a;
+  --color-ds-hairline: #ffffff1a;
+  --color-ds-ink: #ffffff;
+  --color-ds-ink-muted-80: #ffffffb3;
+  --color-ds-ink-muted-48: #ffffffb3;
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, #1a455f, #262549);
+}
+
+/* Largura "boxed" */
+.ds-shell-root[data-ds-width="boxed"] {
+  --ds-boxed-max-width: 83.75rem;
+  max-width: var(--ds-boxed-max-width);
+  margin-inline: auto;
+  background-color: var(--color-ds-canvas-parchment);
+  box-shadow: 0 0.25rem 1rem #4c4c5c33;
+}
+
+body:has(.ds-shell-root[data-ds-width="boxed"]) {
+  background-color: var(--color-ds-surface-pearl);
+}
+
+/* Posição "scrollable": sidebar e topbar rolam junto com a página */
+.ds-shell-root[data-ds-position="scrollable"] .ds-sidenav {
+  position: relative !important;
+  align-self: stretch !important;
+  height: auto !important;
+  min-height: 100vh;
+}
+
+.ds-shell-root[data-ds-position="scrollable"] .ds-shell-topbar {
+  position: static;
+}
+
+/* Sidebar sem ícones e com linhas nos submenus */
+.ds-shell-root[data-ds-sidebar-icons="none"] .ds-sidenav [data-ds-nav-icon] {
+  display: none;
+}
+
+.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-lines="true"] .ds-sidenav {
+  --ds-nav-indent: 1.5rem;
+}
+
+.ds-shell-root[data-ds-sidebar-lines="true"] .ds-sidenav [data-ds-nav-sub] {
+  margin-inline-start: 1.75rem;
+  border-inline-start: 1px solid var(--color-ds-hairline);
+}

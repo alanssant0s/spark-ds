@@ -40,7 +40,7 @@ export function TextField({
 }: TextFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? generatedId;
-  const leadPad = size === "sm" ? "pl-8" : "pl-10";
+  const leadPad = "pl-10";
   const trailPad = size === "sm" ? "pr-10" : "pr-12";
 
   const control = (
@@ -49,7 +49,7 @@ export function TextField({
         <span
           className={cn(
             "pointer-events-none absolute inset-y-0 z-[1] flex items-center text-ds-ink-muted-48",
-            size === "sm" ? "left-2.5" : "left-3.5",
+            "left-3",
           )}
         >
           {leading}

@@ -61,7 +61,7 @@ export function ProductTile({
     >
       <div className="mx-auto flex max-w-[980px] flex-col items-center text-center gap-ds-sm">
         {media && mediaPosition === "above" ? (
-          <div className="mb-ds-lg w-full max-w-[820px] [&_img]:mx-auto [&_img]:shadow-ds-product">
+          <div className="mb-ds-lg w-full max-w-[820px] [&_img]:mx-auto [&_img]:shadow-[var(--shadow-ds-product)]">
             {media}
           </div>
         ) : null}
@@ -136,7 +136,7 @@ export function ProductTile({
         {children}
 
         {media && mediaPosition === "below" ? (
-          <div className="mt-ds-xl w-full max-w-[820px] [&_img]:mx-auto [&_img]:shadow-ds-product">
+          <div className="mt-ds-xl w-full max-w-[820px] [&_img]:mx-auto [&_img]:shadow-[var(--shadow-ds-product)]">
             {media}
           </div>
         ) : null}

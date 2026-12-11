@@ -3,7 +3,7 @@ export type DsTheme = "light" | "dark" | "semi-dark";
 export type DsNavLayout = "vertical" | "horizontal" | "horizontal-single";
 
 export type { DsAccent, DsAccentId } from "./accents";
-export { DS_ACCENTS, getAccent, applyAccentToDocument } from "./accents";
+export { DS_ACCENTS, getAccent, getAccentCssVars, applyAccentToDocument } from "./accents";
 
 export type { DsBrand } from "./brands";
 export {

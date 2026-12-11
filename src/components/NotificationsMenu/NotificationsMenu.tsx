@@ -32,28 +32,22 @@ type MenuCoords = {
   left: number;
 };
 
+/** Ícone `bell` do Tabler (traço 2), o mesmo da topbar do Paces. */
 function BellIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden
       className={className}
-      width={20}
-      height={20}
+      width={22}
+      height={22}
     >
-      <path
-        d="M12 3.5a5 5 0 0 0-5 5v2.1c0 .7-.2 1.4-.6 2L5.2 14.4A1.2 1.2 0 0 0 6.2 16.5h11.6a1.2 1.2 0 0 0 1-2.1l-1.2-1.8c-.4-.6-.6-1.3-.6-2V8.5a5 5 0 0 0-5-5Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.5 16.5a2.5 2.5 0 0 0 5 0"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+      <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1" />
     </svg>
   );
 }
@@ -137,7 +131,7 @@ export function NotificationsMenu({
       <div ref={triggerRef} className="inline-flex">
         <button
           type="button"
-          className="relative inline-flex size-10 cursor-pointer items-center justify-center rounded-ds-pill border border-ds-hairline bg-ds-surface-pearl text-ds-ink transition-colors hover:opacity-90"
+          className="relative inline-flex h-8 w-8.5 cursor-pointer items-center justify-center rounded-ds-pill border-0 bg-transparent text-ds-ink-muted-80 transition-colors hover:bg-ds-surface-pearl hover:text-ds-ink"
           aria-label={
             unresolved > 0
               ? `Alertas, ${unresolved} não lidas`
@@ -149,7 +143,7 @@ export function NotificationsMenu({
         >
           <BellIcon />
           {unresolved > 0 ? (
-            <span className="absolute -top-0.5 -right-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-ds-primary px-1 text-[10px] leading-5 font-semibold text-ds-on-primary">
+            <span className="absolute -top-2 -right-px inline-flex size-4 items-center justify-center rounded-full bg-ds-danger text-[10px] leading-none font-semibold text-ds-on-primary">
               {unresolved > 9 ? "9+" : unresolved}
             </span>
           ) : null}

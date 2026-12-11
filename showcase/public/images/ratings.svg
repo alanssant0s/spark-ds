@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="424" viewBox="0 0 504 424" fill="none" role="img" aria-label="Ratings">
+  <path d="M252 36l28 86h90l-72 54 28 88-74-52-74 52 28-88-72-54h90z" fill="#236dc9"/>
+  <path d="M92 210l18 54h58l-46 34 18 56-48-34-48 34 18-56-46-34h58z" fill="#8fb4e3"/>
+  <path d="M412 210l18 54h58l-46 34 18 56-48-34-48 34 18-56-46-34h58z" fill="#8fb4e3"/>
+  <path d="M150 300l16 48h52l-42 30 16 50-42-30-42 30 16-50-42-30h52z" fill="#c5d4e6"/>
+  <path d="M354 300l16 48h52l-42 30 16 50-42-30-42 30 16-50-42-30h52z" fill="#c5d4e6"/>
+  <circle cx="252" cy="168" r="28" fill="#fff"/>
+  <path d="M240 168l8 8 16-18" stroke="#236dc9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

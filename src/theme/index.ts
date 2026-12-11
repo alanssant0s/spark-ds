@@ -6,6 +6,7 @@ export {
   DS_BRANDS,
   DS_BRAND_IDS,
   getAccent,
+  getAccentCssVars,
   applyAccentToDocument,
   applyBrandToDocument,
   isDsBrand,

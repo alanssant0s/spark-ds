@@ -43,6 +43,8 @@ export type SelectProps = {
   className?: string;
   /** Classes extras no botão-trigger. */
   controlClassName?: string;
+  /** Nome acessível quando o select fica numa célula e o rótulo visível seria repetido. */
+  "aria-label"?: string;
   /** Native-like change handler used across the showcase. */
   onChange?: (event: SelectChangeEvent) => void;
   onValueChange?: (value: string) => void;
@@ -84,6 +86,7 @@ export function Select({
   controlClassName,
   onChange,
   onValueChange,
+  "aria-label": ariaLabel,
 }: SelectProps) {
   const generatedId = useId();
   const listboxId = useId();
@@ -304,6 +307,7 @@ export function Select({
           id={fieldId}
           type="button"
           disabled={disabled}
+          aria-label={ariaLabel}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listboxId : undefined}

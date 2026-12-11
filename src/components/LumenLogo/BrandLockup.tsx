@@ -20,9 +20,9 @@ function LockupContent({
         className="shrink-0"
         aria-hidden
       />
-      <span className="font-ds-text text-[15px] leading-none tracking-[-0.04em]">
-        <span className="font-semibold">Lumen</span>
-        <span className="ml-1.5 font-normal opacity-45">DS</span>
+      <span className="font-ds-text text-[17px] leading-none tracking-[-0.03em]">
+        <span className="font-bold text-ds-ink">Spark</span>
+        <span className="ml-1.5 font-semibold text-ds-ink-muted-80">DS</span>
       </span>
     </>
   );
@@ -36,7 +36,7 @@ export type BrandLockupProps = LockupContentProps &
       })
   );
 
-/** Mark + “Lumen DS” em uma linha. Com `onClick`, vira botão de home. */
+/** Mark + “Spark DS” em uma linha. Com `onClick`, vira botão de home. */
 export function BrandLockup({
   size = 28,
   markVariant = "brand",

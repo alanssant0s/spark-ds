@@ -207,3 +207,31 @@ export function SidebarExpandGlyph({ className }: { className?: string }) {
   );
 }
 
+
+/** Seta para baixo (menus de conta, selects). */
+export function ChevronDownGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width={14} height={14} fill="none" aria-hidden className={cn("shrink-0", className)}>
+      <path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * Seta do menu lateral do Paces (`.menu-arrow`): chevron para baixo, 1em,
+ * cor atual sem esmaecer, gira 180° quando o grupo está aberto.
+ */
+export function NavArrowGlyph({ open = false, className }: { open?: boolean; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      aria-hidden
+      className={cn("shrink-0 text-sm transition-transform duration-200", open && "rotate-180", className)}
+    >
+      <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

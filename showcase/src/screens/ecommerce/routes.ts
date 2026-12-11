@@ -1,0 +1,26 @@
+import type { RouteMap } from "@/routes/types";
+
+export const routes: RouteMap = {
+  "apps-ecommerce-products": { load: () => import("./ProductsScreen") },
+  "apps-ecommerce-products-grid": { load: () => import("./ProductsGridScreen") },
+  "apps-ecommerce-categories": { load: () => import("./CategoriesScreen") },
+  "apps-ecommerce-orders": { load: () => import("./OrdersScreen") },
+  "apps-ecommerce-customers": { load: () => import("./CustomersScreen") },
+  "apps-ecommerce-sellers": { load: () => import("./SellersScreen") },
+  "apps-ecommerce-seller-details": { load: () => import("./SellerDetailsScreen") },
+  "apps-ecommerce-refunds": { load: () => import("./RefundsScreen") },
+  "apps-ecommerce-reviews": { load: () => import("./ReviewsScreen") },
+  "apps-ecommerce-warehouse": { load: () => import("./WarehouseScreen") },
+  "apps-ecommerce-product-stocks": { load: () => import("./StocksScreen") },
+  "apps-ecommerce-purchased-orders": { load: () => import("./PurchasedOrdersScreen") },
+  "apps-ecommerce-product-views": { load: () => import("./ProductViewsScreen") },
+  "apps-ecommerce-sales": { load: () => import("./SalesScreen") },
+  "apps-ecommerce-attributes": { load: () => import("./AttributesScreen") },
+  "apps-ecommerce-cart": { load: () => import("./CartScreen") },
+  "apps-ecommerce-checkout": { load: () => import("./CheckoutScreen") },
+  "apps-ecommerce-order-details": { load: () => import("./OrderDetailsScreen") },
+  "apps-ecommerce-order-add": { load: () => import("./OrderAddScreen") },
+  "apps-ecommerce-product-details": { load: () => import("./ProductDetailsScreen") },
+  "apps-ecommerce-product-add": { load: () => import("./ProductAddScreen") },
+  "apps-ecommerce-settings": { load: () => import("./SettingsScreen") },
+};

@@ -1,6 +1,5 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { Text } from "../Text";
 
 export type BreadcrumbItem = {
   label: string;
@@ -11,11 +10,37 @@ export type BreadcrumbItem = {
 export type BreadcrumbProps = {
   items: BreadcrumbItem[];
   className?: string;
+  /** `body` = 14px (cabeçalho de página do Paces); `caption` = 14px menor; `fine` = 12px, discreto. */
+  size?: "fine" | "caption" | "body";
+  /** Separador entre itens. Padrão: "›". */
+  separator?: ReactNode;
+  /** `ink`: links e item atual em tinta cheia, atual em cinza-claro (Paces). */
+  tone?: "default" | "paces";
 };
 
-export function Breadcrumb({ items, className }: BreadcrumbProps) {
+const TEXT_CLASS = {
+  fine: "text-ds-fine-print",
+  caption: "text-ds-caption",
+  body: "text-ds-body",
+} as const;
+
+export function Breadcrumb({
+  items,
+  className,
+  size = "caption",
+  separator = "›",
+  tone = "default",
+}: BreadcrumbProps) {
+  const isPaces = tone === "paces";
+  const textClass = TEXT_CLASS[size];
+  const linkClass = cn(
+    "cursor-pointer font-ds-text transition-colors hover:text-ds-primary",
+    textClass,
+    isPaces ? "font-normal text-ds-ink" : "font-medium text-ds-ink-muted-80",
+  );
+
   return (
-    <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-2", className)}>
+    <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-1.5", className)}>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
         const interactive = !isLast && (item.onClick || item.href);
@@ -23,27 +48,45 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
         return (
           <Fragment key={`${item.label}-${index}`}>
             {index > 0 ? (
-              <Text variant="fine-print" tone="muted-48" as="span">
-                /
-              </Text>
+              <span
+                aria-hidden
+                className={cn(
+                  "inline-flex items-center font-ds-text",
+                  textClass,
+                  isPaces ? "text-ds-ink" : "text-ds-ink-muted-48",
+                )}
+              >
+                {separator}
+              </span>
             ) : null}
             {!interactive ? (
-              <Text variant="fine-print" tone={isLast ? "ink" : "muted-48"} as="span">
+              <span
+                aria-current={isLast ? "page" : undefined}
+                className={cn(
+                  "font-ds-text",
+                  textClass,
+                  isLast && !isPaces && "text-ds-ink",
+                  isLast && isPaces && "text-ds-ink-muted-48",
+                  !isLast && (isPaces ? "text-ds-ink" : "text-ds-ink-muted-48"),
+                )}
+              >
                 {item.label}
-              </Text>
+              </span>
             ) : item.href ? (
               <a
                 href={item.href}
-                className="cursor-pointer font-ds-text text-ds-fine-print tracking-[-0.12px] text-ds-primary transition-opacity hover:opacity-80"
+                onClick={event => {
+                  if (!item.onClick) return
+                  // SPA: o app controla a navegação; href fica para abrir em nova aba / progressive enhancement.
+                  event.preventDefault()
+                  item.onClick()
+                }}
+                className={linkClass}
               >
                 {item.label}
               </a>
             ) : (
-              <button
-                type="button"
-                onClick={item.onClick}
-                className="cursor-pointer font-ds-text text-ds-fine-print tracking-[-0.12px] text-ds-primary transition-opacity hover:opacity-80"
-              >
+              <button type="button" onClick={item.onClick} className={linkClass}>
                 {item.label}
               </button>
             )}

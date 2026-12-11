@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Spark DS">
+  <title>Spark DS</title>
+  <defs>
+    <linearGradient id="spark-bolt" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f9bf59"/>
+      <stop offset="1" stop-color="#f7577e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#1e1f27"/>
+  <path fill="url(#spark-bolt)" stroke="url(#spark-bolt)" stroke-width="3" stroke-linejoin="round" d="M37 9 17 36h13l-3 19 20-28H34Z"/>
+</svg>

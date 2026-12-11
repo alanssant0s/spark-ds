@@ -29,10 +29,12 @@ export function Tabs({ items, value, onChange, className }: TabsProps) {
             aria-selected={active}
             onClick={() => onChange(item.id)}
             className={cn(
-              "px-4 py-3 font-ds-text text-ds-button-utility tracking-[-0.224px] transition-colors",
+              // Hosts sem preflight (AdSpark): <button> nativo vem com fundo cinza e anel grosso.
+              "-mb-px min-h-11 cursor-pointer appearance-none border-0 border-b-2 bg-transparent px-3 py-2 font-ds-text text-ds-button-utility tracking-[-0.224px] transition-colors",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary",
               active
-                ? "border-b-2 border-ds-primary text-ds-ink"
-                : "text-ds-ink-muted-80 hover:text-ds-ink",
+                ? "border-ds-primary font-medium text-ds-ink"
+                : "border-transparent text-ds-ink-muted-80 hover:text-ds-ink",
             )}
           >
             {item.label}

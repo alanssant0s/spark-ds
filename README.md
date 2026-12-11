@@ -76,6 +76,23 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 ```
 
+**Turbopack (Next 16):** `file:` em `node_modules` aponta para `src/index.ts` e o bundler falha com `Unknown module type`. Alias o pacote para o source **fora** de `node_modules`:
+
+```ts
+import path from "node:path";
+
+const lumenDs = path.join(__dirname, "vendor/lumen-ds/src/index.ts");
+
+const nextConfig: NextConfig = {
+  transpilePackages: ["@innova/lumen-ds"],
+  turbopack: { resolveAlias: { "@innova/lumen-ds": lumenDs } },
+  webpack: (config) => {
+    config.resolve.alias = { ...config.resolve.alias, "@innova/lumen-ds": lumenDs };
+    return config;
+  },
+};
+```
+
 Vite / outros bundlers: inclua `@innova/lumen-ds` na lista de pacotes a transpilar (equivalente ao `transpilePackages`).
 
 ### 3. CSS global (Tailwind v4)

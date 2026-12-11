@@ -122,6 +122,18 @@ export type { ModalProps, ModalSize } from "./components/Modal";
 export { Drawer } from "./components/Drawer";
 export type { DrawerProps, DrawerSide, DrawerSize } from "./components/Drawer";
 
+export { Card } from "./components/Card";
+export type { CardProps } from "./components/Card";
+export { Accordion } from "./components/Accordion";
+export type { AccordionItem, AccordionProps } from "./components/Accordion";
+export { ListGroup } from "./components/ListGroup";
+export type { ListGroupItem, ListGroupProps } from "./components/ListGroup";
+export { Timeline } from "./components/Timeline";
+export type { TimelineItem, TimelineProps, TimelineTone } from "./components/Timeline";
+export { Popover } from "./components/Popover";
+export type { PopoverPlacement, PopoverProps } from "./components/Popover";
+export { Carousel } from "./components/Carousel";
+export type { CarouselProps } from "./components/Carousel";
 export { Tooltip } from "./components/Tooltip";
 export type { TooltipProps, TooltipSide } from "./components/Tooltip";
 
@@ -144,7 +156,7 @@ export { AuthLayout } from "./components/AuthLayout";
 export type { AuthLayoutProps } from "./components/AuthLayout";
 
 export { AppShell } from "./components/AppShell";
-export type { AppNavItem, AppShellProps } from "./components/AppShell";
+export type { AppNavBadge, AppNavItem, AppShellProps, AppShellVariant } from "./components/AppShell";
 
 export { NotificationsMenu } from "./components/NotificationsMenu";
 export type {
@@ -161,16 +173,25 @@ export {
   DS_BRAND_IDS,
   getAccent,
   applyAccentToDocument,
+  getAccentCssVars,
   applyBrandToDocument,
   isDsBrand,
 } from "./theme";
 
 export { cn } from "./lib/cn";
-export { BrandLockup, LumenLogo, LumenMark } from "./components/LumenLogo";
+export {
+  BrandLockup,
+  LumenLogo,
+  LumenMark,
+  SparkLogo,
+  SparkMark,
+} from "./components/LumenLogo";
 export type {
   BrandLockupProps,
   LumenLogoProps,
   LumenMarkProps,
+  SparkLogoProps,
+  SparkMarkProps,
 } from "./components/LumenLogo";
 
 export {
@@ -181,6 +202,8 @@ export {
   MoonGlyph,
   SearchGlyph,
   SemiDarkGlyph,
+  ChevronDownGlyph,
+  NavArrowGlyph,
   SideChevronGlyph,
   SidebarCollapseGlyph,
   SidebarExpandGlyph,

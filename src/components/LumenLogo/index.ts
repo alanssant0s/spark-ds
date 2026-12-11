@@ -1,6 +1,6 @@
 export { BrandLockup } from "./BrandLockup";
 export type { BrandLockupProps } from "./BrandLockup";
-export { LumenLogo } from "./LumenLogo";
-export type { LumenLogoProps } from "./LumenLogo";
-export { LumenMark } from "./LumenMark";
-export type { LumenMarkProps } from "./LumenMark";
+export { LumenLogo, SparkLogo } from "./LumenLogo";
+export type { LumenLogoProps, SparkLogoProps } from "./LumenLogo";
+export { LumenMark, SparkMark } from "./LumenMark";
+export type { LumenMarkProps, SparkMarkProps } from "./LumenMark";

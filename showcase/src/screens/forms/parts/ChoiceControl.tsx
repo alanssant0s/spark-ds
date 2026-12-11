@@ -77,7 +77,7 @@ export type ChoiceControlProps = Omit<InputHTMLAttributes<HTMLInputElement>, "ty
 };
 
 /**
- * Checkbox, radio ou switch nativo com os tamanhos e cores do Paces.
+ * Checkbox, radio ou switch nativo com os tamanhos e cores do Spark.
  * O DS só oferece a variante `primary`; aqui há tom e tamanho configuráveis.
  */
 export function ChoiceControl({

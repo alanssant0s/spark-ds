@@ -9,7 +9,7 @@ export type FaqGroupCardProps = {
 export function FaqGroupCard({ group }: FaqGroupCardProps) {
   return (
     <Card title={group.title} description={group.description}>
-      {/* Um Accordion por pergunta: os itens ficam separados e abrem de forma independente, como no Paces. */}
+      {/* Um Accordion por pergunta: os itens ficam separados e abrem de forma independente, como no Spark. */}
       <div className="flex flex-col gap-2">
         {group.entries.map((entry) => (
           <Accordion

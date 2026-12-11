@@ -1,4 +1,4 @@
-/** Conteúdo das páginas de erro do Paces (error-400 … error-maintenance). */
+/** Conteúdo das páginas de erro do Spark (error-400 … error-maintenance). */
 
 export type ErrorActionTone = "primary" | "secondary" | "info";
 

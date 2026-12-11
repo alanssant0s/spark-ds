@@ -21,7 +21,7 @@ export function PageFrame({ title, breadcrumb, breadcrumbPlacement = "end", chil
     <Breadcrumb
       items={crumbs}
       size={isAbove ? "fine" : "body"}
-      tone="paces"
+      tone="spark"
       separator={isAbove ? "/" : <Icon name="tabler:chevron-right" className="size-3.5" />}
     />
   );

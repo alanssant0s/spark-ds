@@ -9,7 +9,7 @@ type CollapsibleCardProps = {
   defaultOpen?: boolean;
 };
 
-/** Cartão com botão redondo de recolher (`data-action="card-toggle"` no Paces). */
+/** Cartão com botão redondo de recolher (`data-action="card-toggle"` no Spark). */
 export function CollapsibleCard({ title, children, defaultOpen = true }: CollapsibleCardProps) {
   const [open, setOpen] = useState(defaultOpen);
   const bodyId = useId();

@@ -37,7 +37,7 @@ const placementClass: Record<MenuPlacement, string> = {
 };
 
 /**
- * Dropdown do Paces: painel posicionado por CSS ao redor do botão, itens, divisores,
+ * Dropdown do Spark: painel posicionado por CSS ao redor do botão, itens, divisores,
  * cabeçalhos, modo hover, tema escuro e conteúdo livre.
  * O `DropdownMenu` do DS usa portal e só tem itens simples, então não cobre estes exemplos.
  */

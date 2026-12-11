@@ -63,7 +63,7 @@ const alignClass: Record<TableColumnAlign, string> = {
 };
 
 /**
- * Paces: células `12px 10px`; cabeçalho `8px`. A primeira coluna tem 18px à
+ * Spark: células `12px 10px`; cabeçalho `8px`. A primeira coluna tem 18px à
  * esquerda e a última 18px à direita, para a tabela respirar nas bordas do card.
  */
 const densityCell: Record<TableDensity, string> = {
@@ -110,7 +110,7 @@ function compareSortValues(
   });
 }
 
-/** Ícone `arrows-sort` do Tabler (13px), como no cabeçalho ordenável do Paces. */
+/** Ícone `arrows-sort` do Tabler (13px), como no cabeçalho ordenável do Spark. */
 function SortGlyph({
   direction,
   active,

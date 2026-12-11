@@ -6,7 +6,7 @@ export type PlainLinkProps = {
   className?: string;
 };
 
-/** Link de texto do Paces (`hover:text-primary`) sem destino: a navegação é só ilustrativa. */
+/** Link de texto do Spark (`hover:text-primary`) sem destino: a navegação é só ilustrativa. */
 export function PlainLink({ children, className }: PlainLinkProps) {
   return (
     <a

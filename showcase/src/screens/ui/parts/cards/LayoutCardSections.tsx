@@ -9,25 +9,25 @@ import {
   SUPPORT_TEXT,
 } from "../../../../data/ui/cards";
 import { PhotoPlaceholder } from "../PhotoPlaceholder";
-import { CardTitle, PacesCard, PacesCardBody, PacesCardFooter, PacesCardHeader, SMALL_MUTED_CLASS } from "../PacesCard";
+import { CardTitle, SparkCard, SparkCardBody, SparkCardFooter, SparkCardHeader, SMALL_MUTED_CLASS } from "../SparkCard";
 import { toneButtonClass, ToneButton } from "../ToneButton";
 
 function HorizontalCard({ imageFirst, seed }: { imageFirst: boolean; seed: number }) {
   const image = <PhotoPlaceholder seed={seed} className="h-full min-h-44 w-full" />;
   return (
-    <PacesCard className="overflow-hidden">
+    <SparkCard className="overflow-hidden">
       <div className="grid grid-cols-1 items-stretch md:grid-cols-3">
         {imageFirst ? <div>{image}</div> : null}
         <div className="md:col-span-2">
-          <PacesCardBody>
+          <SparkCardBody>
             <CardTitle className="mb-2.5">Card with Horizontal Mode</CardTitle>
             <p className="mb-4">{HORIZONTAL_TEXT}</p>
             <p className={SMALL_MUTED_CLASS}>{LAST_UPDATED}</p>
-          </PacesCardBody>
+          </SparkCardBody>
         </div>
         {imageFirst ? null : <div>{image}</div>}
       </div>
-    </PacesCard>
+    </SparkCard>
   );
 }
 
@@ -47,14 +47,14 @@ export function StretchedLinkCards() {
   return (
     <div className="mb-5 grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:grid-cols-4">
       {STRETCHED_CARDS.map(({ withButton }, index) => (
-        <PacesCard key={index} className="group overflow-hidden">
+        <SparkCard key={index} className="group overflow-hidden">
           <a
             href="#ui-cards"
             onClick={(event) => event.preventDefault()}
             className="block rounded-ds-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary-focus"
           >
             <PhotoPlaceholder seed={firstSeed + index} className="aspect-4/3 w-full" />
-            <PacesCardBody>
+            <SparkCardBody>
               <CardTitle className={cn(withButton ? "mb-2.5" : "mb-3 text-ds-primary")}>Card with stretched link</CardTitle>
               {withButton ? (
                 <span className={cn(toneButtonClass({ tone: "primary", size: "sm" }), "mt-3 group-hover:brightness-90")}>
@@ -63,9 +63,9 @@ export function StretchedLinkCards() {
               ) : (
                 <p>{STRETCHED_TEXT}</p>
               )}
-            </PacesCardBody>
+            </SparkCardBody>
           </a>
-        </PacesCard>
+        </SparkCard>
       ))}
     </div>
   );
@@ -83,28 +83,28 @@ export function CardGroups() {
     <>
       <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-0">
         {GROUP_CARDS.map(({ text }, index) => (
-          <PacesCard key={index} className={cn("h-full overflow-hidden", edgeClass(index))}>
+          <SparkCard key={index} className={cn("h-full overflow-hidden", edgeClass(index))}>
             <PhotoPlaceholder seed={GROUP_SEED_OFFSET + index} className="aspect-4/3 w-full" />
-            <PacesCardBody>
+            <SparkCardBody>
               <CardTitle className="mb-2.5">Card title</CardTitle>
               <p className="mb-4">{text}</p>
               <p className={SMALL_MUTED_CLASS}>{LAST_UPDATED}</p>
-            </PacesCardBody>
-          </PacesCard>
+            </SparkCardBody>
+          </SparkCard>
         ))}
       </div>
 
       <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-0">
         {GROUP_CARDS.map(({ text }, index) => (
-          <PacesCard key={index} className={cn("h-full", edgeClass(index))}>
-            <PacesCardBody>
+          <SparkCard key={index} className={cn("h-full", edgeClass(index))}>
+            <SparkCardBody>
               <CardTitle className="mb-2.5">Card title</CardTitle>
               <p>{text}</p>
-            </PacesCardBody>
-            <PacesCardFooter>
+            </SparkCardBody>
+            <SparkCardFooter>
               <p className={SMALL_MUTED_CLASS}>{LAST_UPDATED}</p>
-            </PacesCardFooter>
-          </PacesCard>
+            </SparkCardFooter>
+          </SparkCard>
         ))}
       </div>
     </>
@@ -116,8 +116,8 @@ export function NavigationCards() {
   const [active, ...others] = NAV_TABS;
   return (
     <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
-      <PacesCard>
-        <PacesCardHeader dashed className="pb-0">
+      <SparkCard>
+        <SparkCardHeader dashed className="pb-0">
           <nav className="flex" aria-label="Abas do cartão">
             <a
               href="#ui-cards"
@@ -134,12 +134,12 @@ export function NavigationCards() {
               {others[1]}
             </span>
           </nav>
-        </PacesCardHeader>
+        </SparkCardHeader>
         <NavigationCardBody />
-      </PacesCard>
+      </SparkCard>
 
-      <PacesCard>
-        <PacesCardHeader dashed={false}>
+      <SparkCard>
+        <SparkCardHeader dashed={false}>
           <nav className="flex items-center" aria-label="Abas do cartão">
             <a href="#ui-cards" onClick={(event) => event.preventDefault()} className={toneButtonClass({ tone: "primary", size: "sm" })}>
               {active}
@@ -151,16 +151,16 @@ export function NavigationCards() {
               {others[1]}
             </span>
           </nav>
-        </PacesCardHeader>
+        </SparkCardHeader>
         <NavigationCardBody />
-      </PacesCard>
+      </SparkCard>
     </div>
   );
 }
 
 function NavigationCardBody() {
   return (
-    <PacesCardBody>
+    <SparkCardBody>
       <CardTitle className="mb-2 text-center">Special title treatment</CardTitle>
       <p className="mb-4 text-center">{SUPPORT_TEXT}</p>
       <div className="text-center">
@@ -168,6 +168,6 @@ function NavigationCardBody() {
           Go somewhere
         </ToneButton>
       </div>
-    </PacesCardBody>
+    </SparkCardBody>
   );
 }

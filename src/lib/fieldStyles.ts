@@ -2,7 +2,7 @@ import { cn } from "./cn";
 
 export type FieldControlSize = "sm" | "md";
 
-/** Paces: controles de 37px, raio 4px, texto de 14px (toolbar e formulário compartilham a medida). */
+/** Spark: controles de 37px, raio 4px, texto de 14px (toolbar e formulário compartilham a medida). */
 const CONTROL_BASE = "h-9.25 rounded-ds-xs px-3 font-ds-text text-ds-body";
 
 const sizeClass: Record<FieldControlSize, string> = {

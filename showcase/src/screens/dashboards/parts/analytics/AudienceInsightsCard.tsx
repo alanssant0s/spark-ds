@@ -4,7 +4,7 @@ import { AUDIENCE_COUNTERS, TOP_PAGES, USERS_DONUT_LABELS, USERS_DONUT_SERIES } 
 import { USERS_DONUT_HEIGHT, buildUsersDonut } from "../../charts/analyticsCharts";
 import { CardMenu } from "../CardMenu";
 import { COMPACT_CELL_CLASS, CompactTable } from "../CompactTable";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 const MENU_ITEMS = [
   { id: "report", label: "View Detailed Report" },
@@ -30,7 +30,7 @@ export function AudienceInsightsCard() {
         ))}
       </div>
       <div className="p-5">
-        <PacesChart
+        <SparkChart
           type="donut"
           series={USERS_DONUT_SERIES}
           options={{ labels: USERS_DONUT_LABELS }}

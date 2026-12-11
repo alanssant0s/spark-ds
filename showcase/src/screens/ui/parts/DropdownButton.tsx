@@ -82,7 +82,7 @@ function SplitButton({ label, tone, appearance, darkLightText, size = "md", spli
   return <>{split === "start" ? [arrow, action] : [action, arrow]}</>;
 }
 
-/** Botão (simples ou dividido) com o menu do Paces, montado a partir de um `DropdownSpec`. */
+/** Botão (simples ou dividido) com o menu do Spark, montado a partir de um `DropdownSpec`. */
 export function DropdownButton({
   label,
   tone,

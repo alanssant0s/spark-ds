@@ -1,9 +1,9 @@
-# @innova/lumen-ds
+# @alanssant0s/spark-ds
 
 Design System da Innova (Lumen): componentes React + tokens `ds-*`, multi-brand via [getdesign.md](https://getdesign.md).
 
-- **Repo:** `Innova-Publica/lumen-ds` (branches `dev` → `main`)
-- **Pacote:** `@innova/lumen-ds` (fonte TypeScript; sem build separado)
+- **Repo:** `alanssant0s/spark-ds` (branches `dev` → `main`)
+- **Pacote:** `@alanssant0s/spark-ds` (fonte TypeScript; sem build separado)
 - **Peers:** React 19, React DOM 19, Tailwind CSS v4
 
 ## Adicionar em um projeto
@@ -17,7 +17,7 @@ Escolha **um** caminho:
 Útil quando o DS e a app estão no mesmo disco:
 
 ```bash
-pnpm add @innova/lumen-ds@file:../../../innova/packages/design-system
+pnpm add @alanssant0s/spark-ds@file:../../../innova/packages/design-system
 ```
 
 Ajuste o caminho relativo ao `package.json` da app.
@@ -26,12 +26,12 @@ Ajuste o caminho relativo ao `package.json` da app.
 
 #### B) Vendor no repositório da app (recomendado para Docker/GHCR)
 
-Copia o pacote para dentro da app (ex.: `vendor/lumen-ds`) e referencia:
+Copia o pacote para dentro da app (ex.: `vendor/spark-ds`) e referencia:
 
 ```json
 {
   "dependencies": {
-    "@innova/lumen-ds": "file:./vendor/lumen-ds"
+    "@alanssant0s/spark-ds": "file:./vendor/spark-ds"
   }
 }
 ```
@@ -40,7 +40,7 @@ No `Dockerfile`, copie o vendor **antes** do `pnpm install`:
 
 ```dockerfile
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-COPY vendor/lumen-ds ./vendor/lumen-ds
+COPY vendor/spark-ds ./vendor/spark-ds
 RUN pnpm install --frozen-lockfile --ignore-scripts
 ```
 
@@ -49,7 +49,7 @@ Para atualizar o vendor a partir do clone do DS:
 ```bash
 rsync -a --delete \
   --exclude node_modules --exclude showcase --exclude .git \
-  /caminho/para/design-system/ ./vendor/lumen-ds/
+  /caminho/para/design-system/ ./vendor/spark-ds/
 ```
 
 (No AdSpark existe `web/scripts/sync-lumen-ds.sh` como referência.)
@@ -57,7 +57,7 @@ rsync -a --delete \
 #### C) Git (sem vendor)
 
 ```bash
-pnpm add @innova/lumen-ds@github:Innova-Publica/lumen-ds#main
+pnpm add @alanssant0s/spark-ds@github:alanssant0s/spark-ds#main
 ```
 
 Repo privado: configure credencial/token no CI (`git` HTTPS ou SSH).
@@ -70,7 +70,7 @@ O pacote exporta `.ts`/`.tsx` direto. Em `next.config.ts`:
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@innova/lumen-ds"],
+  transpilePackages: ["@alanssant0s/spark-ds"],
 };
 
 export default nextConfig;
@@ -81,19 +81,19 @@ export default nextConfig;
 ```ts
 import path from "node:path";
 
-const lumenDs = path.join(__dirname, "vendor/lumen-ds/src/index.ts");
+const lumenDs = path.join(__dirname, "vendor/spark-ds/src/index.ts");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@innova/lumen-ds"],
-  turbopack: { resolveAlias: { "@innova/lumen-ds": lumenDs } },
+  transpilePackages: ["@alanssant0s/spark-ds"],
+  turbopack: { resolveAlias: { "@alanssant0s/spark-ds": lumenDs } },
   webpack: (config) => {
-    config.resolve.alias = { ...config.resolve.alias, "@innova/lumen-ds": lumenDs };
+    config.resolve.alias = { ...config.resolve.alias, "@alanssant0s/spark-ds": lumenDs };
     return config;
   },
 };
 ```
 
-Vite / outros bundlers: inclua `@innova/lumen-ds` na lista de pacotes a transpilar (equivalente ao `transpilePackages`).
+Vite / outros bundlers: inclua `@alanssant0s/spark-ds` na lista de pacotes a transpilar (equivalente ao `transpilePackages`).
 
 ### 3. CSS global (Tailwind v4)
 
@@ -103,23 +103,23 @@ No CSS de entrada da app (ex. `globals.css`):
 @import "tailwindcss";
 
 /* Faz o Tailwind enxergar classes usadas dentro do DS */
-@source "../../node_modules/@innova/lumen-ds/src";
+@source "../../node_modules/@alanssant0s/spark-ds/src";
 
-@import "@innova/lumen-ds/tokens";
-@import "../../node_modules/@innova/lumen-ds/src/styles/themes.css";
-@import "../../node_modules/@innova/lumen-ds/src/styles/brands.css";
-@import "../../node_modules/@innova/lumen-ds/src/styles/craft.css";
+@import "@alanssant0s/spark-ds/tokens";
+@import "../../node_modules/@alanssant0s/spark-ds/src/styles/themes.css";
+@import "../../node_modules/@alanssant0s/spark-ds/src/styles/brands.css";
+@import "../../node_modules/@alanssant0s/spark-ds/src/styles/craft.css";
 ```
 
-Ajuste o caminho do `@source` / dos `@import` de `src/styles/*` se o pacote estiver em `vendor/lumen-ds` (aponta para `./vendor/lumen-ds/src` ou `node_modules/@innova/lumen-ds/src` após o install).
+Ajuste o caminho do `@source` / dos `@import` de `src/styles/*` se o pacote estiver em `vendor/spark-ds` (aponta para `./vendor/spark-ds/src` ou `node_modules/@alanssant0s/spark-ds/src` após o install).
 
 Exports oficiais:
 
 | Import | Conteúdo |
 |--------|----------|
-| `@innova/lumen-ds/tokens` | Design tokens (`@theme` / CSS vars) |
-| `@innova/lumen-ds/styles` | `globals.css` do pacote (opcional) |
-| `@innova/lumen-ds` | Componentes e helpers |
+| `@alanssant0s/spark-ds/tokens` | Design tokens (`@theme` / CSS vars) |
+| `@alanssant0s/spark-ds/styles` | `globals.css` do pacote (opcional) |
+| `@alanssant0s/spark-ds` | Componentes e helpers |
 
 ### 4. Tema e brand no `<html>`
 
@@ -135,7 +135,7 @@ Brands (GetDesign free): `apple`, `loom`, `basecamp`, `snowflake`, `databricks`,
 Helpers JS (opcional):
 
 ```ts
-import { applyBrandToDocument, applyAccentToDocument } from "@innova/lumen-ds";
+import { applyBrandToDocument, applyAccentToDocument } from "@alanssant0s/spark-ds";
 ```
 
 Accent custom (ex. navy da marca do produto) pode sobrescrever `--color-ds-primary*` no CSS da app **depois** dos imports do DS.
@@ -143,7 +143,7 @@ Accent custom (ex. navy da marca do produto) pode sobrescrever `--color-ds-prima
 ### 5. Usar componentes
 
 ```tsx
-import { AppShell, Button, Select, Table, Text, TextField } from "@innova/lumen-ds";
+import { AppShell, Button, Select, Table, Text, TextField } from "@alanssant0s/spark-ds";
 
 export function Example() {
   return (
@@ -195,4 +195,4 @@ Fluxo de publicação do DS: commit em `dev`, depois promover/push em `main`. Ap
 
 - `AGENTS.md` — regras do agente / multi-brand
 - `DESIGN.md` (+ `DESIGN-*.md`) — fonte visual por brand
-- Exemplo de consumo em produção: AdSpark (`file:./vendor/lumen-ds` + `transpilePackages`)
+- Exemplo de consumo em produção: AdSpark (`file:./vendor/spark-ds` + `transpilePackages`)

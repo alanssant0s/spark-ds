@@ -1,5 +1,5 @@
 /**
- * Rodapé do shell (Paces): faixa branca de largura total, 14px, texto `ink`,
+ * Rodapé do shell (Spark): faixa branca de largura total, 14px, texto `ink`,
  * marca em semibold e a cota de armazenamento em bold.
  */
 export function PageFooter() {

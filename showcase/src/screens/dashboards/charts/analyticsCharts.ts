@@ -1,6 +1,6 @@
 import type { ApexOptions } from "apexcharts";
 import { ORDERS_DAYS, SESSION_DAY_LABELS, SESSION_METRICS, type SessionMetric, type SessionMetricId } from "@/data/dashboards/analytics";
-import type { PacesChartBuilder } from "../parts/PacesChart";
+import type { SparkChartBuilder } from "../parts/SparkChart";
 import { donutBuilder } from "./sharedCharts";
 
 export const TOTAL_ORDERS_HEIGHT = 263;
@@ -9,7 +9,7 @@ export const USERS_DONUT_HEIGHT = 160;
 const USERS_DONUT_NARROW_WIDTH = 180;
 const SECONDS_PER_MINUTE = 60;
 
-export const buildTotalOrders: PacesChartBuilder = (c): ApexOptions => ({
+export const buildTotalOrders: SparkChartBuilder = (c): ApexOptions => ({
   chart: { height: TOTAL_ORDERS_HEIGHT, type: "bar", stacked: true, toolbar: { show: false } },
   plotOptions: { bar: { horizontal: false, columnWidth: "35%" } },
   stroke: { width: 0 },
@@ -34,7 +34,7 @@ function formatterFor(unit: SessionMetric["unit"]): (value: number) => string {
   return (value) => `${value}k`;
 }
 
-function sessionsBuilder(metric: SessionMetric): PacesChartBuilder {
+function sessionsBuilder(metric: SessionMetric): SparkChartBuilder {
   const formatter = formatterFor(metric.unit);
   return (c): ApexOptions => ({
     chart: { type: "area", height: SESSIONS_OVERVIEW_HEIGHT, toolbar: { show: false } },
@@ -49,14 +49,14 @@ function sessionsBuilder(metric: SessionMetric): PacesChartBuilder {
   });
 }
 
-export const SESSION_BUILDERS: Record<SessionMetricId, PacesChartBuilder> = {
+export const SESSION_BUILDERS: Record<SessionMetricId, SparkChartBuilder> = {
   "session-users": sessionsBuilder(SESSION_METRICS[0]),
   "total-sessions": sessionsBuilder(SESSION_METRICS[1]),
   "session-bounce-rate": sessionsBuilder(SESSION_METRICS[2]),
   "session-duration": sessionsBuilder(SESSION_METRICS[3]),
 };
 
-export const buildUsersDonut: PacesChartBuilder = donutBuilder({
+export const buildUsersDonut: SparkChartBuilder = donutBuilder({
   height: USERS_DONUT_HEIGHT,
   narrowWidth: USERS_DONUT_NARROW_WIDTH,
   labels: ["Organic", "Referral", "Paid"],

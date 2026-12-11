@@ -1,6 +1,6 @@
 import type { ChartPalette } from "@/components/charts/useDocumentPalette";
 
-/** Papéis de cor usados pelos gráficos do Paces (`chart-primary`, `chart-alpha`...), mapeados para tokens `ds-*`. */
+/** Papéis de cor usados pelos gráficos do Spark (`chart-primary`, `chart-alpha`...), mapeados para tokens `ds-*`. */
 export type ChartRoles = {
   primary: string;
   secondary: string;
@@ -28,10 +28,10 @@ export type ChartRoles = {
 const HEX_SHORT_LENGTH = 3;
 const HEX_LONG_LENGTH = 6;
 const HEX_RADIX = 16;
-/** Mistura que aproxima o laranja `chart-zeta` do Paces: aviso -> perigo, depois escurecida com o preto do tema. */
+/** Mistura que aproxima o laranja `chart-zeta` do Spark: aviso -> perigo, depois escurecida com o preto do tema. */
 const ZETA_DANGER_RATIO = 0.28;
 const ZETA_BLACK_RATIO = 0.135;
-/** Escurece o primário com o preto do tema para aproximar o `chart-dark` do Paces. */
+/** Escurece o primário com o preto do tema para aproximar o `chart-dark` do Spark. */
 const DARK_BLACK_RATIO = 0.2;
 const TEXT_INK_MIX_RATIO = 0.45;
 
@@ -80,7 +80,7 @@ function documentToken(name: string, fallback: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-/** Traduz a paleta do documento para os papéis de cor do Paces. */
+/** Traduz a paleta do documento para os papéis de cor do Spark. */
 export function chartRoles(palette: ChartPalette): ChartRoles {
   const black = documentToken("--color-ds-surface-black", palette.ink);
   const pearl = documentToken("--color-ds-surface-pearl", palette.hairline);

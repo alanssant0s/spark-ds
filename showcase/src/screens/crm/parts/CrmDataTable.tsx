@@ -36,7 +36,7 @@ export type CrmDataTableProps<T> = {
 };
 
 /**
- * Cartão de tabela do Paces (`data-table`): busca, ação primária, filtros, seleção,
+ * Cartão de tabela do Spark (`data-table`): busca, ação primária, filtros, seleção,
  * ações por linha, seletor de linhas por página e rodapé numerado.
  * Estende `DataTableCard`, que não permite trocar o substantivo do rodapé nem a página.
  */

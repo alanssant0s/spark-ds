@@ -12,7 +12,7 @@ export function CardStack({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-1 gap-5">{children}</div>;
 }
 
-/** Cartão do Paces: título, descrição opcional e corpo com padding de 20px. */
+/** Cartão do Spark: título, descrição opcional e corpo com padding de 20px. */
 export function FormCard({
   title,
   description,

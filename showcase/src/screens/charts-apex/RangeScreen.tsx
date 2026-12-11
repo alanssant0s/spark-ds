@@ -3,7 +3,7 @@ import { ChartGrid, chartItem } from "./parts/ChartGrid";
 
 const ITEMS = rangeCharts.map(chartItem);
 
-/** Paces: charts-apex-range. */
+/** Spark: charts-apex-range. */
 export default function RangeScreen() {
   return <ChartGrid items={ITEMS} />;
 }

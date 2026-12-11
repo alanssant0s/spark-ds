@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-polar-area` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-polar-area` (Spark), na ordem do original. */
 export const polarAreaCharts: ChartSpec[] = [
   {
     id: "basic-polar-area",

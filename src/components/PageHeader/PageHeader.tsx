@@ -11,8 +11,8 @@ export type PageHeaderProps = {
   actions?: ReactNode;
   breadcrumb?: BreadcrumbItem[];
   /**
-   * `page` = marketing / section title (default).
-   * `band` = operational chrome (~56px) for Legis-like modules.
+   * `page` = cabeçalho de página do Spark (título 16px na mesma linha das ações).
+   * `band` = faixa operacional antiga (~56px, com divisória).
    */
   density?: PageHeaderDensity;
   /** `end` coloca o breadcrumb na mesma linha do título, à direita. */
@@ -26,7 +26,7 @@ export function PageHeader({
   actions,
   breadcrumb,
   density = "page",
-  breadcrumbPlacement = "above",
+  breadcrumbPlacement = "end",
   className,
 }: PageHeaderProps) {
   if (density === "band") {
@@ -57,29 +57,56 @@ export function PageHeader({
     );
   }
 
+  const trail =
+    breadcrumb && breadcrumb.length > 0 ? (
+      <Breadcrumb
+        items={breadcrumb}
+        size={breadcrumbPlacement === "above" ? "fine" : "body"}
+        tone="spark"
+        separator={breadcrumbPlacement === "above" ? "/" : undefined}
+      />
+    ) : null;
+
+  if (breadcrumbPlacement === "above") {
+    return (
+      <header className={cn("flex flex-col gap-1.5 pt-4 pb-2", className)}>
+        {trail}
+        <h1 className="m-0 font-ds-secondary text-xl leading-7 font-bold text-ds-ink">
+          {title}
+        </h1>
+        {description ? (
+          <Text variant="caption" tone="muted-80">
+            {description}
+          </Text>
+        ) : null}
+        {actions ? <div className="flex flex-wrap gap-2 pt-1">{actions}</div> : null}
+      </header>
+    );
+  }
+
   return (
-    <div className={cn("mb-4 flex flex-col gap-3", className)}>
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <Text variant="display-md">{title}</Text>
-        {breadcrumb && breadcrumbPlacement === "end" ? (
-          <Breadcrumb items={breadcrumb} />
+    <header
+      className={cn(
+        "flex min-h-15 flex-col justify-center gap-2 py-2 sm:flex-row sm:items-center sm:justify-between",
+        className,
+      )}
+    >
+      <div className="min-w-0">
+        <h1 className="m-0 font-ds-secondary text-base leading-6 font-bold text-ds-ink">
+          {title}
+        </h1>
+        {description ? (
+          <Text variant="caption" tone="muted-80" className="mt-0.5">
+            {description}
+          </Text>
         ) : null}
       </div>
-      {breadcrumb && breadcrumbPlacement === "above" ? (
-        <Breadcrumb items={breadcrumb} className="-order-1" />
-      ) : null}
-      {description || actions ? (
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          {description ? (
-            <Text variant="body" tone="muted-80" className="max-w-2xl">
-              {description}
-            </Text>
-          ) : (
-            <span />
-          )}
-          {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
+      {trail || actions ? (
+        <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-3">
+          {trail}
+          {actions}
         </div>
       ) : null}
-    </div>
+    </header>
   );
 }

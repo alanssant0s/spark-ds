@@ -24,7 +24,7 @@ export type InvoiceDetail = {
   shippingLabel: string;
   discountPercent: number;
   taxPercent: number;
-  /** Imposto em USD como impresso no Paces (não é recalculado). */
+  /** Imposto em USD como impresso no Spark (não é recalculado). */
   taxAmount: number;
   noteIntro: string;
   noteEmail: string;

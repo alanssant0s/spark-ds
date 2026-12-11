@@ -6,7 +6,7 @@ import { CatalogSection } from "./parts/CatalogSection";
 import { CatalogGrid } from "./parts/layout";
 import { ToneButton } from "./parts/ToneButton";
 
-/** Cartão "Collapse": botão que mostra/oculta um bloco tracejado (começa aberto, como no Paces). */
+/** Cartão "Collapse": botão que mostra/oculta um bloco tracejado (começa aberto, como no Spark). */
 function CollapseExample() {
   const panelId = useId();
   const [open, setOpen] = useState(true);

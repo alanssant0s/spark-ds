@@ -4,7 +4,7 @@ export type { BrandName };
 
 const BROWSER_BRANDS: ReadonlySet<BrandName> = new Set<BrandName>(["chrome", "firefox", "safari", "opera", "edge", "brave", "tor", "other"]);
 
-/** Navegadores sem logotipo próprio usam o globo do Paces. */
+/** Navegadores sem logotipo próprio usam o globo do Spark. */
 const BROWSER_FILE: Partial<Record<BrandName, string>> = { other: "globe" };
 
 function brandSrc(name: BrandName): string {
@@ -14,11 +14,11 @@ function brandSrc(name: BrandName): string {
 
 export type BrandIconProps = {
   name: BrandName;
-  /** Altura do logotipo (24px para redes, 26px para navegadores no Paces). */
+  /** Altura do logotipo (24px para redes, 26px para navegadores no Spark). */
   className?: string;
 };
 
-/** Logotipo colorido de rede social ou navegador, igual ao `<img>` do Paces. */
+/** Logotipo colorido de rede social ou navegador, igual ao `<img>` do Spark. */
 export function BrandIcon({ name, className = "h-6" }: BrandIconProps) {
   return <img src={brandSrc(name)} alt="" className={`me-1.25 max-w-fit ${className}`} />;
 }

@@ -1,7 +1,7 @@
 import type { InvoiceLineItem } from "@/data/finance/invoice-detail";
 import { formatMoney } from "./format";
 
-/** Células do Paces: 12px/10px, com 18px nas pontas da linha. */
+/** Células do Spark: 12px/10px, com 18px nas pontas da linha. */
 const CELL_CLASS = "px-2.5 py-3 first:pl-4.5 last:pr-4.5";
 const BORDER_CLASS = "border border-ds-hairline";
 

@@ -1,8 +1,8 @@
 {
-  "name": "@innova/lumen-ds",
+  "name": "@alanssant0s/spark-ds",
   "version": "0.1.0",
   "private": true,
-  "description": "Lumen Design System — multi-brand via getdesign.md",
+  "description": "Spark DS — multi-brand React admin theme",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

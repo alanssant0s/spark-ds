@@ -1,20 +1,20 @@
 import type { ReactNode } from "react";
 import { cn } from "@ds/lib/cn";
 
-/** Padding das células do `table-sm` do Paces (8px). */
+/** Padding das células do `table-sm` do Spark (8px). */
 export const COMPACT_CELL_CLASS = "p-2";
 
 export type CompactTableProps = {
   headers: readonly string[];
   /** Linhas `<tr>` do corpo (use `COMPACT_CELL_CLASS` nas células). */
   children: ReactNode;
-  /** Evita quebra de linha nas células (`whitespace-nowrap` do Paces). */
+  /** Evita quebra de linha nas células (`whitespace-nowrap` do Spark). */
   nowrap?: boolean;
   className?: string;
 };
 
 /**
- * Tabela densa dos cartões do Paces: cabeçalho com fundo suave, 11px/700 em maiúsculas,
+ * Tabela densa dos cartões do Spark: cabeçalho com fundo suave, 11px/700 em maiúsculas,
  * células de 8px. O `Table` do DS não serve aqui porque estas tabelas não têm borda nem rodapé.
  */
 export function CompactTable({ headers, children, nowrap = true, className }: CompactTableProps) {

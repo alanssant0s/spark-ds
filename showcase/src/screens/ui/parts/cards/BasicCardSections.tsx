@@ -9,12 +9,12 @@ import {
 import { toneText } from "../tones";
 import {
   CardTitle,
-  PacesCard,
-  PacesCardBody,
-  PacesCardFooter,
-  PacesCardHeader,
+  SparkCard,
+  SparkCardBody,
+  SparkCardFooter,
+  SparkCardHeader,
   SMALL_MUTED_CLASS,
-} from "../PacesCard";
+} from "../SparkCard";
 import { ToneButton } from "../ToneButton";
 import { ActionToolsCard } from "./ActionToolsCard";
 
@@ -25,15 +25,15 @@ export function BasicCards() {
       {BASIC_CARDS.map(({ title, surface }, index) => {
         const colored = surface !== "default";
         return (
-          <PacesCard key={index} surface={surface}>
-            <PacesCardBody>
+          <SparkCard key={index} surface={surface}>
+            <SparkCardBody>
               {title ? <CardTitle className="mb-2.5">{title}</CardTitle> : null}
               <p className="mb-4">{QUICK_TEXT}</p>
               <ToneButton tone={colored ? "default" : "primary"} size="sm" className={colored ? "hover:text-ds-primary" : undefined}>
                 Button
               </ToneButton>
-            </PacesCardBody>
-          </PacesCard>
+            </SparkCardBody>
+          </SparkCard>
         );
       })}
     </div>
@@ -44,45 +44,45 @@ export function BasicCards() {
 export function HeaderCards() {
   return (
     <div className="mb-5 grid grid-cols-1 items-start gap-5 md:grid-cols-3">
-      <PacesCard>
-        <PacesCardHeader>
+      <SparkCard>
+        <SparkCardHeader>
           <CardTitle as="h4">Card with Header</CardTitle>
-        </PacesCardHeader>
-        <PacesCardBody>
+        </SparkCardHeader>
+        <SparkCardBody>
           <CardTitle className="mb-2.5">Special title treatment</CardTitle>
           <p className="mb-4">{SUPPORT_TEXT}</p>
           <ToneButton tone="primary" size="sm">
             Go somewhere
           </ToneButton>
-        </PacesCardBody>
-      </PacesCard>
+        </SparkCardBody>
+      </SparkCard>
 
-      <PacesCard>
-        <PacesCardHeader block>
+      <SparkCard>
+        <SparkCardHeader block>
           <CardTitle as="h4" className="mb-1.25">
             Card with Sub Header
           </CardTitle>
           <h6 className={`${SMALL_MUTED_CLASS} font-medium`}>Card subtitle</h6>
-        </PacesCardHeader>
-        <PacesCardBody>
+        </SparkCardHeader>
+        <SparkCardBody>
           <p className="mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
           <p>Someone famous in Source Title</p>
-        </PacesCardBody>
-      </PacesCard>
+        </SparkCardBody>
+      </SparkCard>
 
-      <PacesCard>
-        <PacesCardHeader>
+      <SparkCard>
+        <SparkCardHeader>
           <span className="font-ds-text text-ds-body">Featured Card Title</span>
-        </PacesCardHeader>
-        <PacesCardBody>
+        </SparkCardHeader>
+        <SparkCardBody>
           <ToneButton tone="primary" size="sm">
             Go somewhere
           </ToneButton>
-        </PacesCardBody>
-        <PacesCardFooter>
+        </SparkCardBody>
+        <SparkCardFooter>
           <span className="text-ds-ink-muted-48">2 days ago</span>
-        </PacesCardFooter>
-      </PacesCard>
+        </SparkCardFooter>
+      </SparkCard>
     </div>
   );
 }
@@ -124,8 +124,8 @@ export function BorderedCards() {
   return (
     <div className="mb-5 grid grid-cols-1 items-start gap-5 md:grid-cols-3">
       {BORDERED_CARDS.map(({ title, borderClassName, titleTone, buttonTone, titleSpacing }, index) => (
-        <PacesCard key={index} className={borderClassName}>
-          <PacesCardBody>
+        <SparkCard key={index} className={borderClassName}>
+          <SparkCardBody>
             <CardTitle
               as="h4"
               className={cn(titleSpacing === "tight" ? "mb-2.5" : "mb-3", titleTone && toneText[titleTone])}
@@ -136,8 +136,8 @@ export function BorderedCards() {
             <ToneButton tone={buttonTone} size="sm">
               Button
             </ToneButton>
-          </PacesCardBody>
-        </PacesCard>
+          </SparkCardBody>
+        </SparkCard>
       ))}
     </div>
   );

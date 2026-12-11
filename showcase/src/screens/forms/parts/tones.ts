@@ -1,4 +1,4 @@
-/** Cores semânticas do Paces. Classes estáticas para o Tailwind enxergar cada uma. */
+/** Cores semânticas do Spark. Classes estáticas para o Tailwind enxergar cada uma. */
 export type Tone = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "dark";
 
 export const TONES: readonly Tone[] = [

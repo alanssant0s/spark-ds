@@ -6,7 +6,7 @@ export type BrandInfo = {
   logo?: string;
 };
 
-/** Marcas dos logotipos do Paces (SVGs do tema em `public/images/logos`). */
+/** Marcas dos logotipos do Spark (SVGs do tema em `public/images/logos`). */
 export const BRANDS: Record<BrandKey, BrandInfo> = {
   google: { label: "Google", logo: "google" },
   microsoft: { label: "Microsoft", logo: "microsoft" },

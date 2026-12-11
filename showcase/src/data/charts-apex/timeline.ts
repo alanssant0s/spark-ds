@@ -1,7 +1,7 @@
 import { rangeDays, labelWithRangeDays } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-timeline` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-timeline` (Spark), na ordem do original. */
 export const timelineCharts: ChartSpec[] = [
   {
     id: "basic-timeline",

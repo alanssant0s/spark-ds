@@ -11,7 +11,7 @@ export type HeaderTabsProps = {
 };
 
 /**
- * Abas do cabeçalho de cartão do Paces (`nav-tabs`): botões de 52px que vazam
+ * Abas do cabeçalho de cartão do Spark (`nav-tabs`): botões de 52px que vazam
  * 15px acima e abaixo do cabeçalho (margem negativa) e marcam a ativa com a linha primária.
  */
 export function HeaderTabs({ items, value, onChange, label }: HeaderTabsProps) {

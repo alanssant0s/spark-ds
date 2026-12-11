@@ -9,7 +9,7 @@ export type NumberedPagerProps = {
 const BUTTON_CLASS =
   "inline-flex size-8.75 cursor-pointer items-center justify-center rounded-full border font-ds-text text-ds-caption font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary-focus disabled:cursor-not-allowed disabled:opacity-40";
 
-/** Paginação redonda do Paces (« 1 2 3 » ). */
+/** Paginação redonda do Spark (« 1 2 3 » ). */
 export function NumberedPager({ page, pageCount, onPageChange }: NumberedPagerProps) {
   const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
   return (

@@ -6,7 +6,7 @@ import { cn } from "@ds/lib/cn";
 import { DeltaText } from "../DeltaText";
 import { ExportImportActions } from "../ExportImportActions";
 import { IconCircle } from "../IconCircle";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 /** "Sessions Overview": quatro métricas que funcionam como abas do gráfico de área. */
 export function SessionsOverviewCard() {
@@ -53,7 +53,7 @@ export function SessionsOverviewCard() {
         })}
       </div>
       <div className="p-5">
-        <PacesChart
+        <SparkChart
           key={active.id}
           type="area"
           series={[

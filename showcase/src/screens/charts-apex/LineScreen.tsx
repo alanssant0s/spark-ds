@@ -23,7 +23,7 @@ const ITEMS: GridEntry[] = [
   { id: REALTIME.id, title: REALTIME.title, content: <RealtimeLineContent spec={REALTIME} /> },
 ];
 
-/** Paces: charts-apex-line. */
+/** Spark: charts-apex-line. */
 export default function LineScreen() {
   return <ChartGrid items={ITEMS} />;
 }

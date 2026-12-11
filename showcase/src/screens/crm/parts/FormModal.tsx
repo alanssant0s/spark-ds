@@ -21,7 +21,7 @@ export type FormModalProps = {
   onSubmit?: (values: Record<string, string>) => void;
 };
 
-/** Modal "Create/Add ..." do Paces. Os campos são controlados; o envio só fecha o modal. */
+/** Modal "Create/Add ..." do Spark. Os campos são controlados; o envio só fecha o modal. */
 export function FormModal({ open, title, fields, submitLabel, onClose, onSubmit }: FormModalProps) {
   const [values, setValues] = useState<Record<string, string>>({});
   const setValue = (id: string, value: string) => setValues((current) => ({ ...current, [id]: value }));

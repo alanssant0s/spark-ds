@@ -18,7 +18,7 @@ import { PlaceholderLink } from "./parts/PlaceholderLink";
 import { toneHoverSoft40, toneSoftSurface } from "./parts/tones";
 import { UiCard } from "./parts/UiCard";
 
-/** `.form-check-label` do Paces é semibold. */
+/** `.form-check-label` do Spark é semibold. */
 const FORM_LABEL = "font-semibold";
 const CONTEXTUAL_ROW = "block border border-t-0 px-4 py-2.5";
 const NEUTRAL_ROW = "border-ds-hairline";

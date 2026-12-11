@@ -7,7 +7,7 @@ export function formatUsd(value: number): string {
   return USD_GROUPED.format(value);
 }
 
-/** `$6625.46` (sem separador de milhar), como a tabela de vendas do Paces. */
+/** `$6625.46` (sem separador de milhar), como a tabela de vendas do Spark. */
 export function formatUsdPlain(value: number): string {
   return USD_PLAIN.format(value);
 }

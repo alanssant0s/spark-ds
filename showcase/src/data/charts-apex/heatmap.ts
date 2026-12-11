@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-heatmap` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-heatmap` (Spark), na ordem do original. */
 export const heatmapCharts: ChartSpec[] = [
   {
     id: "basic-heatmap",

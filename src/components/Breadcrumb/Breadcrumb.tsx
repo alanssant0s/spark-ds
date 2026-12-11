@@ -10,12 +10,12 @@ export type BreadcrumbItem = {
 export type BreadcrumbProps = {
   items: BreadcrumbItem[];
   className?: string;
-  /** `body` = 14px (cabeçalho de página do Paces); `caption` = 14px menor; `fine` = 12px, discreto. */
+  /** `body` = 14px (cabeçalho de página do Spark); `caption` = 14px menor; `fine` = 12px, discreto. */
   size?: "fine" | "caption" | "body";
   /** Separador entre itens. Padrão: "›". */
   separator?: ReactNode;
-  /** `ink`: links e item atual em tinta cheia, atual em cinza-claro (Paces). */
-  tone?: "default" | "paces";
+  /** `ink`: links e item atual em tinta cheia, atual em cinza-claro (Spark). */
+  tone?: "default" | "spark";
 };
 
 const TEXT_CLASS = {
@@ -31,12 +31,12 @@ export function Breadcrumb({
   separator = "›",
   tone = "default",
 }: BreadcrumbProps) {
-  const isPaces = tone === "paces";
+  const isSpark = tone === "spark";
   const textClass = TEXT_CLASS[size];
   const linkClass = cn(
     "cursor-pointer font-ds-text transition-colors hover:text-ds-primary",
     textClass,
-    isPaces ? "font-normal text-ds-ink" : "font-medium text-ds-ink-muted-80",
+    isSpark ? "font-normal text-ds-ink" : "font-medium text-ds-ink-muted-80",
   );
 
   return (
@@ -53,7 +53,7 @@ export function Breadcrumb({
                 className={cn(
                   "inline-flex items-center font-ds-text",
                   textClass,
-                  isPaces ? "text-ds-ink" : "text-ds-ink-muted-48",
+                  isSpark ? "text-ds-ink" : "text-ds-ink-muted-48",
                 )}
               >
                 {separator}
@@ -65,9 +65,9 @@ export function Breadcrumb({
                 className={cn(
                   "font-ds-text",
                   textClass,
-                  isLast && !isPaces && "text-ds-ink",
-                  isLast && isPaces && "text-ds-ink-muted-48",
-                  !isLast && (isPaces ? "text-ds-ink" : "text-ds-ink-muted-48"),
+                  isLast && !isSpark && "text-ds-ink",
+                  isLast && isSpark && "text-ds-ink-muted-48",
+                  !isLast && (isSpark ? "text-ds-ink" : "text-ds-ink-muted-48"),
                 )}
               >
                 {item.label}

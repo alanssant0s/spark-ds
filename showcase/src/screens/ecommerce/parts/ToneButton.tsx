@@ -31,7 +31,7 @@ function toneClass(tone: ToneButtonTone): string {
   return `${TONE_SOLID[tone]} hover:opacity-90`;
 }
 
-/** Botão no estilo do Paces: cheio no tom escolhido (rosa, verde, roxo...), claro ou escuro. */
+/** Botão no estilo do Spark: cheio no tom escolhido (rosa, verde, roxo...), claro ou escuro. */
 export function ToneButton({ tone = "primary", size = "md", icon, iconEnd, className = "", type = "button", children, ...props }: ToneButtonProps) {
   return (
     <button

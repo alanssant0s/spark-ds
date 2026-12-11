@@ -7,7 +7,7 @@ export type PeriodSelectProps = {
   label: string;
 };
 
-/** Seletor de período ("Last 90 Days") com ícone de calendário, no tamanho `form-select-sm` do Paces (156 x 30, 13px). */
+/** Seletor de período ("Last 90 Days") com ícone de calendário, no tamanho `form-select-sm` do Spark (156 x 30, 13px). */
 export function PeriodSelect({ label }: PeriodSelectProps) {
   const [period, setPeriod] = useState(DEFAULT_PERIOD);
   return (

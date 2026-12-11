@@ -6,7 +6,7 @@ export type CardFooterBarProps = {
   className?: string;
 };
 
-/** Rodapé do cartão do Paces (`.card-footer`): padding 15/20, divisor tracejado e fundo `light/15`. */
+/** Rodapé do cartão do Spark (`.card-footer`): padding 15/20, divisor tracejado e fundo `light/15`. */
 export function CardFooterBar({ children, className }: CardFooterBarProps) {
   return (
     <div className={cn("border-t border-dashed border-ds-hairline bg-ds-surface-pearl/15 px-5 py-3.75", className)}>

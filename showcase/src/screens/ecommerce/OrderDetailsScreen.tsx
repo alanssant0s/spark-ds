@@ -58,7 +58,7 @@ function OrderHeaderCard() {
   );
 }
 
-/** "Rua, Apto, Cidade, UF CEP, País" em quatro linhas, como no Paces. */
+/** "Rua, Apto, Cidade, UF CEP, País" em quatro linhas, como no Spark. */
 function AddressLines({ address, className }: { address: string; className: string }) {
   const [street, unit, city, region, country] = address.split(", ");
   const lines = [`${street},`, `${unit},`, `${city}, ${region},`, country];

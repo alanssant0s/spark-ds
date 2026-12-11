@@ -14,7 +14,7 @@ const STOCK_TONE: Record<StockStatus, BadgeTone> = {
   "Out of Stock": "danger",
 };
 
-/** Largura da coluna da miniatura (60px no Paces). */
+/** Largura da coluna da miniatura (60px no Spark). */
 const THUMB_COLUMN_WIDTH = 64;
 
 /** Título (Google Sans 500) + legenda cinza de uma célula do produto. */
@@ -46,7 +46,7 @@ function ProductItem({ product }: { product: ProductRow }) {
   );
 }
 
-/** Lista paginada de produtos, sem cabeçalho de colunas (como no Paces). */
+/** Lista paginada de produtos, sem cabeçalho de colunas (como no Spark). */
 export function TopSellingProductsCard() {
   const pagination = useClientPagination(TOP_PRODUCTS, TOP_PRODUCTS_PAGE_SIZE);
   return (

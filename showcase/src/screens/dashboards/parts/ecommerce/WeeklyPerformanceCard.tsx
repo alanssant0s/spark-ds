@@ -2,7 +2,7 @@ import { Card } from "@ds";
 import { WEEKLY_PERFORMANCE_RANGES } from "@/data/dashboards/ecommerce";
 import { WEEKLY_CHART_HEIGHT, buildWeeklyPerformance } from "../../charts/ecommerceCharts";
 import { CardMenu } from "../CardMenu";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 const WEEKLY_SERIES = [{ data: WEEKLY_PERFORMANCE_RANGES }];
 
@@ -17,7 +17,7 @@ const MENU_ITEMS = [
 export function WeeklyPerformanceCard() {
   return (
     <Card className="h-full" title="Weekly Performance Insights" actions={<CardMenu items={MENU_ITEMS} />}>
-      <PacesChart type="rangeBar" series={WEEKLY_SERIES} height={WEEKLY_CHART_HEIGHT} build={buildWeeklyPerformance} />
+      <SparkChart type="rangeBar" series={WEEKLY_SERIES} height={WEEKLY_CHART_HEIGHT} build={buildWeeklyPerformance} />
     </Card>
   );
 }

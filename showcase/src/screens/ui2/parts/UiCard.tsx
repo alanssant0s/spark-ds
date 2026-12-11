@@ -7,7 +7,7 @@ import "./ui2.css";
 
 export type UiCardProps = {
   title: ReactNode;
-  /** Texto de apoio em cinza, acima dos exemplos (no Paces fica dentro do corpo). */
+  /** Texto de apoio em cinza, acima dos exemplos (no Spark fica dentro do corpo). */
   description?: ReactNode;
   /** Remove o botão que recolhe o cartão (ex.: cartão cujas abas já estão no cabeçalho). */
   collapsible?: boolean;
@@ -20,7 +20,7 @@ export type UiCardProps = {
 
 /**
  * Cartão de catálogo: título, descrição e exemplos.
- * O botão do cabeçalho recolhe o corpo (`data-action="card-toggle"` do Paces).
+ * O botão do cabeçalho recolhe o corpo (`data-action="card-toggle"` do Spark).
  * O corpo continua montado quando recolhido, então estados internos não se perdem.
  */
 export function UiCard({

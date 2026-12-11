@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cn } from "@ds";
 
-/** Opacidade do conjunto de cápsulas (no Paces é 0.2 sobre um gradiente saturado). */
+/** Opacidade do conjunto de cápsulas (no Spark é 0.2 sobre um gradiente saturado). */
 const ART_OPACITY = 0.26;
 const DOT_SPACING = 16;
 const DOT_RADIUS = 1.3;

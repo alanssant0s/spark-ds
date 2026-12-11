@@ -8,7 +8,7 @@ type ChartCardProps = {
   children: ReactNode;
 };
 
-/** Cartão de gráfico do Paces: título no cabeçalho e o gráfico no corpo. */
+/** Cartão de gráfico do Spark: título no cabeçalho e o gráfico no corpo. */
 export function ChartCard({ title, wide = false, children }: ChartCardProps) {
   return (
     <div className={wide ? "min-w-0 xl:col-span-2" : "min-w-0"}>

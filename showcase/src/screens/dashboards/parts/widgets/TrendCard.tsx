@@ -7,9 +7,9 @@ import {
   buildTrendBarsSecondary,
   buildTrendLineDanger,
 } from "../../charts/widgetsCharts";
-import { PacesChart, type PacesChartBuilder } from "../PacesChart";
+import { SparkChart, type SparkChartBuilder } from "../SparkChart";
 
-type ChartSpec = { type: "bar" | "line" | "area"; build: PacesChartBuilder };
+type ChartSpec = { type: "bar" | "line" | "area"; build: SparkChartBuilder };
 
 const CHART_SPEC: Record<TrendChart, ChartSpec> = {
   "bars-primary": { type: "bar", build: buildTrendBarsPrimary },
@@ -23,7 +23,7 @@ export function TrendCard({ card }: { card: TrendCardData }) {
   const spec = CHART_SPEC[card.chart];
   const figure = (
     <div className="w-1/2">
-      <PacesChart type={spec.type} series={[{ name: card.title, data: card.series }]} height={TREND_CHART_HEIGHT} build={spec.build} />
+      <SparkChart type={spec.type} series={[{ name: card.title, data: card.series }]} height={TREND_CHART_HEIGHT} build={spec.build} />
     </div>
   );
   const summary = (

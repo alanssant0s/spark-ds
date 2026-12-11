@@ -1,6 +1,6 @@
 import type { RouteMap } from "@/routes/types";
 
-/** Títulos e trilhas seguem o `page-title-head` do Paces (a sidebar usa rótulos diferentes). */
+/** Títulos e trilhas seguem o `page-title-head` do Spark (a sidebar usa rótulos diferentes). */
 export const routes: RouteMap = {
   "apps-hrm-staffs": {
     load: () => import("./StaffsScreen"),

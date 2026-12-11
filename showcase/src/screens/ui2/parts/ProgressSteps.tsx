@@ -3,7 +3,7 @@ import { PROGRESS_STEPS } from "@/data/ui2/progress";
 
 const BADGE_BASE = "flex size-9 shrink-0 items-center justify-center rounded-ds-full font-ds-text font-medium";
 
-/** Passos numerados ligados por uma linha (stepper do Paces). */
+/** Passos numerados ligados por uma linha (stepper do Spark). */
 export function ProgressSteps() {
   return (
     <ol className="flex w-full items-center justify-between">

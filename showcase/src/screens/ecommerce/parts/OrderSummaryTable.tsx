@@ -22,7 +22,7 @@ function Th({ children, end = false }: { children: ReactNode; end?: boolean }) {
   return <th className={`${HEAD_CLASS} ${end ? "text-end" : "text-start"}`}>{children}</th>;
 }
 
-/** Tabela "Order Summary" do Paces: linhas de produto, subtotais e total geral na mesma tabela bordada. */
+/** Tabela "Order Summary" do Spark: linhas de produto, subtotais e total geral na mesma tabela bordada. */
 export function OrderSummaryTable({ lines, totals, grandTotal }: OrderSummaryTableProps) {
   return (
     <div className="overflow-x-auto">

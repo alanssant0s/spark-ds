@@ -11,7 +11,7 @@ export type BadgeProps = {
   className?: string;
 };
 
-/** Paces: fundo = cor do tom a 15% de opacidade, texto na cor cheia. */
+/** Spark: fundo = cor do tom a 15% de opacidade, texto na cor cheia. */
 const toneClass: Record<BadgeTone, string> = {
   neutral: "bg-ds-ink-muted-80/15 text-ds-ink-muted-80",
   primary: "bg-ds-primary/15 text-ds-primary",
@@ -21,7 +21,7 @@ const toneClass: Record<BadgeTone, string> = {
   danger: "bg-ds-danger/15 text-ds-danger",
 };
 
-/** Paces: 10.5px / 600, padding 1.5px 5px, raio 4px. */
+/** Spark: 10.5px / 600, padding 1.5px 5px, raio 4px. */
 const BADGE_TEXT = "text-[10.5px] leading-normal font-semibold";
 const sizeClass: Record<BadgeSize, string> = {
   md: `px-1.25 py-[1.5px] ${BADGE_TEXT}`,

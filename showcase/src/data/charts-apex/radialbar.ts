@@ -1,7 +1,7 @@
 import { affix, toInteger } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-radialbar` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-radialbar` (Spark), na ordem do original. */
 export const radialbarCharts: ChartSpec[] = [
   {
     id: "basic-radialbar",

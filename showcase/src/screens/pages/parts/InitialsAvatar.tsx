@@ -19,7 +19,7 @@ function initialsOf(name: string): string {
     .join("");
 }
 
-/** Avatar circular com iniciais (no lugar das fotos do Paces). */
+/** Avatar circular com iniciais (no lugar das fotos do Spark). */
 export function InitialsAvatar({ name, tone = "primary", className }: InitialsAvatarProps) {
   return (
     <span

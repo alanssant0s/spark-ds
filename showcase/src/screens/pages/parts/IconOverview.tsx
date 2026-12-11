@@ -25,7 +25,7 @@ export type IconOverviewProps = {
   content: IconPageContent;
 };
 
-/** Cartão "Overview": descrição, uso/cores/tamanhos e a lista curada "Icons" do Paces. */
+/** Cartão "Overview": descrição, uso/cores/tamanhos e a lista curada "Icons" do Spark. */
 export function IconOverview({ content }: IconOverviewProps) {
   return (
     <Card flush title="Overview" description={content.description}>

@@ -56,7 +56,7 @@ function appearanceClass(tone: ButtonTone, appearance: ButtonAppearance, mutedLi
   return cn(toneGhost[fallback], toneHoverFill[fallback]);
 }
 
-/** Classes do botão do Paces (`.btn`), reutilizáveis em `<a>`, `<input>` ou `<button>`. */
+/** Classes do botão do Spark (`.btn`), reutilizáveis em `<a>`, `<input>` ou `<button>`. */
 export function toneButtonClass({
   tone = "primary",
   appearance = "solid",
@@ -78,7 +78,7 @@ export function toneButtonClass({
 
 export type ToneButtonProps = ToneButtonStyle & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className">;
 
-/** Botão do Paces com tons, contorno, soft, ghost, pílula e tamanhos. */
+/** Botão do Spark com tons, contorno, soft, ghost, pílula e tamanhos. */
 export function ToneButton({
   tone,
   appearance,

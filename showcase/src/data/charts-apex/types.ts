@@ -2,7 +2,7 @@ import type { ApexOptions } from "apexcharts";
 import type { ApexChartType } from "@/components/charts/ApexChart";
 
 /**
- * Papéis de cor dos gráficos do Paces (`chart-primary`, `chart-alpha`...).
+ * Papéis de cor dos gráficos do Spark (`chart-primary`, `chart-alpha`...).
  * Cada papel é resolvido em runtime para um token `ds-*` (ver `parts/chartColors.ts`),
  * então os dados nunca carregam hex.
  */

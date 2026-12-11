@@ -3,7 +3,7 @@ import type { RouteDefinition, RouteMap, RouteShellOptions } from "@/routes/type
 /** Todas as páginas de layout usam a mesma tela; o slug seleciona a configuração. */
 const load: RouteDefinition["load"] = () => import("./LayoutPageScreen");
 
-/** Cria a rota com título/breadcrumb exatos do Paces (a sidebar usa rótulos diferentes). */
+/** Cria a rota com título/breadcrumb exatos do Spark (a sidebar usa rótulos diferentes). */
 function layoutRoute(
   title: string,
   shell?: RouteShellOptions,

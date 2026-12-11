@@ -142,7 +142,7 @@ export const SOFT_PAGINATION: PaginationCardConfig = {
   ],
 };
 
-/** Colunas da página: esquerda e direita, como no Paces. */
+/** Colunas da página: esquerda e direita, como no Spark. */
 export const PAGINATION_LEFT_COLUMN: readonly PaginationCardConfig[] = [
   DEFAULT_PAGINATION,
   ALIGNMENT_PAGINATION,

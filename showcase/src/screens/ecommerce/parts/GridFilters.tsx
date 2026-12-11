@@ -5,7 +5,7 @@ import { GRID_BRAND_FACETS, GRID_CATEGORY_FACETS, GRID_PRICE_DEFAULTS, GRID_RATI
 import { PriceRangeSlider } from "./PriceRangeSlider";
 import { RatingStars } from "./RatingStars";
 
-/** O `Checkbox` do DS usa 12px entre caixa e rótulo; o Paces usa 6px. */
+/** O `Checkbox` do DS usa 12px entre caixa e rótulo; o Spark usa 6px. */
 const CHECKBOX_TIGHT_CLASS = "[&_label]:gap-1.5";
 
 function CountBadge({ count }: { count?: number }) {

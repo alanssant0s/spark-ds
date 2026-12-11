@@ -2,7 +2,7 @@ import type { RouteMap } from "@/routes/types";
 
 const CHARTS_SECTION = "Charts";
 
-/** Título e breadcrumb iguais ao tema Paces ("Paces > Charts > <título>"). */
+/** Título e breadcrumb iguais ao tema Spark ("Spark > Charts > <título>"). */
 const chartRoute = (load: RouteMap[string]["load"], title: string): RouteMap[string] => ({
   load,
   title,

@@ -1,6 +1,6 @@
 import type { ApexOptions } from "apexcharts";
 import { MONTHS } from "@/data/dashboards/chartSeries";
-import type { PacesChartBuilder } from "../parts/PacesChart";
+import type { SparkChartBuilder } from "../parts/SparkChart";
 import { donutBuilder, sparklineAreaBuilder, sparklineBarBuilder } from "./sharedCharts";
 
 export const CRM_SPARKLINE_HEIGHT = 50;
@@ -10,10 +10,10 @@ export const DASH_REVENUE_HEIGHT = 324;
 export const MOST_LEADS_HEIGHT = 243;
 const MOST_LEADS_NARROW_WIDTH = 200;
 
-export const buildCrmAreaSparkline: PacesChartBuilder = sparklineAreaBuilder(CRM_SPARKLINE_HEIGHT, (c) => c.primary);
-export const buildCrmBarsSparkline: PacesChartBuilder = sparklineBarBuilder(CRM_BARS_HEIGHT, (c) => c.primary);
+export const buildCrmAreaSparkline: SparkChartBuilder = sparklineAreaBuilder(CRM_SPARKLINE_HEIGHT, (c) => c.primary);
+export const buildCrmBarsSparkline: SparkChartBuilder = sparklineBarBuilder(CRM_BARS_HEIGHT, (c) => c.primary);
 
-export const buildQualifiedRadial: PacesChartBuilder = (c): ApexOptions => ({
+export const buildQualifiedRadial: SparkChartBuilder = (c): ApexOptions => ({
   chart: { type: "radialBar", height: QUALIFIED_RADIAL_SIZE, width: QUALIFIED_RADIAL_SIZE },
   stroke: { lineCap: "round" },
   plotOptions: { radialBar: { hollow: { size: "45%" }, dataLabels: { show: false } } },
@@ -22,7 +22,7 @@ export const buildQualifiedRadial: PacesChartBuilder = (c): ApexOptions => ({
   colors: [c.primary],
 });
 
-export const buildDashRevenue: PacesChartBuilder = (c): ApexOptions => ({
+export const buildDashRevenue: SparkChartBuilder = (c): ApexOptions => ({
   chart: { type: "line", height: DASH_REVENUE_HEIGHT, toolbar: { show: false }, offsetX: 0 },
   stroke: { width: [2, 2, 0, 0], curve: "smooth", dashArray: [0, 4, 0, 0] },
   colors: [c.delta, c.secondary, c.alpha, c.gamma],
@@ -40,7 +40,7 @@ export const buildDashRevenue: PacesChartBuilder = (c): ApexOptions => ({
   },
 });
 
-export const buildMostLeadsDonut: PacesChartBuilder = donutBuilder({
+export const buildMostLeadsDonut: SparkChartBuilder = donutBuilder({
   height: MOST_LEADS_HEIGHT,
   narrowWidth: MOST_LEADS_NARROW_WIDTH,
   labels: ["Newsletter", "Instagram", "WhatsApp", "Website"],

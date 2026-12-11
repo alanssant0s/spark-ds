@@ -4,7 +4,7 @@ export type AuthFormValues = Record<string, string | boolean>;
 export type AuthFormErrors<V extends AuthFormValues> = Partial<Record<keyof V, string>>;
 export type AuthValidator<V extends AuthFormValues> = (values: V) => AuthFormErrors<V>;
 
-/** Destino após um envio válido (no Paces todos os formulários apontam para o painel). */
+/** Destino após um envio válido (no Spark todos os formulários apontam para o painel). */
 export const POST_SUBMIT_HASH = "#index";
 
 type UseAuthFormResult<V extends AuthFormValues> = {

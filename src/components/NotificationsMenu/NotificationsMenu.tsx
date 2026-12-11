@@ -32,7 +32,7 @@ type MenuCoords = {
   left: number;
 };
 
-/** Ícone `bell` do Tabler (traço 2), o mesmo da topbar do Paces. */
+/** Ícone `bell` do Tabler (traço 2), o mesmo da topbar do Spark. */
 function BellIcon({ className }: { className?: string }) {
   return (
     <svg

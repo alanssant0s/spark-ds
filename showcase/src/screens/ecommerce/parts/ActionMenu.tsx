@@ -26,7 +26,7 @@ export function ActionMenu({ label, icon, items, onSelect }: ActionMenuProps) {
 
 const EXPORT_FORMATS = ["Export as PDF", "Export as CSV", "Export as Excel"] as const;
 
-/** Menu "Export" com os três formatos do Paces. */
+/** Menu "Export" com os três formatos do Spark. */
 export function ExportMenu() {
   return <ActionMenu label="Export" icon="tabler:download" items={EXPORT_FORMATS} />;
 }

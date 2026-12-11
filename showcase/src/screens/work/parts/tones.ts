@@ -11,7 +11,7 @@ export const TONE_SOLID: Record<WorkTone, string> = {
   dark: "bg-ds-surface-black text-ds-on-dark",
 };
 
-/** Fundo suave + texto do tom (selos "soft" do Paces: `bg-x/15 text-x`). */
+/** Fundo suave + texto do tom (selos "soft" do Spark: `bg-x/15 text-x`). */
 export const TONE_SOFT: Record<WorkTone, string> = {
   primary: "bg-ds-primary/15 text-ds-primary",
   secondary: "bg-ds-secondary/15 text-ds-secondary",

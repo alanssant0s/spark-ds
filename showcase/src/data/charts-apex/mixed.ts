@@ -1,7 +1,7 @@
 import { affix, toFixedZero } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-mixed` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-mixed` (Spark), na ordem do original. */
 export const mixedCharts: ChartSpec[] = [
   {
     id: "line-column-mixed",

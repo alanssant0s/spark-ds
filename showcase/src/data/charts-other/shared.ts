@@ -35,7 +35,7 @@ const LEGEND_MARKER_SIZE = 8;
 const LEGEND_ITEM_GAP = 8;
 const MARKER_STROKE_WIDTH = 2;
 
-/** Legenda no topo, centralizada, com marcadores redondos (estilo Chart.js/ECharts do Paces). */
+/** Legenda no topo, centralizada, com marcadores redondos (estilo Chart.js/ECharts do Spark). */
 export function legendTop(roles: ChartRoles): ApexOptions["legend"] {
   return {
     show: true,
@@ -60,7 +60,7 @@ export function lineMarkers(size: number): ApexOptions["markers"] {
   return { size, strokeWidth: MARKER_STROKE_WIDTH, hover: { sizeOffset: 2 } };
 }
 
-/** Eixo x categórico sem traços, com a linha do eixo tracejada (padrão dos gráficos do Paces). */
+/** Eixo x categórico sem traços, com a linha do eixo tracejada (padrão dos gráficos do Spark). */
 export function categoryXAxis(categories: readonly string[], roles: ChartRoles): ApexOptions["xaxis"] {
   return {
     categories: [...categories],

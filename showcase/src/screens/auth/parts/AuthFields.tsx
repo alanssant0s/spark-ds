@@ -6,11 +6,11 @@ import { AuthMutedLink } from "./AuthBits";
 import { useAuthVariant, useFieldIcons } from "./AuthVariantContext";
 import { passwordStrength } from "./validators";
 
-/** Alturas do Paces (campo ~37px, botão principal ~46px); o `!` vence o `h-10` padrão do DS. */
+/** Alturas do Spark (campo ~37px, botão principal ~46px); o `!` vence o `h-10` padrão do DS. */
 const FIELD_HEIGHT = "h-9.5!";
 const BUTTON_HEIGHT = "h-11.75! gap-2";
 const FIELD_GAP = "mb-5";
-/** Rótulos de checkbox do Paces (`form-check-label`) são semibold. */
+/** Rótulos de checkbox do Spark (`form-check-label`) são semibold. */
 const CHECKBOX_LABEL = "font-semibold";
 
 type FieldLabelProps = { htmlFor: string; children: ReactNode; required?: boolean };

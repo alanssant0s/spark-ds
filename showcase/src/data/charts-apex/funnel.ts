@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-funnel` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-funnel` (Spark), na ordem do original. */
 export const funnelCharts: ChartSpec[] = [
   {
     id: "basic-funnel",

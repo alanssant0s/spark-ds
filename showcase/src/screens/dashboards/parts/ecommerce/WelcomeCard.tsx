@@ -3,7 +3,7 @@ import { Card } from "@ds";
 import { Icon } from "@/components/Icon";
 
 const CLOCK_TICK_MS = 1000;
-/** Largura da ilustração (110px no Paces). */
+/** Largura da ilustração (110px no Spark). */
 const ILLUSTRATION_WIDTH = 110;
 const DATE_FORMAT: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
 

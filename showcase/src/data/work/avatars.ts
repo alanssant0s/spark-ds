@@ -6,7 +6,7 @@ function stableHash(text: string): number {
   return Array.from(text).reduce((sum, char) => sum + (char.codePointAt(0) ?? 0), 0);
 }
 
-/** Caminho da foto de perfil do tema Paces para o nome informado. */
+/** Caminho da foto de perfil do tema Spark para o nome informado. */
 export function memberPhotoSrc(name: string): string {
   const photo = (stableHash(name) % PHOTO_COUNT) + 1;
   return `${import.meta.env.BASE_URL}images/users/user-${photo}.jpg`;

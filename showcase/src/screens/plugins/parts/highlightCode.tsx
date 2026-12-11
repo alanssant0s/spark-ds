@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
-/** Linguagens suportadas (mesmos nomes de classe do Prism usados no Paces). */
+/** Linguagens suportadas (mesmos nomes de classe do Prism usados no Spark). */
 export type CodeLanguage = "markup" | "javascript";
 
 type TokenKind = "tag" | "property" | "attr-name" | "attr-value" | "punctuation" | "string" | "keyword" | "operator" | "plain";
 
 type Token = { text: string; kind: TokenKind };
 
-/** Cores do tema Prism do Paces, mapeadas para os tokens `ds-*`. */
+/** Cores do tema Prism do Spark, mapeadas para os tokens `ds-*`. */
 const TOKEN_CLASS: Record<TokenKind, string> = {
   tag: "text-ds-primary",
   property: "text-ds-primary",
@@ -67,7 +67,7 @@ function tokenizeJavascript(source: string): Token[] {
   return tokens;
 }
 
-/** Realce de sintaxe mínimo (equivalente ao Prism do Paces) para os trechos de exemplo. */
+/** Realce de sintaxe mínimo (equivalente ao Prism do Spark) para os trechos de exemplo. */
 export function highlightCode(source: string, language: CodeLanguage): ReactNode[] {
   const tokens = language === "markup" ? tokenizeMarkup(source) : tokenizeJavascript(source);
   return tokens.map((token, index) =>

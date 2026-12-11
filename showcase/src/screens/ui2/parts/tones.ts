@@ -1,7 +1,7 @@
-/** Cores contextuais do Paces (`primary`, `secondary`, ... `dark`) mapeadas para tokens `ds-*`. */
+/** Cores contextuais do Spark (`primary`, `secondary`, ... `dark`) mapeadas para tokens `ds-*`. */
 export type Tone = "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark";
 
-/** Ordem em que o Paces lista as cores nos exemplos. */
+/** Ordem em que o Spark lista as cores nos exemplos. */
 export const TONES: readonly Tone[] = [
   "primary",
   "secondary",
@@ -108,7 +108,7 @@ export const toneHoverSoft40: Record<Tone, string> = {
 };
 
 /**
- * Sobrescreve o `Button` primário do DS para as demais cores do Paces.
+ * Sobrescreve o `Button` primário do DS para as demais cores do Spark.
  * `!` (important) porque o `Button` não faz merge de classes conflitantes.
  */
 export const toneButton: Record<Tone, string> = {

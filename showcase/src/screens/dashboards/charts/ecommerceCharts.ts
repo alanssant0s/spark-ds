@@ -1,5 +1,5 @@
 import type { ApexOptions } from "apexcharts";
-import type { PacesChartBuilder } from "../parts/PacesChart";
+import type { SparkChartBuilder } from "../parts/SparkChart";
 import { donutBuilder, salesReportBuilder } from "./sharedCharts";
 
 export const WEEKLY_CHART_HEIGHT = 247;
@@ -7,7 +7,7 @@ export const SALES_REPORT_HEIGHT = 359;
 export const STORE_DONUT_HEIGHT = 210;
 const STORE_DONUT_NARROW_WIDTH = 180;
 
-export const buildStorePerformanceDonut: PacesChartBuilder = donutBuilder({
+export const buildStorePerformanceDonut: SparkChartBuilder = donutBuilder({
   height: STORE_DONUT_HEIGHT,
   narrowWidth: STORE_DONUT_NARROW_WIDTH,
   labels: ["Direct", "Affiliate", "Sponsored"],
@@ -15,7 +15,7 @@ export const buildStorePerformanceDonut: PacesChartBuilder = donutBuilder({
 });
 
 /** Faixa semanal em "dumbbell" (rangeBar horizontal) com a cor primária nas duas pontas. */
-export const buildWeeklyPerformance: PacesChartBuilder = (c): ApexOptions => ({
+export const buildWeeklyPerformance: SparkChartBuilder = (c): ApexOptions => ({
   chart: { height: WEEKLY_CHART_HEIGHT, type: "rangeBar", toolbar: { show: false }, zoom: { enabled: false } },
   plotOptions: { bar: { horizontal: true, isDumbbell: true, dumbbellColors: [[c.primary, c.primary]] } },
   legend: { show: false },
@@ -28,4 +28,4 @@ export const buildWeeklyPerformance: PacesChartBuilder = (c): ApexOptions => ({
   grid: { padding: { top: -20, right: 0, bottom: -10, left: 0 } },
 });
 
-export const buildEcommerceSalesReport: PacesChartBuilder = salesReportBuilder(SALES_REPORT_HEIGHT, (c) => c.alpha);
+export const buildEcommerceSalesReport: SparkChartBuilder = salesReportBuilder(SALES_REPORT_HEIGHT, (c) => c.alpha);

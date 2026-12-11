@@ -26,7 +26,7 @@ function appearanceClass(tone: ButtonTone, appearance: BadgeAppearance): string 
   return appearance === "outline" ? cn("border", toneOutline[fallback]) : toneSoft[fallback];
 }
 
-/** Badge do Paces (`.badge`): sólido, contorno ou `bg-*\/15`, em formato padrão, pílula, rótulo, quadrado ou círculo. */
+/** Badge do Spark (`.badge`): sólido, contorno ou `bg-*\/15`, em formato padrão, pílula, rótulo, quadrado ou círculo. */
 export function ToneBadge({
   tone = "primary",
   appearance = "solid",

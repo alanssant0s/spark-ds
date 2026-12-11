@@ -7,7 +7,7 @@ export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Visual label for accessibility — required unless aria-label is set. */
   label: string;
   size?: IconButtonSize;
-  /** Contorno de 1px (botões `btn-icon` de cabeçalho de cartão no Paces). */
+  /** Contorno de 1px (botões `btn-icon` de cabeçalho de cartão no Spark). */
   bordered?: boolean;
   children: ReactNode;
 };

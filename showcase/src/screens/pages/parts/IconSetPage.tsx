@@ -9,7 +9,7 @@ export type IconSetPageProps = {
   setId: IconSetId;
 };
 
-/** Página de um conjunto de ícones: visão geral do Paces + catálogo pesquisável. */
+/** Página de um conjunto de ícones: visão geral do Spark + catálogo pesquisável. */
 export function IconSetPage({ setId }: IconSetPageProps) {
   const source = ICON_CATALOG_SOURCES[setId];
   const collection = useIconCollection(source.key, source.load);

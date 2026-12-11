@@ -13,7 +13,7 @@ export type NumberedPagerProps = {
 const PAGE_BUTTON =
   "inline-flex cursor-pointer items-center justify-center border font-ds-text text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary-focus disabled:cursor-not-allowed disabled:opacity-40";
 
-/** Paginação numerada do Paces. Substitui o `pager` do DS, que só mostra a página atual. */
+/** Paginação numerada do Spark. Substitui o `pager` do DS, que só mostra a página atual. */
 export function NumberedPager({ page, totalPages, onPageChange, variant = "compact", className }: NumberedPagerProps) {
   const shape = variant === "rounded" ? "size-9.25 rounded-ds-full font-medium" : "size-7.5 rounded-ds-xs border-transparent";
   const idle =

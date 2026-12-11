@@ -1,7 +1,7 @@
 import { blank } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-sparklines` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-sparklines` (Spark), na ordem do original. */
 export const sparklinesCharts: ChartSpec[] = [
   {
     id: "spark1",

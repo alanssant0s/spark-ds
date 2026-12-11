@@ -9,7 +9,7 @@ const toneClass: Record<Hint["tone"], string> = {
   warning: "border-ds-warning bg-ds-warning/10 text-ds-warning",
 };
 
-/** Dica com filete lateral ("To enable X, add ... to the <html> tag"), igual ao alerta do Paces. */
+/** Dica com filete lateral ("To enable X, add ... to the <html> tag"), igual ao alerta do Spark. */
 export function LayoutHint({ hint }: { hint: Hint }) {
   return (
     <div

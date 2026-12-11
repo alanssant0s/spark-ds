@@ -12,7 +12,7 @@ export type LanguageFlagProps = {
   code: string;
 };
 
-/** Bandeira quadrada de 18px com cantos arredondados (como as `img.h-4.5` do Paces). */
+/** Bandeira quadrada de 18px com cantos arredondados (como as `img.h-4.5` do Spark). */
 export function LanguageFlag({ code }: LanguageFlagProps) {
   const ready = useIconCollection("flag", loadFlags) !== null;
   return (

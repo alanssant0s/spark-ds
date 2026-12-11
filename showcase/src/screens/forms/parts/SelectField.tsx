@@ -24,7 +24,7 @@ export type SelectFieldProps = Omit<SelectProps, "size" | "label" | "hint" | "er
   mutedPlaceholder?: boolean;
 };
 
-/** `Select` do DS com a medida do Paces. */
+/** `Select` do DS com a medida do Spark. */
 export function SelectField({
   fieldSize = "md",
   tone = "default",

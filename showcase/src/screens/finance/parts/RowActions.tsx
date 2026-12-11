@@ -6,7 +6,7 @@ type ActionIconProps = {
   onClick?: () => void;
 };
 
-/** Botão quadrado com borda, como as ações de linha do Paces. */
+/** Botão quadrado com borda, como as ações de linha do Spark. */
 export function ActionIcon({ label, icon, onClick }: ActionIconProps) {
   return (
     <button

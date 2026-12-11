@@ -15,7 +15,7 @@ export type ListFooterProps = {
   onPageChange: (page: number) => void;
 };
 
-/** Texto "Showing 1 to 8 of 10 invoices" com os números em semibold, como o `data-table-pagination-info` do Paces. */
+/** Texto "Showing 1 to 8 of 10 invoices" com os números em semibold, como o `data-table-pagination-info` do Spark. */
 function PaginationInfo({ from, to, total, noun }: Pick<ListFooterProps, "from" | "to" | "total" | "noun">) {
   return (
     <p className="m-0 font-ds-text text-ds-caption text-ds-ink-muted-48">
@@ -26,7 +26,7 @@ function PaginationInfo({ from, to, total, noun }: Pick<ListFooterProps, "from" 
 }
 
 /**
- * Rodapé de listagem do Paces: contagem à esquerda e pager `pagination-sm` à direita
+ * Rodapé de listagem do Spark: contagem à esquerda e pager `pagination-sm` à direita
  * (botões de 30px, raio 4px, gap de 6px, ativo em `primary`).
  * O `Table` põe `py-3` no rodapé; o `py-0.75` completa os 15px de padding vertical do original.
  */

@@ -78,7 +78,7 @@ const SHARED_DATA_1: SeriesData = [
   [1526774400000, 1],
 ];
 
-/** Gráficos de `charts-apex-area` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-area` (Spark), na ordem do original. */
 export const areaCharts: ChartSpec[] = [
   {
     id: "basic-area",

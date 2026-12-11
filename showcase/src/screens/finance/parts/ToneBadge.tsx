@@ -59,7 +59,7 @@ export type ToneBadgeProps = {
   className?: string;
 };
 
-/** Selo pequeno de status/tipo (`badge-label` do Paces: 10.5px/600, cantos retos, padding 2px 8.4px). */
+/** Selo pequeno de status/tipo (`badge-label` do Spark: 10.5px/600, cantos retos, padding 2px 8.4px). */
 export function ToneBadge({ tone, children, variant = "label", className }: ToneBadgeProps) {
   return (
     <span

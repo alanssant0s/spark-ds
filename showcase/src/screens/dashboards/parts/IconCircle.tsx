@@ -19,7 +19,7 @@ export type IconCircleProps = {
   className?: string;
 };
 
-/** Círculo com ícone, usado nos KPIs e nos ícones de linha do Paces. */
+/** Círculo com ícone, usado nos KPIs e nos ícones de linha do Spark. */
 export function IconCircle({ icon, tone = "primary", appearance = "soft", size = "md", className }: IconCircleProps) {
   return (
     <span

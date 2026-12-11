@@ -16,7 +16,7 @@ export type RatingStarsProps = {
 
 /**
  * Estrelas de avaliação: preenchidas em `warning`, vazias só com contorno.
- * Os espaços entre os ícones reproduzem o markup do Paces (ícones inline separados por espaço).
+ * Os espaços entre os ícones reproduzem o markup do Spark (ícones inline separados por espaço).
  */
 export function RatingStars({ value, count, className = "", iconClassName = "size-3.5", layout = "inline" }: RatingStarsProps) {
   const filled = Math.max(0, Math.min(MAX_STARS, Math.floor(value)));

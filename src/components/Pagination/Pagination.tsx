@@ -10,7 +10,7 @@ export type PaginationProps = {
   className?: string;
   /** Texto à esquerda. No variant `pager`, fica na mesma linha dos controles. */
   summary?: string;
-  /** `pager` é o rodapé compacto do Paces: setas e página atual. */
+  /** `pager` é o rodapé compacto do Spark: setas e página atual. */
   variant?: "text" | "pager";
 };
 
@@ -23,7 +23,7 @@ function pagerWindow(page: number, totalPages: number): Array<number | "gap"> {
   );
 }
 
-/** Chevron do pager (tabler, 16px, traço 2), como no `.page-link` do Paces. */
+/** Chevron do pager (tabler, 16px, traço 2), como no `.page-link` do Spark. */
 function PagerChevron({ direction }: { direction: "left" | "right" }) {
   return (
     <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -40,7 +40,7 @@ type PagerButtonProps = {
   disabled?: boolean;
 };
 
-/** `.page-link` do Paces: quadrado de 30px, raio 4, borda hairline, 14px/400, sem fundo. */
+/** `.page-link` do Spark: quadrado de 30px, raio 4, borda hairline, 14px/400, sem fundo. */
 function PagerButton({ label, onClick, children, current = false, disabled = false }: PagerButtonProps) {
   return (
     <button

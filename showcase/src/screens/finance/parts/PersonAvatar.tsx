@@ -28,7 +28,7 @@ function initialsOf(name: string): string {
     .join("");
 }
 
-/** Avatar com iniciais (o Paces usa fotos; aqui não há hotlink). */
+/** Avatar com iniciais (o Spark usa fotos; aqui não há hotlink). */
 export function PersonAvatar({ name, size = "xs" }: { name: string; size?: AvatarSize }) {
   return (
     <span

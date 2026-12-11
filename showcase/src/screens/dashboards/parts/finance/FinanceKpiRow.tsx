@@ -2,7 +2,7 @@ import { Badge, Card } from "@ds";
 import { Icon } from "@/components/Icon";
 import { FINANCE_KPIS, type FinanceKpi } from "@/data/dashboards/finance";
 import { FINANCE_SPARKLINE_HEIGHT, buildFinanceSparkline } from "../../charts/financeCharts";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 import { TEXT_TONE } from "../tones";
 
 function FinanceKpiCard({ kpi }: { kpi: FinanceKpi }) {
@@ -17,7 +17,7 @@ function FinanceKpiCard({ kpi }: { kpi: FinanceKpi }) {
         {kpi.delta.value}
       </Badge>
       <div className="mt-5">
-        <PacesChart
+        <SparkChart
           type="area"
           series={[{ name: kpi.label, data: kpi.series }]}
           height={FINANCE_SPARKLINE_HEIGHT}

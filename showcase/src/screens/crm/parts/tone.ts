@@ -2,7 +2,7 @@ import type { Tone } from "@/data/crm/types";
 
 /** Classes literais (o Tailwind precisa ver cada uma no código-fonte). */
 
-/** Fundo suave + texto colorido: `bg-primary/15 text-primary` do Paces. */
+/** Fundo suave + texto colorido: `bg-primary/15 text-primary` do Spark. */
 export const TONE_SOFT: Record<Tone, string> = {
   primary: "bg-ds-primary/15 text-ds-primary",
   secondary: "bg-ds-secondary/15 text-ds-secondary",

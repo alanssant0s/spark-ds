@@ -30,7 +30,7 @@ function initials(name: string): string {
     .join("");
 }
 
-/** Avatar em tamanhos maiores que os do `Avatar` do DS (`size-16`/`size-18` do Paces): foto ou iniciais. */
+/** Avatar em tamanhos maiores que os do `Avatar` do DS (`size-16`/`size-18` do Spark): foto ou iniciais. */
 export function BigAvatar({ name, photo, tone = "neutral", size = "lg", className }: BigAvatarProps) {
   if (photo) {
     return (

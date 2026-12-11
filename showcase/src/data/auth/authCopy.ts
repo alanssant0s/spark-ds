@@ -1,5 +1,5 @@
 /**
- * Textos e configuração das telas de autenticação do Paces.
+ * Textos e configuração das telas de autenticação do Spark.
  * Cada tela (`AuthKind`) existe em três estilos (`AuthVariant`): básico, card e split.
  */
 

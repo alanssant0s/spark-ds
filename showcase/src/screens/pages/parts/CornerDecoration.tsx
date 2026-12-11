@@ -5,7 +5,7 @@ export type CornerDecorationProps = {
 };
 
 /**
- * Ornamento do canto superior direito (substitui `auth-card-bg.svg` do Paces):
+ * Ornamento do canto superior direito (substitui `auth-card-bg.svg` do Spark):
  * cápsulas diagonais nas cores do DS, com baixa opacidade.
  */
 export function CornerDecoration({ className }: CornerDecorationProps) {

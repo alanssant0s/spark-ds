@@ -25,7 +25,7 @@ const BODIES: Record<AuthKind, ComponentType> = {
   "delete-account": DeleteAccountView,
 };
 
-/** Largura do subtítulo no estilo split, que varia por tela no Paces (`lg:w-72`/`lg:w-75`). */
+/** Largura do subtítulo no estilo split, que varia por tela no Spark (`lg:w-72`/`lg:w-75`). */
 const SPLIT_SUBTITLE_WIDTH: Partial<Record<AuthKind, string>> = {
   "reset-pass": "lg:w-72",
   "new-pass": "lg:w-72",

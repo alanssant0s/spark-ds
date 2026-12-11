@@ -16,7 +16,7 @@ function initialsOf(name: string): string {
     .join("");
 }
 
-/** Retrato quadrado com iniciais (no lugar das fotos do Paces). */
+/** Retrato quadrado com iniciais (no lugar das fotos do Spark). */
 export function PortraitPlaceholder({ name, tone, className }: PortraitPlaceholderProps) {
   return (
     <span

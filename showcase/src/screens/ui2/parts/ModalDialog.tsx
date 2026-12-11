@@ -47,7 +47,7 @@ export type ModalDialogProps = {
 };
 
 /**
- * Variantes de modal do Paces que o `Modal` do DS não cobre
+ * Variantes de modal do Spark que o `Modal` do DS não cobre
  * (largura pequena/total, topo/base, tela cheia, fundo estático).
  */
 export function ModalDialog({

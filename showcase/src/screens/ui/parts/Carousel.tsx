@@ -31,7 +31,7 @@ export type CarouselProps = {
   autoPlay?: boolean;
 };
 
-/** Carrossel do Paces (Preline `hs-carousel`): faixa deslizante, setas, indicadores e legendas. */
+/** Carrossel do Spark (Preline `hs-carousel`): faixa deslizante, setas, indicadores e legendas. */
 export function Carousel({ seeds, controls, indicators, captions, theme, autoPlay = true }: CarouselProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);

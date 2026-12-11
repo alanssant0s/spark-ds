@@ -21,7 +21,7 @@ export type DsAccent = {
 
 /** Brand-default remaps when accent id is still `blue`. */
 const BRAND_PRIMARY: Partial<Record<DsBrand, DsAccent>> = {
-  paces: {
+  spark: {
     id: "blue",
     label: "Blue",
     primary: "#236dc9",
@@ -186,7 +186,7 @@ export const DS_ACCENTS: DsAccent[] = [
   },
 ];
 
-export function getAccent(id: DsAccentId, brand: DsBrand = "paces"): DsAccent {
+export function getAccent(id: DsAccentId, brand: DsBrand = "spark"): DsAccent {
   if (id === "blue" && BRAND_PRIMARY[brand]) return BRAND_PRIMARY[brand]!;
   return DS_ACCENTS.find((accent) => accent.id === id) ?? DS_ACCENTS[0];
 }

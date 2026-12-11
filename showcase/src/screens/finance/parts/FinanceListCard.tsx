@@ -8,11 +8,11 @@ import { ToneButton, type ToneButtonProps, type ToneButtonShape } from "./ToneBu
 
 const DEFAULT_PAGE_SIZE_OPTIONS: readonly number[] = [5, 10, 15, 20];
 const ALL = "";
-/** Coluna que encolhe ao conteúdo (`w-[1%]` do Paces). */
+/** Coluna que encolhe ao conteúdo (`w-[1%]` do Spark). */
 const SHRINK_COLUMN_WIDTH = "1%";
 /** O `th` herda 14px/21px e o strut deixa o cabeçalho 3px mais alto que o original (34.5px); ver Pedidos ao DS. */
 const HEAD_STRUT_FIX = "[&_th]:text-[11px] [&_th]:leading-normal";
-/** 18px de borda + checkbox de 18px + 10px de respiro (Paces: `td` de 46px). */
+/** 18px de borda + checkbox de 18px + 10px de respiro (Spark: `td` de 46px). */
 const CHECKBOX_COLUMN_WIDTH = "2.875rem";
 /** Células sem quebra e texto de 14px; o padding (12/10, bordas 18) vem do `density="compact"` do Table. */
 const CELL_CLASS = "font-ds-text text-ds-caption";
@@ -74,7 +74,7 @@ function pageSizeSelectOptions(options: readonly number[], current: number): Sel
 }
 
 /**
- * Cartão de lista do Paces: busca + ação de adicionar + "Delete" em lote, filtros e tamanho de página,
+ * Cartão de lista do Spark: busca + ação de adicionar + "Delete" em lote, filtros e tamanho de página,
  * tabela com seleção e ações de linha, e rodapé com contagem do substantivo da página.
  * Mesma estrutura do `DataTableCard`, mas com rodapé e tamanho de página configuráveis.
  */

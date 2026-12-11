@@ -111,7 +111,7 @@ export const TONE_BUTTON_CARDS: readonly ToneButtonsCard[] = [
 
 export type GradientButton = { label: string; className: string };
 
-/** Gradientes da paleta Tailwind, como no Paces. Texto claro sobre cores fortes e `ds-ink` sobre as claras. */
+/** Gradientes da paleta Tailwind, como no Spark. Texto claro sobre cores fortes e `ds-ink` sobre as claras. */
 export const GRADIENT_BUTTONS: readonly GradientButton[] = [
   { label: "Purple to Blue", className: "bg-linear-to-br from-purple-600 to-blue-500 text-ds-on-primary hover:bg-linear-to-bl" },
   { label: "Cyan to Blue", className: "bg-linear-to-r from-cyan-500 to-blue-500 text-ds-on-primary hover:bg-linear-to-bl" },

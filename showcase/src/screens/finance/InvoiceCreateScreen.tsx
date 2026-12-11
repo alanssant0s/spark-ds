@@ -15,7 +15,7 @@ const DETAILS_SCREEN = "apps-invoice-details";
 const LOGO_SIZE = 28;
 const CELL_CLASS = "px-2.25 py-3";
 const HEAD_CLASS = "p-2 font-ds-text text-[11px] leading-normal font-bold tracking-wider uppercase";
-/** Raio de 4px do Paces no `TextArea` do DS (ver Pedidos ao DS). */
+/** Raio de 4px do Spark no `TextArea` do DS (ver Pedidos ao DS). */
 const NOTES_AREA_CLASS = "rounded-ds-xs! px-3! py-2! tracking-normal!";
 
 const emptyItem = (id: number): EditableLineItem => ({ id, description: "", quantity: "", unitPrice: "" });

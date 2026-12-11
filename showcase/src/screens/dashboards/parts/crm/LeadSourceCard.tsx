@@ -5,13 +5,13 @@ import { ExportImportActions } from "../ExportImportActions";
 import { Icon } from "@/components/Icon";
 import { cn } from "@ds/lib/cn";
 import { TEXT_TONE } from "../tones";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 /** "Lead Source": donut com total e lista 2x2 de canais com variação. */
 export function LeadSourceCard() {
   return (
     <Card className="h-full" title="Lead Source" actions={<ExportImportActions />}>
-      <PacesChart type="donut" series={MOST_LEADS_SERIES} height={MOST_LEADS_HEIGHT} build={buildMostLeadsDonut} />
+      <SparkChart type="donut" series={MOST_LEADS_SERIES} height={MOST_LEADS_HEIGHT} build={buildMostLeadsDonut} />
       <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-x-5 p-0 md:grid-flow-col md:grid-cols-2 md:grid-rows-2">
         {LEAD_SOURCES.map((source) => {
           const up = source.delta.direction === "up";

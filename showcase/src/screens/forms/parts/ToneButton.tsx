@@ -45,7 +45,7 @@ const FLAT_CLASS = {
   both: "rounded-none",
 } as const;
 
-/** Botão `.btn` do Paces (37px, raio 4px) nos tons do tema. */
+/** Botão `.btn` do Spark (37px, raio 4px) nos tons do tema. */
 export function ToneButton({
   tone = "primary",
   appearance = "solid",

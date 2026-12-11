@@ -16,7 +16,7 @@ export type RowActionsProps = {
   onDelete?: () => void;
 };
 
-/** Botões quadrados com borda do Paces (olho, lápis, lixeira). */
+/** Botões quadrados com borda do Spark (olho, lápis, lixeira). */
 export function RowActions({ actions, subject, onDelete }: RowActionsProps) {
   return (
     <span className="inline-flex items-center justify-center gap-1">

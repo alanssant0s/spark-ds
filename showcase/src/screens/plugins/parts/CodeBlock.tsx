@@ -8,10 +8,10 @@ type CodeBlockProps = {
   className?: string;
 };
 
-/** Pilha monoespaçada do tema Prism do Paces. */
+/** Pilha monoespaçada do tema Prism do Spark. */
 const PRISM_FONT = "font-[family-name:Consolas,Monaco,'Andale_Mono','Ubuntu_Mono',monospace]";
 
-/** Bloco `<pre><code>` tracejado do Paces (`bg-light/15 border-dashed`). */
+/** Bloco `<pre><code>` tracejado do Spark (`bg-light/15 border-dashed`). */
 export function CodeBlock({ children, language, className }: CodeBlockProps) {
   return (
     <pre

@@ -18,7 +18,6 @@ export const ROUTES: RouteMap = Object.assign(
 export const HOME_SLUG = "landing";
 /** Primeira tela do app (dashboard); destino de hashes inválidos e do botão "Live demo". */
 export const DEFAULT_SLUG = "index";
-export const PACES_ORIGIN = "https://themes.coderthemes.com/paces/tailwind";
 
 export type PageInfo = {
   slug: string;
@@ -50,11 +49,6 @@ export function getPageInfo(slug: string): PageInfo | undefined {
 
 export function getRoute(slug: string): RouteDefinition | undefined {
   return ROUTES[slug];
-}
-
-/** URL da página original no site do Paces. */
-export function getSourceUrl(slug: string): string {
-  return `${PACES_ORIGIN}/${slug}.html`;
 }
 
 export function isKnownSlug(slug: string): boolean {

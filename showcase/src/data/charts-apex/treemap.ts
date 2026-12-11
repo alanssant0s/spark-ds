@@ -1,7 +1,7 @@
 import { valueWithPercent } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-treemap` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-treemap` (Spark), na ordem do original. */
 export const treemapCharts: ChartSpec[] = [
   {
     id: "basic-treemap",

@@ -6,7 +6,7 @@ export type IconSelectProps = SelectProps & {
   icon: string;
 };
 
-/** Select com ícone à esquerda (equivalente ao `input-icon-group` do Paces). */
+/** Select com ícone à esquerda (equivalente ao `input-icon-group` do Spark). */
 export function IconSelect({ icon, className, controlClassName, ...selectProps }: IconSelectProps) {
   return (
     <div className="relative">

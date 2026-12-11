@@ -80,7 +80,7 @@ export type TabNavProps = {
 export const tabId = (prefix: string, id: string): string => `${prefix}-tab-${id}`;
 export const panelId = (prefix: string, id: string): string => `${prefix}-panel-${id}`;
 
-/** Lista de abas acessível (`tablist`) com quatro aparências do Paces. */
+/** Lista de abas acessível (`tablist`) com quatro aparências do Spark. */
 export function TabNav({
   items,
   activeId,

@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-slope` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-slope` (Spark), na ordem do original. */
 export const slopeCharts: ChartSpec[] = [
   {
     id: "basic-slope",

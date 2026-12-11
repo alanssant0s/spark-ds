@@ -30,7 +30,7 @@ export type AppearancePrefs = {
 export type AppearanceKey = keyof AppearancePrefs;
 
 /** Marca fixa do showcase (a troca de marca muda fontes e foge do escopo do customizer). */
-export const SHOWCASE_BRAND = "paces" as const;
+export const SHOWCASE_BRAND = "spark" as const;
 
 /** Valores padrão: espelham o que o `AppShell` renderiza quando nenhuma opção é passada. */
 export const APPEARANCE_DEFAULTS: AppearancePrefs = {

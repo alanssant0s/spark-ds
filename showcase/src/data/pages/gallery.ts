@@ -4,7 +4,7 @@ export type GalleryCategoryId = "machine-learning" | "computer-vision" | "nlp" |
 
 export type GalleryFilter = "all" | GalleryCategoryId;
 
-/** Proporção do placeholder; imita as alturas variadas das fotos do Paces. */
+/** Proporção do placeholder; imita as alturas variadas das fotos do Spark. */
 export type GalleryAspect = "aspect-3/5" | "aspect-2/3" | "aspect-3/4" | "aspect-4/5" | "aspect-1/1" | "aspect-4/3";
 
 export type GalleryTone = "primary" | "secondary" | "success" | "warning" | "danger" | "info";
@@ -31,7 +31,7 @@ export const GALLERY_FILTERS: readonly { value: GalleryFilter; label: string }[]
   { value: "robotics", label: GALLERY_CATEGORY_LABEL.robotics },
 ];
 
-/** Mesma ordem do HTML do Paces: categoria a categoria (as fotos são placeholders). */
+/** Mesma ordem do HTML do Spark: categoria a categoria (as fotos são placeholders). */
 export const GALLERY_ITEMS: readonly GalleryItem[] = [
   { id: "1", category: "machine-learning", aspect: "aspect-3/5", tone: "primary" },
   { id: "5", category: "machine-learning", aspect: "aspect-4/5", tone: "info" },

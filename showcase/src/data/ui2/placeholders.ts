@@ -1,6 +1,6 @@
 import type { Tone } from "@/screens/ui2/parts/tones";
 
-/** Texto introdutório de cada cartão da página (idêntico ao Paces). */
+/** Texto introdutório de cada cartão da página (idêntico ao Spark). */
 export const PLACEHOLDER_COPY = {
   intro:
     "In the example below, we take a typical card component and recreate it with placeholders applied to create a “loading card”. Size and proportions are the same between the two.",

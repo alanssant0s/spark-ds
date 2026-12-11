@@ -5,7 +5,7 @@ const VIEW_H = 22;
 const CORNER = 3;
 const LOGO_FONT = 8;
 
-/** Logos vetoriais simplificados com tokens (o Paces usa SVGs externos de cada bandeira). */
+/** Logos vetoriais simplificados com tokens (o Spark usa SVGs externos de cada bandeira). */
 function BrandShape({ brand }: { brand: PaymentBrand }) {
   switch (brand) {
     case "visa":

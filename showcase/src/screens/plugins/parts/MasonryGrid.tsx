@@ -1,6 +1,6 @@
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-/** Colunas por largura de viewport (`md:w-1/2`, `xl:w-1/4` do Paces). */
+/** Colunas por largura de viewport (`md:w-1/2`, `xl:w-1/4` do Spark). */
 const COLUMN_BREAKPOINTS: readonly { minWidth: number; columns: number }[] = [
   { minWidth: 1280, columns: 4 },
   { minWidth: 768, columns: 2 },

@@ -9,7 +9,7 @@ const variantClass: Record<BreadcrumbVariant, string> = {
 };
 
 /**
- * Trilha de navegação do Paces (`ol` com chevrons e ícone opcional).
+ * Trilha de navegação do Spark (`ol` com chevrons e ícone opcional).
  * O `Breadcrumb` do DS usa "›" e não aceita ícones, então este bloco é local.
  */
 export function BreadcrumbTrail({

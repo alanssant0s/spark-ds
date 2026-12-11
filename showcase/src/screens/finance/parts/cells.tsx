@@ -9,7 +9,7 @@ export function DateTimeCell({ iso }: { iso: string }) {
   );
 }
 
-/** Cor de título forte do Paces (`text-default-900`, #313a46); `surface-tile-3` resolve para o mesmo tom (ver Pedidos ao DS). */
+/** Cor de título forte do Spark (`text-default-900`, #313a46); `surface-tile-3` resolve para o mesmo tom (ver Pedidos ao DS). */
 export const STRONG_INK_CLASS = "text-ds-surface-tile-3";
 
 /** Texto em destaque (IDs e títulos principais das linhas): semibold em Nunito (padrão) ou Google Sans. */

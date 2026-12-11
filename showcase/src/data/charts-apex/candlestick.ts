@@ -65,7 +65,7 @@ const SHARED_DATA_1: SeriesData = [
   { x: 1538884800000, y: [6604.98, 6606, 6604.07, 6606] },
 ];
 
-/** Gráficos de `charts-apex-candlestick` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-candlestick` (Spark), na ordem do original. */
 export const candlestickCharts: ChartSpec[] = [
   {
     id: "simple-candlestick",

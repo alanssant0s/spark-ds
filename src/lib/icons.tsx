@@ -218,7 +218,7 @@ export function ChevronDownGlyph({ className }: { className?: string }) {
 }
 
 /**
- * Seta do menu lateral do Paces (`.menu-arrow`): chevron para baixo, 1em,
+ * Seta do menu lateral do Spark (`.menu-arrow`): chevron para baixo, 1em,
  * cor atual sem esmaecer, gira 180° quando o grupo está aberto.
  */
 export function NavArrowGlyph({ open = false, className }: { open?: boolean; className?: string }) {

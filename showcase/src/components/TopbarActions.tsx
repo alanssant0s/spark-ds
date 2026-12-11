@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ChevronDownGlyph, DropdownMenu, type DropdownItem, type DsTheme } from "@ds";
 import { Icon } from "./Icon";
 
-/** Botão redondo só de ícone (22px), igual aos `.topbar-link` do Paces. */
+/** Botão redondo só de ícone (22px), igual aos `.topbar-link` do Spark. */
 function TopbarIconButton({
   icon,
   label,
@@ -12,7 +12,7 @@ function TopbarIconButton({
   icon: string;
   label: string;
   onClick?: () => void;
-  /** 34px de largura (sol e apps no Paces); os demais têm 32px. */
+  /** 34px de largura (sol e apps no Spark); os demais têm 32px. */
   wide?: boolean;
 }) {
   return (
@@ -207,7 +207,7 @@ export function TopbarTrailing() {
   );
 }
 
-/** Itens do menu da conta, na ordem e com os ícones do Paces. */
+/** Itens do menu da conta, na ordem e com os ícones do Spark. */
 export function buildUserMenu(navigate: Navigate): { title: ReactNode; items: DropdownItem[] } {
   const item = (id: string, label: string, icon: string, slug?: string, extra?: Partial<DropdownItem>): DropdownItem => ({
     id,

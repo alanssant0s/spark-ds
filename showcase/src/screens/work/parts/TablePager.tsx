@@ -10,7 +10,7 @@ export type TablePagerProps = {
 const BUTTON_BASE =
   "inline-flex size-7.5 items-center justify-center rounded-ds-xs border font-ds-text text-ds-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary-focus disabled:cursor-not-allowed disabled:opacity-50";
 
-/** Paginação do rodapé de tabelas do Paces: quadrados de 30px, raio 4px, seta + números. */
+/** Paginação do rodapé de tabelas do Spark: quadrados de 30px, raio 4px, seta + números. */
 export function TablePager({ page, totalPages, onPageChange }: TablePagerProps) {
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
   return (

@@ -1,7 +1,7 @@
 import { affix } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-range` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-range` (Spark), na ordem do original. */
 export const rangeCharts: ChartSpec[] = [
   {
     id: "basic-range",

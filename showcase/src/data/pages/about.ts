@@ -1,4 +1,4 @@
-/** Dados da página `pages-about-us` (texto do Paces). */
+/** Dados da página `pages-about-us` (texto do Spark). */
 
 export type AboutService = {
   id: string;

@@ -2,7 +2,7 @@ export type GiftCardType = "Digital" | "Physical";
 export type GiftCardStatus = "Active" | "Redeemed" | "Pending" | "Expired";
 
 export type GiftCardRow = {
-  /** O Paces repete códigos em linhas diferentes, então a chave é separada. */
+  /** O Spark repete códigos em linhas diferentes, então a chave é separada. */
   id: string;
   code: string;
   recipient: { name: string; email: string };

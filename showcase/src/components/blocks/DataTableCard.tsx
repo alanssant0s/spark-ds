@@ -22,7 +22,7 @@ export type DataTableCardProps<T> = {
 };
 
 /**
- * Cartão de dados do Paces: busca + ação primária + filtros, tabela e rodapé
+ * Cartão de dados do Spark: busca + ação primária + filtros, tabela e rodapé
  * "Showing 1 to 10 of N records" com pager. Estado de busca e página é interno.
  */
 export function DataTableCard<T>({

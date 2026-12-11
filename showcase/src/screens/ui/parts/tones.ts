@@ -1,7 +1,7 @@
 import type { ButtonTone, Tone } from "../../../data/ui/tones";
 
 /**
- * Classes de cada tom do Paces mapeadas para tokens `ds-*`.
+ * Classes de cada tom do Spark mapeadas para tokens `ds-*`.
  * Strings completas (não montadas) para o Tailwind enxergar cada utilitário.
  * `dark` usa `ds-ink` e `light` usa `ds-surface-pearl`, como o tema.
  */
@@ -19,7 +19,7 @@ export const toneSolid: Record<ButtonTone, string> = {
   dark: "border-transparent bg-ds-ink text-ds-on-primary",
 };
 
-/** `light` com texto `text-default-700` (cinza), como nos botões de dropdown do Paces. */
+/** `light` com texto `text-default-700` (cinza), como nos botões de dropdown do Spark. */
 export const LIGHT_SOLID_MUTED_TEXT = "border-transparent bg-ds-surface-pearl text-ds-ink-muted-80";
 
 /** Hover do estilo sólido. */

@@ -1,7 +1,7 @@
 import type { PhotoKey } from "./types";
 
 /**
- * Nome associado a cada foto do tema. O Paces mostra só a foto em várias colunas
+ * Nome associado a cada foto do tema. O Spark mostra só a foto em várias colunas
  * ("Assigned", pilhas de avatares); aqui o nome vira as iniciais do `Avatar`.
  */
 export const PEOPLE: Record<PhotoKey, string> = {

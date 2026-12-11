@@ -28,7 +28,7 @@ const roundCloseClass: Record<Tone, string> = {
 };
 
 /**
- * Alerta plano do Paces: `bg-*\/15` ou sólido, texto no tom, `rounded px-4 py-3`.
+ * Alerta plano do Spark: `bg-*\/15` ou sólido, texto no tom, `rounded px-4 py-3`.
  * O `Alert` do DS tem ícone de status e bordas próprias, por isso este bloco é local.
  */
 export function ToneAlert({ tone, appearance = "soft", dismiss, className, children }: ToneAlertProps) {

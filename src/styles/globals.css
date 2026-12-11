@@ -9,7 +9,7 @@
 
 /**
  * Spark logo tile. Solid dark on light surfaces; translucent white on dark ones
- * (dark theme, semi-dark chrome, and the always-dark Paces sidebar).
+ * (dark theme, semi-dark chrome, and the always-dark Spark sidebar).
  */
 :root {
   --ds-logo-tile: #1e1f27;
@@ -17,7 +17,7 @@
 
 [data-ds-theme="dark"],
 [data-ds-theme="semi-dark"] .ds-shell-chrome,
-[data-ds-brand="paces"]:not([data-ds-theme="semi-dark"]) .ds-sidenav {
+[data-ds-brand="spark"]:not([data-ds-theme="semi-dark"]) .ds-sidenav {
   --ds-logo-tile: rgb(255 255 255 / 0.12);
 }
 

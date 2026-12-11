@@ -42,7 +42,7 @@ export type ListRowClassOptions = {
   className?: string;
 };
 
-/** Classes de uma linha (`px-4 py-2.5`) com os estados ativo/desabilitado do Paces. */
+/** Classes de uma linha (`px-4 py-2.5`) com os estados ativo/desabilitado do Spark. */
 export function listRowClass({ state = "default", interactive = false, className }: ListRowClassOptions = {}): string {
   return cn(
     "flex items-center gap-1.25 px-4 py-2.5 text-left",

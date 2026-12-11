@@ -1,6 +1,6 @@
 import type { Tone } from "@/data/ecommerce/types";
 
-/** Texto pequeno do Paces (`text-2xs`, 11px). */
+/** Texto pequeno do Spark (`text-2xs`, 11px). */
 export const TEXT_2XS_CLASS = "text-[11px] leading-normal";
 
 /** Fundo suave + texto do tom (badges, ícones em círculo claro). */

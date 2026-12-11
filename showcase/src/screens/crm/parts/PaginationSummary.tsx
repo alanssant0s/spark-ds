@@ -6,7 +6,7 @@ export type PaginationSummaryProps = {
   noun: string;
 };
 
-/** "Showing **1** to **8** of **11** Deals": números em semibold, resto em `ink-muted-48` (`text-default-400` do Paces). */
+/** "Showing **1** to **8** of **11** Deals": números em semibold, resto em `ink-muted-48` (`text-default-400` do Spark). */
 export function PaginationSummary({ page, pageSize, total, noun }: PaginationSummaryProps) {
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);

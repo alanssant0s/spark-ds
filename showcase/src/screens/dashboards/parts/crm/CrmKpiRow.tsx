@@ -9,7 +9,7 @@ import {
   buildCrmBarsSparkline,
   buildQualifiedRadial,
 } from "../../charts/crmCharts";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 import { CrmKpiCard, type CrmKpiVariant } from "./CrmKpiCard";
 
 const CHART_WIDTH_CLASS = "w-full max-w-36";
@@ -18,18 +18,18 @@ function renderChart(kpi: CrmKpi): ReactNode {
   switch (kpi.chart) {
     case "radial":
       return (
-        <PacesChart type="radialBar" series={[QUALIFIED_LEADS_PERCENT]} height={QUALIFIED_RADIAL_SIZE} build={buildQualifiedRadial} />
+        <SparkChart type="radialBar" series={[QUALIFIED_LEADS_PERCENT]} height={QUALIFIED_RADIAL_SIZE} build={buildQualifiedRadial} />
       );
     case "bars":
       return (
         <div className={CHART_WIDTH_CLASS}>
-          <PacesChart type="bar" series={[{ name: "Revenue", data: REVENUE_BARS_SPARKLINE }]} height={CRM_BARS_HEIGHT} build={buildCrmBarsSparkline} />
+          <SparkChart type="bar" series={[{ name: "Revenue", data: REVENUE_BARS_SPARKLINE }]} height={CRM_BARS_HEIGHT} build={buildCrmBarsSparkline} />
         </div>
       );
     case "area":
       return (
         <div className={CHART_WIDTH_CLASS}>
-          <PacesChart
+          <SparkChart
             type="area"
             series={[{ name: kpi.label, data: kpi.id === "leads" ? LEADS_SPARKLINE : DEALS_SPARKLINE }]}
             height={CRM_SPARKLINE_HEIGHT}

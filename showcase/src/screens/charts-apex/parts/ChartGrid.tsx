@@ -34,7 +34,7 @@ export type ChartGridProps = {
   items: readonly GridEntry[];
 };
 
-/** Grade de cartões de gráfico: 1 coluna, 2 a partir de `xl`, como no Paces. */
+/** Grade de cartões de gráfico: 1 coluna, 2 a partir de `xl`, como no Spark. */
 export function ChartGrid({ items }: ChartGridProps) {
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">

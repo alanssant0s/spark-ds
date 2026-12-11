@@ -23,7 +23,7 @@ export type OffcanvasExample = {
   button: string;
   title: string;
   side: OffcanvasSide;
-  /** Fundo escurecido (default no Paces). */
+  /** Fundo escurecido (default no Spark). */
   backdrop?: boolean;
   /** Permite rolar o `<body>` com o painel aberto. */
   bodyScroll?: boolean;

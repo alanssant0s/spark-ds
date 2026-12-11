@@ -1,4 +1,4 @@
-/** Tons semânticos do Paces usados em ícones, barras e textos dos dashboards. */
+/** Tons semânticos do Spark usados em ícones, barras e textos dos dashboards. */
 export type Tone = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "dark";
 
 export type DeltaDirection = "up" | "down";

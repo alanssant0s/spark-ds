@@ -1,4 +1,4 @@
-/** Países do seletor de checkout (mesma lista do Paces). */
+/** Países do seletor de checkout (mesma lista do Spark). */
 export const COUNTRIES: readonly string[] = [
   "Afghanistan",
   "Albania",

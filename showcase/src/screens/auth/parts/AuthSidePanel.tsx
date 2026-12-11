@@ -6,7 +6,7 @@ type AuthSidePanelProps = {
 };
 
 /**
- * Painel lateral das variantes card/split. No Paces é uma foto com gradiente escuro por cima;
+ * Painel lateral das variantes card/split. No Spark é uma foto com gradiente escuro por cima;
  * aqui o fundo é um degradê de tokens (primária → secundária) com o mesmo véu escuro e a arte de cápsulas.
  */
 export function AuthSidePanel({ className }: AuthSidePanelProps) {

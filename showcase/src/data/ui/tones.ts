@@ -1,4 +1,4 @@
-/** Cores semânticas do Paces usadas pelos catálogos de Base UI. */
+/** Cores semânticas do Spark usadas pelos catálogos de Base UI. */
 export const TONES = [
   "primary",
   "secondary",
@@ -27,8 +27,8 @@ export const TONE_LABEL: Record<ButtonTone, string> = {
   dark: "Dark",
 };
 
-/** Default + os 8 tons (cartões "solid" do Paces). */
+/** Default + os 8 tons (cartões "solid" do Spark). */
 export const TONES_WITH_DEFAULT: readonly ButtonTone[] = ["default", ...TONES];
 
-/** Tons sem `light` (cartões soft / ghost / lighten do Paces). */
+/** Tons sem `light` (cartões soft / ghost / lighten do Spark). */
 export const TONES_WITHOUT_LIGHT: readonly Tone[] = TONES.filter((tone) => tone !== "light");

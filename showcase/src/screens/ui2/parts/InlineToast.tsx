@@ -33,7 +33,7 @@ const surfaceClass: Record<InlineToastVariant, string> = {
 };
 
 /**
- * Toast estático do Paces (renderizado na página, não flutuante) com botão de fechar.
+ * Toast estático do Spark (renderizado na página, não flutuante) com botão de fechar.
  * O `Toast` do DS é um portal fixo na tela, então os exemplos de catálogo usam este.
  */
 export function InlineToast({

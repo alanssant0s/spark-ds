@@ -51,7 +51,7 @@ export const LINK_ALERTS: readonly LinkAlertSpec[] = [
 
 export type RichAlertSpec = {
   tone: Tone;
-  /** Ícone à esquerda; o primeiro cartão do Paces não tem. */
+  /** Ícone à esquerda; o primeiro cartão do Spark não tem. */
   icon?: string;
   title: string;
   body: string;

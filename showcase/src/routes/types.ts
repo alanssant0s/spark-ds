@@ -23,7 +23,7 @@ export type RouteDefinition = {
   shell?: RouteShellOptions;
   /** Substitui o título derivado da sidebar. */
   title?: string;
-  /** Substitui o breadcrumb derivado da sidebar (sem o item inicial "Paces"). */
+  /** Substitui o breadcrumb derivado da sidebar (sem o item inicial "Spark"). */
   breadcrumb?: string[];
 };
 

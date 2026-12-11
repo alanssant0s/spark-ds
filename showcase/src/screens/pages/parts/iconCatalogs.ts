@@ -9,7 +9,7 @@ export type IconCatalogSource = {
   /** Chave de cache do carregamento (um conjunto é registrado uma única vez). */
   key: string;
   load: () => Promise<{ default: IconifyJSON }>;
-  /** Mantém só os ícones da variante exibida no Paces (ex.: solar duotone). */
+  /** Mantém só os ícones da variante exibida no Spark (ex.: solar duotone). */
   includes: (iconName: string) => boolean;
 };
 

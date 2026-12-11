@@ -15,7 +15,7 @@ export type ListFilter<T> = {
   placeholder: string;
   /** Ícone Iconify dentro do campo (ex.: `tabler:tag`). */
   icon?: string;
-  /** Largura do campo (classe Tailwind), medida no Paces; padrão `w-37`. */
+  /** Largura do campo (classe Tailwind), medida no Spark; padrão `w-37`. */
   width?: string;
   options: ListFilterOption[];
   test: (row: T, value: string) => boolean;
@@ -45,19 +45,19 @@ export type ListCardProps<T> = {
   filterLabel?: boolean;
   /** Bloco no topo do cartão, acima da barra de busca (resumos, títulos). */
   header?: ReactNode;
-  /** Seletor de linhas por página (algumas páginas do Paces não o têm). */
+  /** Seletor de linhas por página (algumas páginas do Spark não o têm). */
   showPageSize?: boolean;
   /** Menos padding horizontal nas células, para tabelas com muitas colunas. */
   dense?: boolean;
 };
 
 const ALL_VALUE = "";
-/** O cabeçalho das tabelas do Paces tem 50px de altura (o `Table` do DS usa a altura do conteúdo). */
+/** O cabeçalho das tabelas do Spark tem 50px de altura (o `Table` do DS usa a altura do conteúdo). */
 const HEADER_HEIGHT_CLASS = "h-12.5";
 const DEFAULT_FILTER_ICON = "tabler:filter";
 
 /**
- * Cartão de listagem do Paces: busca, "Delete" ao selecionar, filtros, seletor de
+ * Cartão de listagem do Spark: busca, "Delete" ao selecionar, filtros, seletor de
  * linhas por página, tabela e rodapé "Showing x to y of n {noun}" com pager.
  * Substitui o `DataTableCard` para suportar seleção em massa e o substantivo do rodapé.
  */

@@ -26,7 +26,7 @@ function validate(rule: FieldRule, value: FieldValue): string | null {
 }
 
 /**
- * Validação do lado do cliente no estilo "was-validated" do Bootstrap/Paces:
+ * Validação do lado do cliente no estilo "was-validated" do Bootstrap/Spark:
  * nada é marcado até o primeiro envio; depois cada campo revalida a cada mudança.
  */
 export function useFormValidation<K extends string>(

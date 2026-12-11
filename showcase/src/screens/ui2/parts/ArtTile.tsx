@@ -1,6 +1,6 @@
 import { cn } from "@ds/lib/cn";
 
-/** Miniatura vetorial (substitui as fotos do Paces); o raio e o tamanho vêm de `className`. */
+/** Miniatura vetorial (substitui as fotos do Spark); o raio e o tamanho vêm de `className`. */
 export function ArtTile({ className }: { className?: string }) {
   return (
     <svg

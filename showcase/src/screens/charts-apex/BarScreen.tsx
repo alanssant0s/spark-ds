@@ -3,7 +3,7 @@ import { ChartGrid, chartItem } from "./parts/ChartGrid";
 
 const ITEMS = barCharts.map(chartItem);
 
-/** Paces: charts-apex-bar. */
+/** Spark: charts-apex-bar. */
 export default function BarScreen() {
   return <ChartGrid items={ITEMS} />;
 }

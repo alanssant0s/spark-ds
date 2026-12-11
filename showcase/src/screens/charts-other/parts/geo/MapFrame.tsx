@@ -14,7 +14,7 @@ type MapFrameProps = {
 
 const TOOLTIP_OFFSET = 12;
 
-/** Altura dos mapas no tema Paces (px); o SVG escala dentro dela mantendo a proporção. */
+/** Altura dos mapas no tema Spark (px); o SVG escala dentro dela mantendo a proporção. */
 export const MAP_HEIGHT_PX = 400;
 
 /** Contêiner de mapas SVG com tooltip flutuante que segue o cursor (o `tooltip` do ECharts). */

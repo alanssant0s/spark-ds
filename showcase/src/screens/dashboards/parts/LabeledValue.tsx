@@ -9,7 +9,7 @@ export type LabeledValueProps = {
   className?: string;
 };
 
-/** Par "rótulo cinza + valor" usado nas linhas de lista do Paces. */
+/** Par "rótulo cinza + valor" usado nas linhas de lista do Spark. */
 export function LabeledValue({ label, children, strong = false, className }: LabeledValueProps) {
   return (
     <div className={cn("shrink-0 font-ds-text text-ds-caption", className)}>

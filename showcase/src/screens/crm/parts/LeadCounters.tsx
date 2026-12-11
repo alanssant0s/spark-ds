@@ -3,7 +3,7 @@ import { cn } from "@ds/lib/cn";
 import { LEAD_COUNTERS } from "@/data/crm/kpis";
 import { TONE_TEXT } from "./tone";
 
-/** Separa "469.20 k" em número e sufixo para renderizar o número isolado, como no Paces. */
+/** Separa "469.20 k" em número e sufixo para renderizar o número isolado, como no Spark. */
 function splitUnit(value: string): { amount: string; unit: string } {
   const [amount = "", ...rest] = value.split(" ");
   return { amount, unit: rest.join(" ") };

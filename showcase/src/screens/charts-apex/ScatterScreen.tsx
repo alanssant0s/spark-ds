@@ -3,7 +3,7 @@ import { ChartGrid, chartItem } from "./parts/ChartGrid";
 
 const ITEMS = scatterCharts.map(chartItem);
 
-/** Paces: charts-apex-scatter. */
+/** Spark: charts-apex-scatter. */
 export default function ScatterScreen() {
   return <ChartGrid items={ITEMS} />;
 }

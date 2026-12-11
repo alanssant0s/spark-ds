@@ -27,7 +27,7 @@ type ApexPanelProps = {
   height: number;
 };
 
-/** Um painel Apex: converte a paleta do documento em papéis de cor do Paces e delega ao `ApexChart`. */
+/** Um painel Apex: converte a paleta do documento em papéis de cor do Spark e delega ao `ApexChart`. */
 export function ApexPanel({ panel, height }: ApexPanelProps) {
   const { buildOptions } = panel;
   const resolveOptions = useCallback(

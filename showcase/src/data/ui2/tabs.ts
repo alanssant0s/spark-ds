@@ -281,7 +281,7 @@ export const CARD_TABS: readonly TabItemData[] = [
 
 export const CARD_TABS_DEFAULT_ID = "accounts";
 
-/** Cartões de abas (ordem do Paces: duas colunas, linha a linha). */
+/** Cartões de abas (ordem do Spark: duas colunas, linha a linha). */
 export const TAB_GROUPS: readonly TabGroupConfig[] = [
   {
     title: "Default Tabs",

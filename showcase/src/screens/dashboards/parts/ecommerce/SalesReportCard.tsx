@@ -5,13 +5,13 @@ import { SALES_REPORT_SERIES } from "@/data/dashboards/chartSeries";
 import { SALES_PERIOD_TABS, SALES_SUMMARY, type SalesPeriod } from "@/data/dashboards/ecommerce";
 import { SALES_REPORT_HEIGHT, buildEcommerceSalesReport } from "../../charts/ecommerceCharts";
 import { HeaderTabs } from "../HeaderTabs";
-import { PacesChart, type PacesChartBuilder } from "../PacesChart";
+import { SparkChart, type SparkChartBuilder } from "../SparkChart";
 
 const PERIOD_ITEMS = SALES_PERIOD_TABS.map((tab) => ({ id: tab.id, label: tab.label }));
 
 export type SalesReportCardProps = {
   height?: number;
-  build?: PacesChartBuilder;
+  build?: SparkChartBuilder;
 };
 
 /** Relatório de vendas: abas de período, três totais e gráfico de receita x pedidos. */
@@ -45,7 +45,7 @@ export function SalesReportCard({ height = SALES_REPORT_HEIGHT, build = buildEco
             Property PS007 is not receiving hits. Either your site is not receiving any sessions.
           </p>
         </div>
-        <PacesChart type="line" series={SALES_REPORT_SERIES} height={height} build={build} />
+        <SparkChart type="line" series={SALES_REPORT_SERIES} height={height} build={build} />
       </div>
     </Card>
   );

@@ -15,13 +15,13 @@ import { Icon } from "@/components/Icon";
 import { brandAccentStyle } from "../lib";
 import { Section, SectionHeading } from "./Section";
 
-const INITIAL_BRAND: DsBrand = "paces";
+const INITIAL_BRAND: DsBrand = "spark";
 const SPARKLINE_POINTS = [12, 18, 14, 26, 22, 34, 30, 42];
 const PLAN_PROGRESS = 72;
 
 /**
  * Seletor ao vivo: o wrapper recebe `data-ds-brand` / `data-ds-theme`, então só ele troca de marca
- * (o restante da landing continua no Paces).
+ * (o restante da landing continua no Spark).
  */
 export function LandingBrands() {
   const [brand, setBrand] = useState<DsBrand>(INITIAL_BRAND);

@@ -12,7 +12,7 @@ const surfaceClass: Record<CardSurface, string> = {
 /** Texto pequeno e apagado (`text-2xs text-default-400`). */
 export const SMALL_MUTED_CLASS = "text-[11px] text-ds-ink-muted-48";
 
-export type PacesCardProps = {
+export type SparkCardProps = {
   surface?: CardSurface;
   /** Utilitários de borda e raio (strings completas). */
   className?: string;
@@ -20,20 +20,20 @@ export type PacesCardProps = {
 };
 
 /**
- * Cartão cru do Paces (`.card`): sombra leve, sem borda por padrão, fundo por tom.
+ * Cartão cru do Spark (`.card`): sombra leve, sem borda por padrão, fundo por tom.
  * O `Card` do DS sempre desenha borda e fundo próprios, o que conflita com os cartões coloridos.
  */
-export function PacesCard({ surface = "default", className, children }: PacesCardProps) {
+export function SparkCard({ surface = "default", className, children }: SparkCardProps) {
   return (
     <div className={cn("flex min-w-0 flex-col rounded-ds-xs shadow-[var(--shadow-ds-product)]", surfaceClass[surface], className)}>{children}</div>
   );
 }
 
-export function PacesCardBody({ className, children }: { className?: string; children: ReactNode }) {
+export function SparkCardBody({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("flex-1 p-5", className)}>{children}</div>;
 }
 
-export type PacesCardHeaderProps = {
+export type SparkCardHeaderProps = {
   /** Cabeçalho em bloco (título + subtítulo) em vez de linha com ferramentas. */
   block?: boolean;
   dashed?: boolean;
@@ -41,7 +41,7 @@ export type PacesCardHeaderProps = {
   children: ReactNode;
 };
 
-export function PacesCardHeader({ block = false, dashed = true, className, children }: PacesCardHeaderProps) {
+export function SparkCardHeader({ block = false, dashed = true, className, children }: SparkCardHeaderProps) {
   return (
     <header
       className={cn(
@@ -57,7 +57,7 @@ export function PacesCardHeader({ block = false, dashed = true, className, child
   );
 }
 
-export function PacesCardFooter({ children }: { children: ReactNode }) {
+export function SparkCardFooter({ children }: { children: ReactNode }) {
   return <footer className="border-t border-ds-hairline px-5 py-3.75">{children}</footer>;
 }
 

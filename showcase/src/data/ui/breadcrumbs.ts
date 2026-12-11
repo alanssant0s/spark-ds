@@ -8,7 +8,7 @@ export type BreadcrumbVariant = "plain" | "tinted";
 
 export type BreadcrumbExample = {
   crumbs: readonly BreadcrumbCrumb[];
-  /** Classes do ícone do primeiro item (tamanho e margem variam no Paces). */
+  /** Classes do ícone do primeiro item (tamanho e margem variam no Spark). */
   iconClassName?: string;
 };
 

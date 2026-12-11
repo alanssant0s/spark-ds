@@ -33,7 +33,7 @@ const LIST_BORDER: Record<SortableVariant, string> = {
 };
 
 /**
- * Lista ordenável aninhada (equivalente ao `nested-sortable` do Paces).
+ * Lista ordenável aninhada (equivalente ao `nested-sortable` do Spark).
  * Arrastar usa drag and drop nativo; os botões de seta fazem o mesmo por teclado.
  */
 export function SortableList({ initialNodes, variant = "plain" }: SortableListProps) {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Variações de grade usadas nas páginas de gráficos do Paces. */
+/** Variações de grade usadas nas páginas de gráficos do Spark. */
 export type ChartGridLayout = "two-columns-xl" | "two-columns" | "single";
 
 const GRID_CLASSES: Record<ChartGridLayout, string> = {

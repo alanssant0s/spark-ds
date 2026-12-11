@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { DASH_REVENUE_SERIES, OVERVIEW_METRICS, OVERVIEW_RANGES, type OverviewMetric } from "@/data/dashboards/crm";
 import { DASH_REVENUE_HEIGHT, buildDashRevenue } from "../../charts/crmCharts";
 import { cn } from "@ds/lib/cn";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 import { TEXT_TONE } from "../tones";
 
 const DEFAULT_RANGE = "1y";
@@ -73,7 +73,7 @@ export function OverviewCard() {
           </Button>
         </div>
         <div className="xl:col-span-2">
-          <PacesChart type="line" series={DASH_REVENUE_SERIES} height={DASH_REVENUE_HEIGHT} build={buildDashRevenue} />
+          <SparkChart type="line" series={DASH_REVENUE_SERIES} height={DASH_REVENUE_HEIGHT} build={buildDashRevenue} />
         </div>
       </div>
     </Card>

@@ -14,7 +14,7 @@ const IMAGE_CLASS = { plain: "size-5", boxed: "size-5", tile: "size-12.5 rounded
 
 export type BrandLogoProps = {
   brand: BrandKey;
-  /** `plain` = só o ícone; `boxed` = círculo tracejado do Paces; `tile` = quadrado grande dos cartões de empresa. */
+  /** `plain` = só o ícone; `boxed` = círculo tracejado do Spark; `tile` = quadrado grande dos cartões de empresa. */
   variant?: "plain" | "boxed" | "tile";
   className?: string;
 };

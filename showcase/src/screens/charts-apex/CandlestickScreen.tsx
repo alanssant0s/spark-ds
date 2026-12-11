@@ -12,7 +12,7 @@ const ITEMS: GridEntry[] = [
   chartItem(pickSpec(candlestickCharts, "candlestick-with-line")),
 ];
 
-/** Paces: charts-apex-candlestick. */
+/** Spark: charts-apex-candlestick. */
 export default function CandlestickScreen() {
   return <ChartGrid items={ITEMS} />;
 }

@@ -11,7 +11,7 @@ export type ToneButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "cla
   children: ReactNode;
 };
 
-/** `Button` do DS (primário) pintado com qualquer cor contextual do Paces. */
+/** `Button` do DS (primário) pintado com qualquer cor contextual do Spark. */
 export function ToneButton({ tone = "primary", size = "md", className, children, ...rest }: ToneButtonProps) {
   return (
     <Button variant="primary" size={size} className={cn("border border-transparent", toneButton[tone], className)} {...rest}>

@@ -1,4 +1,4 @@
-/** Título e breadcrumb de cada página, copiados do Paces (gerado por .tasks/.../scrape-meta.mjs). */
+/** Título e breadcrumb de cada página, copiados do Spark (gerado por .tasks/.../scrape-meta.mjs). */
 export type PageMeta = { title: string; breadcrumb: string[] };
 
 export const PAGE_META: Record<string, PageMeta> = {

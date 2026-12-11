@@ -7,7 +7,7 @@ const ITEMS: GridEntry[] = [
   { id: "dynamic-loaded", card: <DynamicColumnCard /> },
 ];
 
-/** Paces: charts-apex-column. */
+/** Spark: charts-apex-column. */
 export default function ColumnScreen() {
   return <ChartGrid items={ITEMS} />;
 }

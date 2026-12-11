@@ -16,7 +16,7 @@ const THICKNESS_CLASS = { sm: "h-1.25", md: "h-1.5" } as const;
 
 const MAX_PERCENT = 100;
 
-/** Barra fina de progresso em qualquer tom do Paces (o `ProgressBar` do DS só tem 4 tons). */
+/** Barra fina de progresso em qualquer tom do Spark (o `ProgressBar` do DS só tem 4 tons). */
 export function ToneProgress({ value, tone, label, thickness = "md", className }: ToneProgressProps) {
   const clamped = Math.max(0, Math.min(MAX_PERCENT, value));
   return (

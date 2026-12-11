@@ -7,7 +7,7 @@ import { MilestoneNotice } from "../MilestoneNotice";
 import { TEXT_TONE } from "../tones";
 import { WorldMap } from "../WorldMap";
 
-/** Altura do contêiner do mapa no Paces. */
+/** Altura do contêiner do mapa no Spark. */
 const MAP_HEIGHT = 206;
 
 const MENU_ITEMS = [

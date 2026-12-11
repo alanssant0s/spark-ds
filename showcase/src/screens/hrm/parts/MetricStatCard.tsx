@@ -7,7 +7,7 @@ const TREND_ICON: Record<Exclude<MetricTrend, "flat">, { name: string; className
   down: { name: "tabler:arrow-down", className: "text-ds-danger" },
 };
 
-/** Cartão de KPI do Paces: círculo com ícone, valor + variação nas pontas e legenda. */
+/** Cartão de KPI do Spark: círculo com ícone, valor + variação nas pontas e legenda. */
 export function MetricStatCard({ stat }: { stat: MetricStat }) {
   const trend = stat.trend === "flat" ? null : TREND_ICON[stat.trend];
   return (

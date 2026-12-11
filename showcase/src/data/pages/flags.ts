@@ -1,4 +1,4 @@
-/** Lista de países da página `icons-flags` do Paces (nome + código ISO 3166-1 alfa-2). */
+/** Lista de países da página `icons-flags` do Spark (nome + código ISO 3166-1 alfa-2). */
 export type FlagCountry = {
   name: string;
   /** Código ISO alfa-2 em minúsculas, igual ao nome do arquivo do SVG. */

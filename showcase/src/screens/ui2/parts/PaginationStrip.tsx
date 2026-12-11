@@ -60,7 +60,7 @@ export type PaginationStripProps = Omit<PaginationStripConfig, "id"> & {
 };
 
 /**
- * Faixa de paginação do Paces (junta, em caixas ou arredondada).
+ * Faixa de paginação do Spark (junta, em caixas ou arredondada).
  * O `Pagination` do DS só tem o "pager" compacto, por isso esta versão local.
  */
 export function PaginationStrip({

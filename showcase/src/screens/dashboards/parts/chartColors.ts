@@ -1,7 +1,7 @@
 import type { ChartPalette } from "@/components/charts/useDocumentPalette";
 
-/** Nomes de cor do tema Paces (`chart-primary`, `chart-alpha`...), resolvidos a partir dos tokens `ds-*`. */
-export type PacesChartColors = {
+/** Nomes de cor do tema Spark (`chart-primary`, `chart-alpha`...), resolvidos a partir dos tokens `ds-*`. */
+export type SparkChartColors = {
   primary: string;
   secondary: string;
   /** Verde (`chart-alpha`). */
@@ -23,7 +23,7 @@ export type PacesChartColors = {
 };
 
 const FALLBACK_COLOR = "#000000";
-/** Laranja `chart-zeta` do Paces: o DS ainda não tem token de cor para ele (ver pedidos ao DS). */
+/** Laranja `chart-zeta` do Spark: o DS ainda não tem token de cor para ele (ver pedidos ao DS). */
 const CHART_ZETA_FALLBACK = "#db9052";
 
 function readToken(name: string, fallback: string = FALLBACK_COLOR): string {
@@ -31,8 +31,8 @@ function readToken(name: string, fallback: string = FALLBACK_COLOR): string {
   return value || fallback;
 }
 
-/** Converte a paleta do showcase para os nomes usados nas opções originais do Paces. */
-export function pacesChartColors(palette: ChartPalette): PacesChartColors {
+/** Converte a paleta do showcase para os nomes usados nas opções originais do Spark. */
+export function sparkChartColors(palette: ChartPalette): SparkChartColors {
   return {
     primary: palette.primary,
     secondary: palette.secondary,

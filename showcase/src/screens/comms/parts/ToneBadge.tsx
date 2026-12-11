@@ -8,7 +8,7 @@ export type ToneBadgeProps = {
   variant?: BadgeVariant;
   children: ReactNode;
   className?: string;
-  /** `badge-label` do Paces: padding 2px × 0.8em (rótulos de categoria/tag). */
+  /** `badge-label` do Spark: padding 2px × 0.8em (rótulos de categoria/tag). */
   label?: boolean;
 };
 
@@ -38,7 +38,7 @@ const SOFT: Record<ToneBadgeProps["tone"], string> = {
 
 const OUTLINE = "border border-ds-hairline bg-transparent text-ds-ink-muted-80";
 
-/** Badge do Paces: sólido, translúcido (`badge-label`) ou com contorno. */
+/** Badge do Spark: sólido, translúcido (`badge-label`) ou com contorno. */
 export function ToneBadge({ tone, variant = "solid", children, className, label = false }: ToneBadgeProps) {
   const toneClass = variant === "solid" ? SOLID[tone] : variant === "soft" ? SOFT[tone] : OUTLINE;
   return (

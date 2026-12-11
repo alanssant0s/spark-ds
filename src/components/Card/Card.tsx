@@ -14,7 +14,7 @@ export type CardProps = {
   children?: ReactNode;
 };
 
-/** Cartão padrão do Paces: borda fina, sombra leve, cabeçalho com divisor tracejado. */
+/** Cartão padrão do Spark: borda fina, sombra leve, cabeçalho com divisor tracejado. */
 export function Card({
   title,
   description,

@@ -18,7 +18,7 @@ export type StatCardProps = {
   density?: "comfortable" | "compact";
   /**
    * `stack` is the vertical card.
-   * `metric` matches the Paces attendance row: icon, value + delta, label.
+   * `metric` matches the Spark attendance row: icon, value + delta, label.
    */
   layout?: "stack" | "metric";
   selected?: boolean;

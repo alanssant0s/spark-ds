@@ -4,14 +4,14 @@ import { PROJECT_STATUS_LABELS, PROJECT_STATUS_SERIES } from "@/data/dashboards/
 import { STATUS_BREAKDOWN_MENU, STATUS_LEGEND } from "@/data/dashboards/projects";
 import { PROJECT_STATUS_HEIGHT, buildProjectStatus } from "../../charts/projectsCharts";
 import { CardMenu } from "../CardMenu";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 import { TEXT_TONE } from "../tones";
 
 /** "Project Status Breakdown": radialBar de quatro anéis com legenda numérica. */
 export function StatusBreakdownCard() {
   return (
     <Card className="h-full" bodyClassName="pt-0" title="Project Status Breakdown" actions={<CardMenu items={STATUS_BREAKDOWN_MENU} />}>
-      <PacesChart type="radialBar" series={PROJECT_STATUS_SERIES} height={PROJECT_STATUS_HEIGHT} build={buildProjectStatus} />
+      <SparkChart type="radialBar" series={PROJECT_STATUS_SERIES} height={PROJECT_STATUS_HEIGHT} build={buildProjectStatus} />
       <p className="sr-only">Series: {PROJECT_STATUS_LABELS.join(", ")}</p>
       <ul className="m-0 grid list-none grid-cols-1 gap-x-5 p-0 md:grid-flow-col md:grid-cols-2 md:grid-rows-2">
         {STATUS_LEGEND.map((item) => (

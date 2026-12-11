@@ -16,7 +16,7 @@ function toOptions(options: FilterSelectProps["options"]): SelectOption[] {
   return options.map((option) => (typeof option === "string" ? { value: option, label: option } : option));
 }
 
-/** Select de filtro com ícone, no estilo `input-icon-group` do Paces. O primeiro item limpa o filtro. */
+/** Select de filtro com ícone, no estilo `input-icon-group` do Spark. O primeiro item limpa o filtro. */
 export function FilterSelect({ icon, placeholder, options, value, onChange, className }: FilterSelectProps) {
   return (
     <div className={`relative ${className ?? "w-40"}`}>

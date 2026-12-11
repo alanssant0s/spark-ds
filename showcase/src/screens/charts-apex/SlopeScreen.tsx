@@ -3,7 +3,7 @@ import { ChartGrid, chartItem } from "./parts/ChartGrid";
 
 const ITEMS = slopeCharts.map(chartItem);
 
-/** Paces: charts-apex-slope. */
+/** Spark: charts-apex-slope. */
 export default function SlopeScreen() {
   return <ChartGrid items={ITEMS} />;
 }

@@ -1,5 +1,5 @@
 /**
- * Árvore da sidebar do Paces (extraída do HTML do tema).
+ * Árvore da sidebar do Spark (extraída do HTML do tema).
  * `slug` = nome da página original sem `.html`; é também o hash da rota.
  */
 export type NavNode = {

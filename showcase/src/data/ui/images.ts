@@ -22,7 +22,7 @@ export type ImageShapeSpec = {
   centered: boolean;
 };
 
-/** Imagem de estoque: ocupa a coluna, proporção 1200×750 do Paces. */
+/** Imagem de estoque: ocupa a coluna, proporção 1200×750 do Spark. */
 const STOCK_IMAGE = "w-full aspect-[1200/750]";
 /** Foto de usuário: 150×150 natural (160 com moldura `p-1` + borda). */
 const USER_IMAGE = "size-37.5";

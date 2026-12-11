@@ -1,6 +1,6 @@
 import { useId, type SVGProps } from "react";
 
-/** Brand colors, taken from the Paces theme the Spark shell is built on. */
+/** Brand colors, taken from the Spark theme the Spark shell is built on. */
 const SPARK_AMBER = "#f9bf59";
 const SPARK_PINK = "#f7577e";
 

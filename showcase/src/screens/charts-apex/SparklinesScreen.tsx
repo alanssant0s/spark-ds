@@ -22,7 +22,7 @@ const COLUMNS: TableColumn<SparklineRow>[] = [
   },
 ];
 
-/** Paces: charts-apex-sparklines. Três áreas em destaque e uma tabela com miniaturas. */
+/** Spark: charts-apex-sparklines. Três áreas em destaque e uma tabela com miniaturas. */
 export default function SparklinesScreen() {
   return (
     <Card flush>

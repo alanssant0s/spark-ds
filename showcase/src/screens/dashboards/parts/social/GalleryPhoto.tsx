@@ -1,6 +1,6 @@
 import { cn } from "@ds/lib/cn";
 
-/** Fotos da galeria do Paces copiadas para `public/images/gallery`. */
+/** Fotos da galeria do Spark copiadas para `public/images/gallery`. */
 export type GalleryPhotoId = 2 | 3 | 5 | 7 | 8 | 10 | 12;
 
 export type GalleryPhotoProps = {

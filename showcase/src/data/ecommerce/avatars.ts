@@ -1,4 +1,4 @@
-/** Foto (`public/images/users/user-N.jpg`) usada pelo tema Paces para cada pessoa das listagens. */
+/** Foto (`public/images/users/user-N.jpg`) usada pelo tema Spark para cada pessoa das listagens. */
 const AVATAR_PHOTO_BY_NAME: Readonly<Record<string, number>> = {
   "Otto Pacheco": 3,
   "Paulo Neri": 3,

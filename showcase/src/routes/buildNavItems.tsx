@@ -26,7 +26,7 @@ function toNavItem(node: NavNode, path: string, section: string | undefined, arg
   };
 }
 
-/** Converte a árvore do Paces nos itens do AppShell, preservando seções e subníveis. */
+/** Converte a árvore do Spark nos itens do AppShell, preservando seções e subníveis. */
 export function buildNavItems(args: BuildArgs): AppNavItem[] {
   return NAV_TREE.flatMap((section) =>
     section.items.map((node) => toNavItem(node, section.title, section.title, args)),

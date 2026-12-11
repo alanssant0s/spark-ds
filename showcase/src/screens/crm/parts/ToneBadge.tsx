@@ -3,7 +3,7 @@ import { cn } from "@ds/lib/cn";
 import type { Tone } from "@/data/crm/types";
 import { TONE_SOFT, TONE_SOLID, TONE_TINT } from "./tone";
 
-/** Paces `.badge`: 10.5px / 600, raio 4px. */
+/** Spark `.badge`: 10.5px / 600, raio 4px. */
 const BADGE_BASE =
   "inline-flex items-center whitespace-nowrap rounded-ds-xs font-ds-text leading-normal font-semibold";
 
@@ -25,7 +25,7 @@ export type ToneBadgeProps = {
   className?: string;
 };
 
-/** Badge do Paces com os seis tons semânticos (o `Badge` do DS cobre só cinco). */
+/** Badge do Spark com os seis tons semânticos (o `Badge` do DS cobre só cinco). */
 export function ToneBadge({ tone, variant = "soft", padding, size = "sm", children, className }: ToneBadgeProps) {
   return (
     <span

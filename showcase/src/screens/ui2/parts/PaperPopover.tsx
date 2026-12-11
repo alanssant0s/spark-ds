@@ -3,7 +3,7 @@ import type { PopoverExample } from "@/data/ui2/popovers";
 import { ToneButton } from "./ToneButton";
 
 /**
- * Overrides (`!`) do `Popover` do DS para a largura do Paces (`w-70`), corpo com `p-5` e
+ * Overrides (`!`) do `Popover` do DS para a largura do Spark (`w-70`), corpo com `p-5` e
  * cabeçalho cinza. O DS tem largura fixa `w-64` e corpo compacto.
  */
 const PAPER_CLASS =
@@ -29,7 +29,7 @@ export function PaperPopover({ label, title, body, placement, tone }: PopoverExa
 
 /**
  * Popover sobre botão desabilitado: o `span` focável recebe o clique e o botão perde `pointer-events`,
- * como recomenda o Paces.
+ * como recomenda o Spark.
  */
 export function DisabledPopover({ label, body }: { label: string; body: string }) {
   return (

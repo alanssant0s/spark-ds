@@ -10,7 +10,7 @@ export type ToneProgressProps = {
   className?: string;
 };
 
-/** Barra de progresso fina que aceita qualquer tom do Paces (o `ProgressBar` do DS só tem 4). */
+/** Barra de progresso fina que aceita qualquer tom do Spark (o `ProgressBar` do DS só tem 4). */
 export function ToneProgress({ value, tone, label, heightClass = "h-1.5", className }: ToneProgressProps) {
   const clamped = Math.max(0, Math.min(100, value));
   return (

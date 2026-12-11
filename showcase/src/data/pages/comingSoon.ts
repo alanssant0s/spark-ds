@@ -8,7 +8,7 @@ const HOURS_PER_DAY = 24;
 /** Referência fixa ("agora" da demonstração); o contador conta a partir dela. */
 export const COUNTDOWN_REFERENCE_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
 
-/** Intervalo restante na primeira renderização (igual ao captado no Paces). */
+/** Intervalo restante na primeira renderização (igual ao captado no Spark). */
 const INITIAL_REMAINING = { days: 656, hours: 18, minutes: 37, seconds: 22 } as const;
 
 export const COUNTDOWN_TARGET_MS =

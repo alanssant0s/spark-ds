@@ -36,7 +36,7 @@ function buildCells(): Array<{ x: number; y: number }> {
 
 const QR_CELLS = buildCells();
 
-/** Código de barras 2D decorativo (o Paces usa uma imagem). Padrão determinístico. */
+/** Código de barras 2D decorativo (o Spark usa uma imagem). Padrão determinístico. */
 export function QrPlaceholder({ className }: { className?: string }) {
   return (
     <svg viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} className={className} role="img" aria-label="Invoice QR code" shapeRendering="crispEdges">

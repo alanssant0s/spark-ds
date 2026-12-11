@@ -1,7 +1,7 @@
 import { affix, absoluteAffix, identity, blank, inThousandsKRaw, labelWithValue } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-bar` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-bar` (Spark), na ordem do original. */
 export const barCharts: ChartSpec[] = [
   {
     id: "basic-bar",

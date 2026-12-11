@@ -10,7 +10,7 @@ const HEX_RADIX = 16;
 const BYTE_MAX = 255;
 const SHORT_HEX_LENGTH = 3;
 const HEX_PAIR = 2;
-/** Pesos (warning, danger, preto) da mistura que aproxima o laranja `zeta` (#db9052) do Paces. */
+/** Pesos (warning, danger, preto) da mistura que aproxima o laranja `zeta` (#db9052) do Spark. */
 const ZETA_WEIGHTS = { warning: 0.62, danger: 0.245, black: 0.135 } as const;
 /** Peso do primário na mistura com o preto do tema que aproxima o azul escuro `dark` (#1a57a1). */
 const DARK_PRIMARY_WEIGHT = 0.8;
@@ -53,7 +53,7 @@ function documentToken(name: string, fallback: string): string {
 }
 
 /**
- * Traduz os papéis de cor do Paces para os tokens `ds-*` do tema ativo:
+ * Traduz os papéis de cor do Spark para os tokens `ds-*` do tema ativo:
  * alpha = success, beta = danger, gamma = warning, delta = info.
  */
 export function resolveChartColors(palette: ChartPalette): ChartColors {

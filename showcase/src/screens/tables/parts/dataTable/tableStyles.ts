@@ -1,4 +1,4 @@
-/** Estilos de tabela compartilhados (tokens `ds-*`; medidas do tema Paces: cabeçalho 8px, célula 12/10px). */
+/** Estilos de tabela compartilhados (tokens `ds-*`; medidas do tema Spark: cabeçalho 8px, célula 12/10px). */
 /** Linhas pares (índice 0, 2, ...) levam o tom listrado, como no DataTables. */
 export const STRIPE_BACKGROUND = "bg-ds-surface-pearl/45";
 

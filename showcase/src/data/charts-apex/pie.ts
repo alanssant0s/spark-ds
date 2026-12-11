@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-pie` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-pie` (Spark), na ordem do original. */
 export const pieCharts: ChartSpec[] = [
   {
     id: "simple-pie",

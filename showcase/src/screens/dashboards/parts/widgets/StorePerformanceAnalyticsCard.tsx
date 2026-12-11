@@ -3,7 +3,7 @@ import { Icon } from "@/components/Icon";
 import { STORE_PAGES, STORE_SALES_SERIES } from "@/data/dashboards/widgetsCharts";
 import { STORE_SALES_HEIGHT, buildStoreSalesDonut } from "../../charts/widgetsCharts";
 import { COMPACT_CELL_CLASS, CompactTable } from "../CompactTable";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 const HEADERS = ["Page", "Views", "B. Rate"];
 
@@ -19,7 +19,7 @@ export function StorePerformanceAnalyticsCard() {
         </Button>
       }
     >
-      <PacesChart type="donut" series={STORE_SALES_SERIES} height={STORE_SALES_HEIGHT} build={buildStoreSalesDonut} />
+      <SparkChart type="donut" series={STORE_SALES_SERIES} height={STORE_SALES_HEIGHT} build={buildStoreSalesDonut} />
       <div className="text-center">
         <Badge tone="neutral">
           <Icon name="tabler:star-filled" className="me-1 text-ds-success" />

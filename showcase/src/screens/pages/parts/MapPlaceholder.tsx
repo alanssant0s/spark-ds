@@ -1,7 +1,7 @@
 import { Icon } from "@/components/Icon";
 
 export type MapPlaceholderProps = {
-  /** Lugar mostrado no marcador (o Paces incorpora um mapa do Google). */
+  /** Lugar mostrado no marcador (o Spark incorpora um mapa do Google). */
   place: string;
 };
 

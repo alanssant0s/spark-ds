@@ -1,6 +1,6 @@
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-scatter` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-scatter` (Spark), na ordem do original. */
 export const scatterCharts: ChartSpec[] = [
   {
     id: "basic-scatter",

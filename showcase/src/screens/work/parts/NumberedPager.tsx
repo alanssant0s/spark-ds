@@ -13,7 +13,7 @@ export type PagerButtonProps = {
 
 const PAGER_SIZE_CLASS = { md: "size-9.25", sm: "size-8.5" } as const;
 
-/** Botão redondo de paginação do Paces. */
+/** Botão redondo de paginação do Spark. */
 export function PagerButton({ active = false, disabled, label, size = "md", onClick, children }: PagerButtonProps) {
   return (
     <button

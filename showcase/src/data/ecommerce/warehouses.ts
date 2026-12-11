@@ -22,7 +22,7 @@ export const WAREHOUSE_STATUS_TONE: Record<WarehouseStatus, Tone> = {
   Closed: "danger",
 };
 
-/** Filtro de status do Paces (rótulos longos) → valor da linha. */
+/** Filtro de status do Spark (rótulos longos) → valor da linha. */
 export const WAREHOUSE_STATUS_FILTERS: { label: string; status: WarehouseStatus }[] = [
   { label: "Operational", status: "Operational" },
   { label: "Under Maintenance", status: "Maintenance" },

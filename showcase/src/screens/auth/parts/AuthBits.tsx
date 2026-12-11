@@ -4,7 +4,7 @@ import { COPYRIGHT_TEXT, OTP_LENGTH } from "@/data/auth/authCopy";
 import { useAuthVariant } from "./AuthVariantContext";
 
 const LOGO_SIZE = 30;
-/** Altura do bloco da logo no Paces (img de 24px). */
+/** Altura do bloco da logo no Spark (img de 24px). */
 const LOGO_BLOCK = "h-6 items-center";
 const MUTED_TEXT = "text-ds-body text-ds-ink-muted-48";
 
@@ -33,7 +33,7 @@ export function AuthLine({ className, children, ...props }: HTMLAttributes<HTMLP
   );
 }
 
-/** Link azul, sublinhado e em negrito do Paces. */
+/** Link azul, sublinhado e em negrito do Spark. */
 export function AuthLink({ className, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a

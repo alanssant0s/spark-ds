@@ -28,7 +28,7 @@ export type OffcanvasProps = {
 };
 
 /**
- * Offcanvas do Paces nas quatro direções, com opção de sem fundo, rolagem do body e tema escuro.
+ * Offcanvas do Spark nas quatro direções, com opção de sem fundo, rolagem do body e tema escuro.
  * O `Drawer` do DS só cobre esquerda/direita com fundo.
  */
 export function Offcanvas({

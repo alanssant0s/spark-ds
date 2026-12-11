@@ -13,7 +13,7 @@ export type CatalogSectionProps = {
   actions?: ReactNode;
   /** `false` usa a cor de texto normal em vez da cinza clara (cartão "Positioned"). */
   mutedDescription?: boolean;
-  /** Mostra o botão redondo que recolhe o corpo do cartão (padrão do Paces). */
+  /** Mostra o botão redondo que recolhe o corpo do cartão (padrão do Spark). */
   collapsible?: boolean;
   className?: string;
   children: ReactNode;
@@ -21,7 +21,7 @@ export type CatalogSectionProps = {
 
 /**
  * Cartão de catálogo da Base UI: título, texto de apoio e exemplos.
- * Reproduz o `card` do Paces (cabeçalho com botão de recolher `data-action="card-toggle"`).
+ * Reproduz o `card` do Spark (cabeçalho com botão de recolher `data-action="card-toggle"`).
  */
 export function CatalogSection({
   title,

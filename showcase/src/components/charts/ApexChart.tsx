@@ -34,10 +34,10 @@ export type ApexChartProps = {
   className?: string;
 };
 
-/** Legenda dos gráficos do Paces: 13px. */
+/** Legenda dos gráficos do Spark: 13px. */
 const LEGEND_FONT_SIZE = "13px";
 
-/** Padrões visuais do Paces lidos dos tokens `ds-*` do documento. */
+/** Padrões visuais do Spark lidos dos tokens `ds-*` do documento. */
 function baseOptions(palette: ChartPalette, toolbar: boolean): ApexOptions {
   return {
     chart: {

@@ -1,7 +1,7 @@
 import type { ApexOptions } from "apexcharts";
 import { MONTHS } from "@/data/dashboards/chartSeries";
-import type { PacesChartBuilder } from "../parts/PacesChart";
-import type { PacesChartColors } from "../parts/chartColors";
+import type { SparkChartBuilder } from "../parts/SparkChart";
+import type { SparkChartColors } from "../parts/chartColors";
 
 const DONUT_SIZE = "75%";
 const DONUT_STROKE_WIDTH = 0;
@@ -15,13 +15,13 @@ type DonutConfig = {
   height: number;
   narrowWidth: number;
   labels: string[];
-  colors: (colors: PacesChartColors) => string[];
+  colors: (colors: SparkChartColors) => string[];
   /** Soma das séries seguida de "k" no centro do donut. */
   totalSuffix?: string;
 };
 
 /** Fábrica de donut com total no centro (Store Performance, Total Users, Most Leads...). */
-export function donutBuilder({ height, narrowWidth, labels, colors, totalSuffix }: DonutConfig): PacesChartBuilder {
+export function donutBuilder({ height, narrowWidth, labels, colors, totalSuffix }: DonutConfig): SparkChartBuilder {
   return (palette): ApexOptions => ({
     chart: { height, type: "donut" },
     legend: { show: false },
@@ -59,7 +59,7 @@ export function donutBuilder({ height, narrowWidth, labels, colors, totalSuffix 
 const formatCurrencyThousands = (value: number): string => `$${value}k`;
 
 /** Sales Report: receita em área degradê e pedidos em linha tracejada. */
-export function salesReportBuilder(height: number, secondaryColor: (c: PacesChartColors) => string): PacesChartBuilder {
+export function salesReportBuilder(height: number, secondaryColor: (c: SparkChartColors) => string): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { type: "line", height, toolbar: { show: false }, offsetX: 0 },
     stroke: { width: [3, 2], curve: "smooth", dashArray: [0, 8] },
@@ -86,7 +86,7 @@ export function salesReportBuilder(height: number, secondaryColor: (c: PacesChar
 }
 
 /** Sparkline de área (KPI de CRM, Finance, widgets-charts). */
-export function sparklineAreaBuilder(height: number, color: (c: PacesChartColors) => string): PacesChartBuilder {
+export function sparklineAreaBuilder(height: number, color: (c: SparkChartColors) => string): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { type: "area", height, sparkline: { enabled: true } },
     stroke: { width: SPARKLINE_STROKE_WIDTH, curve: "smooth" },
@@ -108,7 +108,7 @@ export function sparklineAreaBuilder(height: number, color: (c: PacesChartColors
 }
 
 /** Sparkline de colunas arredondadas. */
-export function sparklineBarBuilder(height: number, color: (c: PacesChartColors) => string): PacesChartBuilder {
+export function sparklineBarBuilder(height: number, color: (c: SparkChartColors) => string): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { type: "bar", height, sparkline: { enabled: true } },
     plotOptions: { bar: { horizontal: false, columnWidth: "60%", borderRadius: 4 } },
@@ -118,7 +118,7 @@ export function sparklineBarBuilder(height: number, color: (c: PacesChartColors)
 }
 
 /** Sparkline de linha. */
-export function sparklineLineBuilder(height: number, color: (c: PacesChartColors) => string): PacesChartBuilder {
+export function sparklineLineBuilder(height: number, color: (c: SparkChartColors) => string): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { type: "line", height, sparkline: { enabled: true } },
     stroke: { width: SPARKLINE_STROKE_WIDTH, curve: "smooth" },
@@ -130,8 +130,8 @@ export function sparklineLineBuilder(height: number, color: (c: PacesChartColors
 /** Financial Overview (Finance e widgets-charts): colunas + área + linha tracejada. */
 export function financialOverviewBuilder(
   height: number,
-  colors: (c: PacesChartColors) => string[],
-): PacesChartBuilder {
+  colors: (c: SparkChartColors) => string[],
+): SparkChartBuilder {
   const formatMoney = (value: number): string => `$${value.toFixed(2)}k`;
   return (c): ApexOptions => ({
     chart: { height, type: "line", toolbar: { show: false } },
@@ -162,7 +162,7 @@ export function financialOverviewBuilder(
 }
 
 /** Project Status: radialBar de quatro anéis. */
-export function projectStatusBuilder(height: number): PacesChartBuilder {
+export function projectStatusBuilder(height: number): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { height, type: "radialBar" },
     plotOptions: {
@@ -180,7 +180,7 @@ export function projectStatusBuilder(height: number): PacesChartBuilder {
 }
 
 /** Projects Overview: área (cinza) + linha tracejada + 2 colunas. */
-export function projectOverviewBuilder(height: number): PacesChartBuilder {
+export function projectOverviewBuilder(height: number): SparkChartBuilder {
   return (c): ApexOptions => ({
     chart: { type: "line", height, toolbar: { show: false }, offsetX: 0 },
     stroke: { width: [2, 2, 0, 0], curve: "smooth", dashArray: [0, 3, 0, 0] },

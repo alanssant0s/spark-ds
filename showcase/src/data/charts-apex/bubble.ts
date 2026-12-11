@@ -1,7 +1,7 @@
 import { affix } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-bubble` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-bubble` (Spark), na ordem do original. */
 export const bubbleCharts: ChartSpec[] = [
   {
     id: "simple-bubble",

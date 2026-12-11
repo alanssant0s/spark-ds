@@ -1,4 +1,4 @@
-/** Séries determinísticas dos gráficos (valores copiados das opções originais do tema Paces). */
+/** Séries determinísticas dos gráficos (valores copiados das opções originais do tema Spark). */
 
 export const MONTHS: readonly string[] = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",

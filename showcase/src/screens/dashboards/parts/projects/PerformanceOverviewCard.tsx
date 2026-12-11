@@ -3,7 +3,7 @@ import { PROJECT_OVERVIEW_SERIES } from "@/data/dashboards/chartSeries";
 import { PERFORMANCE_MENU, PERFORMANCE_TOTALS } from "@/data/dashboards/projects";
 import { PROJECT_OVERVIEW_HEIGHT, buildProjectOverview } from "../../charts/projectsCharts";
 import { CardMenu } from "../CardMenu";
-import { PacesChart } from "../PacesChart";
+import { SparkChart } from "../SparkChart";
 
 /** "Projects Performance Overview": totais em caixas tracejadas e gráfico combinado. */
 export function PerformanceOverviewCard() {
@@ -17,7 +17,7 @@ export function PerformanceOverviewCard() {
           </div>
         ))}
       </div>
-      <PacesChart type="line" series={PROJECT_OVERVIEW_SERIES} height={PROJECT_OVERVIEW_HEIGHT} build={buildProjectOverview} />
+      <SparkChart type="line" series={PROJECT_OVERVIEW_SERIES} height={PROJECT_OVERVIEW_HEIGHT} build={buildProjectOverview} />
     </Card>
   );
 }

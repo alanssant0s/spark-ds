@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 
-/** Padding esquerdo do controle quando há ícone à esquerda (40px, como o `input-icon-group` do Paces). */
+/** Padding esquerdo do controle quando há ícone à esquerda (40px, como o `input-icon-group` do Spark). */
 export const ICON_CONTROL_PADDING = "pl-10";
 
 export type FormRowProps = {
@@ -17,7 +17,7 @@ export type FormRowProps = {
   children: ReactNode;
 };
 
-/** Rótulo + controle no padrão `form-label` do Paces (600, asterisco rosa, "(Optional)" suave). */
+/** Rótulo + controle no padrão `form-label` do Spark (600, asterisco rosa, "(Optional)" suave). */
 export function FormRow({ id, label, optional = false, required = false, icon, children }: FormRowProps) {
   return (
     <div className="flex min-w-0 flex-col gap-2">

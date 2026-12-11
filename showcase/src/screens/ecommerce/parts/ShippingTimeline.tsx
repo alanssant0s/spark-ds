@@ -1,7 +1,7 @@
 import type { OrderTimelineStep } from "@/data/ecommerce/orders";
 import { TEXT_2XS_CLASS } from "./tones";
 
-/** Trilho de rastreio do Paces: horário à direita da coluna esquerda, marcador no eixo tracejado e detalhes à direita. */
+/** Trilho de rastreio do Spark: horário à direita da coluna esquerda, marcador no eixo tracejado e detalhes à direita. */
 export function ShippingTimeline({ steps, trackingNo }: { steps: readonly OrderTimelineStep[]; trackingNo: string }) {
   return (
     <ol className="m-0 list-none p-0">

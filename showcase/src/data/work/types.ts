@@ -1,6 +1,6 @@
 /** Tipos compartilhados pelas telas da família "work" (projetos, tarefas, todo, issues...). */
 
-/** Paleta semântica do Paces; mapeada para tokens `ds-*` em `screens/work/parts/tones.ts`. */
+/** Paleta semântica do Spark; mapeada para tokens `ds-*` em `screens/work/parts/tones.ts`. */
 export type WorkTone = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "dark";
 
 export type Priority = "High" | "Medium" | "Low";

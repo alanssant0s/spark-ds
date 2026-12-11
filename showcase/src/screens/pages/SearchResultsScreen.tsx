@@ -32,7 +32,7 @@ export default function SearchResultsScreen() {
   const [page, setPage] = useState(1);
 
   const results = useMemo(() => filterSearchResults(SEARCH_RESULTS, { query, toolType, pricing }), [query, toolType, pricing]);
-  // Com todos os resultados da amostra visíveis, o cabeçalho mostra o total do Paces.
+  // Com todos os resultados da amostra visíveis, o cabeçalho mostra o total do Spark.
   const foundCount = results.length === SEARCH_RESULTS.length ? TOTAL_RESULTS : results.length;
 
   const submitSearch = () => {

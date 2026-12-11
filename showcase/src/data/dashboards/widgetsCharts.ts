@@ -30,7 +30,7 @@ export const STORE_SALES_SERIES: number[] = [44, 55, 41];
 export const STORE_SALES_LABELS: string[] = ["Direct", "Affiliate", "Sponsored"];
 
 export const STORE_PAGES: { id: string; path: string; views: number; bounceRate: string }[] = [
-  { id: "analytics", path: "/paces/dashboard-analytics", views: 25, bounceRate: "87.5%" },
-  { id: "crm", path: "/paces/dashboard-crm", views: 15, bounceRate: "21.48%" },
+  { id: "analytics", path: "/spark/dashboard-analytics", views: 25, bounceRate: "87.5%" },
+  { id: "crm", path: "/spark/dashboard-crm", views: 15, bounceRate: "21.48%" },
   { id: "legacy", path: "/ubold/dashboard", views: 10, bounceRate: "63.59%" },
 ];

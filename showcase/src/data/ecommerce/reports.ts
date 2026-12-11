@@ -60,7 +60,7 @@ export const SALES_CHART_SERIES = {
   tax: [496, 651, 618, 534, 620, 537],
 } as const;
 
-/** Séries do "Seller Overview" (o Paces sorteia; aqui ficam fixas para renderização determinística). */
+/** Séries do "Seller Overview" (o Spark sorteia; aqui ficam fixas para renderização determinística). */
 export const SELLER_OVERVIEW_SERIES = {
   orders: [88, 52, 70, 44, 58, 62, 74, 88, 62, 50, 94, 72],
   earnings: [112.2, 181.5, 169.4, 132, 138.6, 165, 171.6, 83.6, 174.9, 114.4, 158.4, 118.8],

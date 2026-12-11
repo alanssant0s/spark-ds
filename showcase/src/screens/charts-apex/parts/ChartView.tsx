@@ -39,7 +39,7 @@ function withApexDataLabelDefaults(type: ApexChartType, options: ApexOptions | u
 }
 
 /**
- * O wrapper do Paces passa as opções por `JSON.stringify`, então formatadores e eventos nunca chegam ao
+ * O wrapper do Spark passa as opções por `JSON.stringify`, então formatadores e eventos nunca chegam ao
  * Apex: rótulos, tooltips e ticks saem com os formatos padrão. Reproduz isso removendo funções
  * (em arrays viram `null`, como no JSON).
  */
@@ -61,7 +61,7 @@ function withoutEntryAnimation(options: ApexOptions | undefined): ApexOptions {
 }
 
 /**
- * O Paces não customiza fonte, cor de rótulos nem tracejado da grade: usa os padrões embutidos do Apex
+ * O Spark não customiza fonte, cor de rótulos nem tracejado da grade: usa os padrões embutidos do Apex
  * (Helvetica, texto escuro, linhas contínuas). São valores do próprio Apex, não tokens do tema.
  */
 const APEX_DEFAULT_FONT_FAMILY = "Helvetica, Arial, sans-serif";
@@ -78,7 +78,7 @@ function withApexTextDefaults(options: ApexOptions | undefined): ApexOptions {
 }
 
 /**
- * Regras do CSS do Paces para o Apex: o canvas não herda o `min-height: altura + 15px` e o texto da
+ * Regras do CSS do Spark para o Apex: o canvas não herda o `min-height: altura + 15px` e o texto da
  * legenda é sempre `text-xs` (13px) e cinza, mesmo quando o gráfico pede 14px ou a cor da série.
  */
 const APEX_WRAPPER_CLASS = "[&_.apexcharts-canvas]:min-h-0! [&_.apexcharts-legend-text]:text-xs! [&_.apexcharts-legend-text]:text-ds-body-muted!";

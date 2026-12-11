@@ -28,14 +28,14 @@ import {
 } from "../NotificationsMenu";
 
 const SIDEBAR_COLLAPSED_KEY = "lumen-ds-sidebar-collapsed";
-/** Paces `--sidenav-width` / `--sidenav-width-sm`. O toggle continua o mesmo. */
+/** Spark `--sidenav-width` / `--sidenav-width-sm`. O toggle continua o mesmo. */
 const SIDEBAR_WIDTH_EXPANDED = 245;
 const SIDEBAR_WIDTH_COLLAPSED = 75;
-/** Paces `--sidenav-width-md` (tamanho "compact"). */
+/** Spark `--sidenav-width-md` (tamanho "compact"). */
 const SIDEBAR_WIDTH_COMPACT = 200;
 
 /**
- * Variações de layout do shell (espelham os `data-*` do Paces). Cada uma vira um
+ * Variações de layout do shell (espelham os `data-*` do Spark). Cada uma vira um
  * atributo `data-ds-*` no root; as cores ficam em `brands.css`.
  */
 export type AppShellVariant = {
@@ -300,9 +300,6 @@ function NavLeaf({
               nested
                 ? "text-[var(--ds-nav-sub-active-fg,var(--ds-nav-active-fg,var(--color-ds-on-primary)))]"
                 : "text-[var(--ds-nav-active-fg,var(--color-ds-on-primary))]",
-              !compact &&
-                !nested &&
-                "shadow-[0_8px_24px_color-mix(in_srgb,var(--color-ds-primary)_22%,transparent)]",
             )
           : "bg-transparent text-ds-ink-muted-80 hover:bg-ds-surface-pearl hover:text-[var(--ds-nav-hover-fg,var(--color-ds-ink))]",
       )}
@@ -313,7 +310,7 @@ function NavLeaf({
           data-ds-nav-icon
           className={cn(
             "inline-flex size-4.5 shrink-0 items-center justify-center",
-            // Sidebar vertical (Paces): o ícone usa a mesma cor do texto, sem esmaecer.
+            // Sidebar vertical (Spark): o ícone usa a mesma cor do texto, sem esmaecer.
             compact && !item.active && "opacity-70 group-hover:opacity-100",
           )}
           aria-hidden
@@ -387,7 +384,7 @@ function NavBranch({ item, depth = 0 }: { item: AppNavItem; depth?: number }) {
         >
           {item.label}
         </span>
-        {/* No Paces o selo substitui a seta (`.menu-arrow` só aparece sem badge). */}
+        {/* No Spark o selo substitui a seta (`.menu-arrow` só aparece sem badge). */}
         {item.badge ? <NavBadge badge={item.badge} /> : <NavArrowGlyph open={open} className="ml-auto" />}
       </button>
       {open && item.children ? (
@@ -731,7 +728,7 @@ export function AppShell({
   stickyTopOffsetPx = 0,
   theme = "light",
   navLayout = "vertical",
-  brand = "paces",
+  brand = "spark",
   defaultSidebarCollapsed = false,
   showPlanCard = false,
   variant,
@@ -807,9 +804,9 @@ export function AppShell({
       : theme === "semi-dark" && isTopNav
         ? undefined
         : "bg-ds-canvas/80";
-  const pacesLightSidebar =
-    brand === "paces" && theme !== "dark" && theme !== "semi-dark";
-  const sidebarSurfaceClass = pacesLightSidebar
+  const sparkLightSidebar =
+    brand === "spark" && theme !== "dark" && theme !== "semi-dark";
+  const sidebarSurfaceClass = sparkLightSidebar
     ? undefined
     : theme === "semi-dark"
       ? undefined
@@ -1049,7 +1046,7 @@ export function AppShell({
                   </div>
                 ) : (
                   <>
-                    <div className={cn("min-w-0 flex-1", topbarNav ? "max-w-52" : undefined)}>
+                    <div className="min-w-0 w-full max-w-52">
                       <CommandSearch
                         items={commandItems}
                         placeholder={searchPlaceholder}
@@ -1067,7 +1064,7 @@ export function AppShell({
             className={cn(
               // `overflow-x-clip` não cria um segundo scroll (hidden + y-auto criava); a página rola no documento.
               "ds-shell-main min-w-0 flex-1 overflow-x-clip",
-              // Paces: `padding: 0 20px 20px`; o cabeçalho da página (60px) abre o conteúdo.
+              // Spark: `padding: 0 20px 20px`; o cabeçalho da página (60px) abre o conteúdo.
               "px-5 pb-5",
             )}
           >

@@ -52,7 +52,7 @@ const SHARED_DATA_1: SeriesData = [
   [1719975600000, 74],
 ];
 
-/** Gráficos de `charts-apex-line` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-line` (Spark), na ordem do original. */
 export const lineCharts: ChartSpec[] = [
   {
     id: "line-chart",

@@ -14,7 +14,7 @@ import { UserAvatar } from "../parts/UserAvatar";
 
 const noop = () => undefined;
 
-/** Cor do ícone de cada categoria, na ordem em que o Paces as lista. */
+/** Cor do ícone de cada categoria, na ordem em que o Spark as lista. */
 const CATEGORY_ICON_CLASS = ["text-ds-primary", "text-ds-success", "text-ds-danger", "text-ds-info"] as const;
 
 const MENU_ITEMS = [

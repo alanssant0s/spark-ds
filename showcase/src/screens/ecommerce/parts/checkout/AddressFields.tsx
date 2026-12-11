@@ -8,7 +8,7 @@ const HALF = "md:col-span-3";
 const THIRD = "md:col-span-2";
 const FULL = "md:col-span-6";
 
-/** Campos de endereço do checkout (grade de 6 colunas do Paces); `children` entram ao final da mesma grade. */
+/** Campos de endereço do checkout (grade de 6 colunas do Spark); `children` entram ao final da mesma grade. */
 export function AddressFields({ idPrefix, children }: { idPrefix: string; children?: ReactNode }) {
   return (
     <div className="grid gap-x-5 gap-y-5 pb-5 md:grid-cols-6">

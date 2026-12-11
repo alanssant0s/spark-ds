@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { RouteMap } from "@/routes/types";
 
-/** Título e trilha idênticos aos do tema: "Paces > Tables > <página>" (sem o nível "DataTables"). */
+/** Título e trilha idênticos aos do tema: "Spark > Tables > <página>" (sem o nível "DataTables"). */
 function dataTablesRoute(load: () => Promise<{ default: ComponentType }>, title: string) {
   return { load, title, breadcrumb: ["Tables", title] };
 }

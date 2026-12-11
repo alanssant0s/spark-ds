@@ -24,7 +24,7 @@ const OPTIONS_BY_ROW: Record<TypeaheadRowId, AutocompleteOption[]> = {
   datasets: [...toOptions(NBA_TEAMS, "NBA · "), ...toOptions(NHL_TEAMS, "NHL · ")],
 };
 
-/** Typeahead com o `Autocomplete` do DS e a medida de campo do Paces. */
+/** Typeahead com o `Autocomplete` do DS e a medida de campo do Spark. */
 export function TypeaheadField({ row, placeholder, label }: { row: TypeaheadRowId; placeholder: string; label: string }) {
   const id = useId();
   return (

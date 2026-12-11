@@ -16,7 +16,7 @@ const SHAPE_CLASS: Record<Exclude<ToneButtonShape, "text">, string> = {
   round: "size-9.25 rounded-full p-0 text-ds-caption",
 };
 
-/** Tons sólidos do Paces; `light` é o `bg-light` (cinza claro, texto escuro) do botão Edit. */
+/** Tons sólidos do Spark; `light` é o `bg-light` (cinza claro, texto escuro) do botão Edit. */
 export type ButtonTone = Extract<FinanceTone, "primary" | "secondary" | "danger" | "info" | "success"> | "light";
 
 const BUTTON_TONE_CLASS: Record<ButtonTone, string> = {
@@ -42,7 +42,7 @@ export type ToneButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "cla
 };
 
 /**
- * Botão sólido nos tons do Paces (`secondary`, `danger`, `info`...), que o `Button` do DS não tem.
+ * Botão sólido nos tons do Spark (`secondary`, `danger`, `info`...), que o `Button` do DS não tem.
  * Mesma altura e raio do `Button size="sm"`.
  */
 export function ToneButton({

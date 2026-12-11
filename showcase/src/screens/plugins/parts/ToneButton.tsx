@@ -44,7 +44,7 @@ const ICON_ONLY_CLASS: Record<ToneButtonSize, string> = {
 };
 
 /**
- * Botão com a cor semântica do Paces (`btn bg-success text-white`...).
+ * Botão com a cor semântica do Spark (`btn bg-success text-white`...).
  * O `Button` do DS só tem variantes de marca, então as cores semânticas ficam aqui.
  */
 export function ToneButton({

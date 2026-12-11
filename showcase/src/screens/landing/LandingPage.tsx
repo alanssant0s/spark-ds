@@ -20,9 +20,9 @@ export default function LandingPage() {
 
   return (
     <div
-      data-ds-brand="paces"
+      data-ds-brand="spark"
       data-ds-theme={theme}
-      style={brandAccentStyle("paces", theme)}
+      style={brandAccentStyle("spark", theme)}
       className="min-h-screen bg-ds-canvas-parchment font-ds-text text-ds-ink"
     >
       <LandingNav theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />

@@ -1,4 +1,4 @@
-/** Fotos reais do tema Paces (`public/images/products|sellers`), por tela e nome exibido, conforme o HTML original. */
+/** Fotos reais do tema Spark (`public/images/products|sellers`), por tela e nome exibido, conforme o HTML original. */
 
 const IMAGES_ROOT = `${import.meta.env.BASE_URL}images`;
 

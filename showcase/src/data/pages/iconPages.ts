@@ -1,4 +1,4 @@
-/** Gerado a partir do HTML do Paces (icons-*). Nomes no formato Iconify `conjunto:icone`. */
+/** Gerado a partir do HTML do Spark (icons-*). Nomes no formato Iconify `conjunto:icone`. */
 
 export type IconSetId = "tabler" | "lucide" | "remix" | "solar";
 

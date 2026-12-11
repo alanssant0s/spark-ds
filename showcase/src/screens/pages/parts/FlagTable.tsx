@@ -3,7 +3,7 @@ import { cn } from "@ds";
 import { Icon } from "@/components/Icon";
 import type { FlagCountry } from "@/data/pages/flags";
 
-/** O Paces usa SVGs retangulares (4:3); o conjunto `flag` tem a mesma proporção. */
+/** O Spark usa SVGs retangulares (4:3); o conjunto `flag` tem a mesma proporção. */
 const FLAG_ASPECT_SUFFIX = "1x1";
 const FLAG_FILE_DIR = "images/flags";
 const FLAGS_PER_ROW = 2;
@@ -56,7 +56,7 @@ export type FlagTableProps = {
   empty: string;
 };
 
-/** Tabela bordada de bandeiras (dois países por linha), idêntica à `table-bordered` do Paces. */
+/** Tabela bordada de bandeiras (dois países por linha), idêntica à `table-bordered` do Spark. */
 export function FlagTable({ countries, empty }: FlagTableProps) {
   const rows = toRows(countries);
   return (

@@ -17,7 +17,7 @@ No React: `SparkMark` e `SparkLogo` (os nomes `LumenMark` / `LumenLogo` continua
 No React a marca se adapta sozinha à superfície onde está, via `--ds-logo-tile` (`src/styles/globals.css`):
 
 - Superfície clara (light de qualquer marca com sidebar clara): tile sólido `#1e1f27`.
-- Superfície escura (tema `dark`, chrome do `semi-dark`, sidebar sempre escura do Paces): tile `rgb(255 255 255 / 0.12)`.
+- Superfície escura (tema `dark`, chrome do `semi-dark`, sidebar sempre escura do Spark): tile `rgb(255 255 255 / 0.12)`.
 
 O wordmark acompanha `--color-ds-ink` e `--color-ds-ink-muted-80`, que já mudam por tema e por marca.
 

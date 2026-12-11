@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { FINANCE_NOTICE } from "@/data/dashboards/finance";
 
-/** Aviso dispensável no topo do dashboard Finance (réplica do alert `bg-primary/10` do Paces). */
+/** Aviso dispensável no topo do dashboard Finance (réplica do alert `bg-primary/10` do Spark). */
 export function FinanceNotice() {
   const [open, setOpen] = useState(true);
   if (!open) return null;

@@ -21,7 +21,7 @@ function itemClass(layout: AccordionCard["layout"], isLast: boolean): string | u
 }
 
 /**
- * Acordeão do Paces: item aberto com fundo cinza, indicadores chevron / mais-menos / nenhum
+ * Acordeão do Spark: item aberto com fundo cinza, indicadores chevron / mais-menos / nenhum
  * e três layouts (dividido, flush, itens separados). O `Accordion` do DS não cobre esses estilos.
  */
 export function AccordionList({ layout, indicator, multiple, entries, defaultOpenIds }: AccordionListProps) {

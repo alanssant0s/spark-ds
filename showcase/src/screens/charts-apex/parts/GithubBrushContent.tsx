@@ -24,7 +24,7 @@ export function GithubBrushContent({ brush, main }: GithubBrushProps) {
       </div>
       <div className="order-2 flex items-center justify-center gap-2 pb-1 pt-2">
         <LumenMark className="size-8" />
-        <span className="font-ds-text text-ds-body font-bold text-ds-ink-muted-48">Paces</span>
+        <span className="font-ds-text text-ds-body font-bold text-ds-ink-muted-48">Spark</span>
       </div>
     </div>
   );

@@ -46,7 +46,7 @@ export function DatetimeAreaContent({ spec }: { spec: ChartSpec }) {
     return points.filter(([timestamp]) => timestamp >= start);
   }, [points, active, filtered]);
 
-  const series = useMemo(() => [{ name: "Paces", data: visible }], [visible]);
+  const series = useMemo(() => [{ name: "Spark", data: visible }], [visible]);
 
   return (
     <>

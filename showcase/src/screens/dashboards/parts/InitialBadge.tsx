@@ -7,7 +7,7 @@ export type InitialBadgeProps = {
   className?: string;
 };
 
-/** Círculo com a inicial do nome (avatar neutro das tabelas do Paces). */
+/** Círculo com a inicial do nome (avatar neutro das tabelas do Spark). */
 export function InitialBadge({ text, tone, className }: InitialBadgeProps) {
   return (
     <span

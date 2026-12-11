@@ -1582,11 +1582,11 @@
 }
 
 /**
- * Paces (CoderThemes) — tema Modern padrão.
+ * Spark — tema padrão.
  * Sidebar escura no tema claro; topbar e conteúdo claros.
  * Medidas tiradas de app-BpvSARh3.css (:root + html[data-menu-color=dark]).
  */
-[data-ds-brand="paces"] {
+[data-ds-brand="spark"] {
   --color-ds-ink: #4c4c5c;
   --color-ds-body: #4c4c5c;
   --color-ds-body-on-dark: #ffffff;
@@ -1616,7 +1616,7 @@
   --color-ds-info-soft: #e7f6fb;
 
   --font-ds-display: "Nunito", system-ui, sans-serif;
-  /* Títulos (h1–h6), menu lateral e nomes: Google Sans, como no Paces. */
+  /* Títulos (h1–h6), menu lateral e nomes: Google Sans, como no Spark. */
   --font-ds-secondary: "Google Sans", system-ui, sans-serif;
   --font-ds-text: "Nunito", system-ui, sans-serif;
 
@@ -1632,7 +1632,7 @@
   --text-ds-body-strong--line-height: 1.5;
   --text-ds-body-strong--letter-spacing: 0;
   --text-ds-body-strong--font-weight: 600;
-  /* Escala do Paces: text-xs = 13px, text-sm = 14px. */
+  /* Escala do Spark: text-xs = 13px, text-sm = 14px. */
   --text-xs: 13px;
   --text-xs--line-height: 1.5;
   --text-ds-caption: 14px;
@@ -1653,31 +1653,31 @@
   --radius-ds-md: 8px;
   --radius-ds-lg: 8px;
   --shadow-ds-product: 0 1px 4px #828fa326;
-  /* Foco dos campos no Paces: só a borda muda de cor, sem anel externo. */
+  /* Foco dos campos no Spark: só a borda muda de cor, sem anel externo. */
   --ds-field-focus-border: #a1a9b1;
 
   --ds-topbar-height: 65px;
   --spacing-ds-band: 20px;
 }
 
-[data-ds-brand="paces"] .ds-field:is(:focus, :focus-visible) {
+[data-ds-brand="spark"] .ds-field:is(:focus, :focus-visible) {
   outline: none;
   border-color: var(--ds-field-focus-border);
 }
 
-/* Títulos (h1–h6) do Paces: Google Sans. Sem camada, vence `font-ds-text`. */
-[data-ds-brand="paces"] :is(h1, h2, h3, h4, h5, h6) {
+/* Títulos (h1–h6) do Spark: Google Sans. Sem camada, vence `font-ds-text`. */
+[data-ds-brand="spark"] :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-ds-secondary);
 }
 
 /* Peso padrão dos títulos = 500; em `base` para que `font-bold` etc. ainda vençam. */
 @layer base {
-  [data-ds-brand="paces"] :is(h1, h2, h3, h4, h5, h6) {
+  [data-ds-brand="spark"] :is(h1, h2, h3, h4, h5, h6) {
     font-weight: 500;
   }
 }
 
-[data-ds-brand="paces"]:not([data-ds-theme="semi-dark"]) .ds-sidenav {
+[data-ds-brand="spark"]:not([data-ds-theme="semi-dark"]) .ds-sidenav {
   --color-ds-ink: #ced6df;
   --color-ds-body: #ced6df;
   --color-ds-ink-muted-80: #7a8ea7;
@@ -1687,7 +1687,7 @@
   --color-ds-canvas: #1e1f27;
   --ds-nav-active-bg: #22232c;
   --ds-nav-active-fg: #ced6df;
-  /* Hover e link ativo do submenu usam `--sidenav-item-hover-color` do Paces. */
+  /* Hover e link ativo do submenu usam `--sidenav-item-hover-color` do Spark. */
   --ds-nav-hover-fg: #bccee4;
   --ds-nav-sub-active-fg: #bccee4;
   /* Submenu: item ativo só muda a cor do texto, sem fundo. */
@@ -1705,7 +1705,7 @@
 
 /* Em `@layer base` para que utilitários (hover/ativo) ainda vençam o reset. */
 @layer base {
-  [data-ds-brand="paces"]:not([data-ds-theme="semi-dark"]) .ds-sidenav button {
+  [data-ds-brand="spark"]:not([data-ds-theme="semi-dark"]) .ds-sidenav button {
     appearance: none;
     background-color: transparent;
     background-image: none;
@@ -1714,8 +1714,8 @@
   }
 }
 
-/* Topbar: sem borda, só a sombra do card (como o header do Paces). */
-.ds-shell-root[data-ds-brand="paces"] .ds-shell-topbar {
+/* Topbar: sem borda, só a sombra do card (como o header do Spark). */
+.ds-shell-root[data-ds-brand="spark"] .ds-shell-topbar {
   border-bottom: 0;
   background-color: var(--color-ds-canvas);
   box-shadow: var(--shadow-ds-product);
@@ -1724,7 +1724,7 @@
 }
 
 /*
- * Scroll da sidebar (simplebar do Paces): overlay, não ocupa layout.
+ * Scroll da sidebar (simplebar do Spark): overlay, não ocupa layout.
  * Uma scrollbar nativa clássica reserva ~11px e empurra linhas e setas para a
  * esquerda, desalinhando-as do botão de recolher no cabeçalho. A rolagem por
  * roda, trackpad e teclado continua funcionando.
@@ -1736,25 +1736,25 @@
   display: none;
 }
 
-[data-ds-brand="paces"] .ds-card,
-[data-ds-brand="paces"] .ds-panel {
+[data-ds-brand="spark"] .ds-card,
+[data-ds-brand="spark"] .ds-panel {
   background: var(--color-ds-canvas);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: var(--shadow-ds-product);
 }
 
-/* Card do Paces: sem borda, raio 4px e a mesma sombra também no hover (sem "lift"). */
-[data-ds-brand="paces"] .ds-card {
+/* Card do Spark: sem borda, raio 4px e a mesma sombra também no hover (sem "lift"). */
+[data-ds-brand="spark"] .ds-card {
   border-width: 0;
   border-radius: var(--radius-ds-xs);
 }
 
-[data-ds-brand="paces"] .ds-card:hover {
+[data-ds-brand="spark"] .ds-card:hover {
   box-shadow: var(--shadow-ds-product);
 }
 
-[data-ds-brand="paces"][data-ds-theme="dark"] {
+[data-ds-brand="spark"][data-ds-theme="dark"] {
   --color-ds-ink: #e7e9eb;
   --color-ds-body: #aab8c5;
   --color-ds-canvas: #17181e;
@@ -1765,11 +1765,11 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Paces — variações de layout (AppShell `variant`)                    */
+/* Spark — variações de layout (AppShell `variant`)                    */
 /* ------------------------------------------------------------------ */
 
 /* Sidebar clara */
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="light"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="light"] .ds-sidenav {
   --color-ds-ink: var(--color-ds-primary);
   --color-ds-body: #4c4c5c;
   --color-ds-ink-muted-80: #667787;
@@ -1785,7 +1785,7 @@
 }
 
 /* Sidebar cinza */
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gray"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="gray"] .ds-sidenav {
   --color-ds-ink: var(--color-ds-primary);
   --color-ds-body: #4c4c5c;
   --color-ds-ink-muted-80: #4c4c5c;
@@ -1801,8 +1801,8 @@
 }
 
 /* Sidebar em gradiente e com imagem (fundo escuro, texto claro) */
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gradient"] .ds-sidenav,
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="image"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="gradient"] .ds-sidenav,
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="image"] .ds-sidenav {
   --color-ds-ink: #bccee4;
   --color-ds-body: #bccee4;
   --color-ds-ink-muted-80: #799cb7;
@@ -1815,24 +1815,24 @@
   border-color: transparent;
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="gradient"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="gradient"] .ds-sidenav {
   background-image: linear-gradient(135deg, #195274, #3b215c);
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-color="image"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-color="image"] .ds-sidenav {
   background-image: linear-gradient(to bottom right, #10101ed9, #183c52);
 }
 
 /* Topbar */
-.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gray"] .ds-shell-topbar {
+.ds-shell-root[data-ds-brand="spark"][data-ds-topbar-color="gray"] .ds-shell-topbar {
   --color-ds-surface-pearl: #ecedf3;
   --color-ds-hairline: #ecedf3;
   background-color: #f6f7fb;
   border-color: #ecedf3;
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="dark"] .ds-shell-topbar,
-.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
+.ds-shell-root[data-ds-brand="spark"][data-ds-topbar-color="dark"] .ds-shell-topbar,
+.ds-shell-root[data-ds-brand="spark"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
   --color-ds-ink: #e0eeff;
   --color-ds-body: #adb5bf;
   --color-ds-ink-muted-80: #adb5bf;
@@ -1841,13 +1841,13 @@
   border-color: transparent;
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="dark"] .ds-shell-topbar {
+.ds-shell-root[data-ds-brand="spark"][data-ds-topbar-color="dark"] .ds-shell-topbar {
   --color-ds-surface-pearl: #272937;
   --color-ds-hairline: #272937;
   background-color: #1e1f27;
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
+.ds-shell-root[data-ds-brand="spark"][data-ds-topbar-color="gradient"] .ds-shell-topbar {
   --color-ds-surface-pearl: #ffffff1a;
   --color-ds-hairline: #ffffff1a;
   --color-ds-ink: #ffffff;
@@ -1887,7 +1887,7 @@ body:has(.ds-shell-root[data-ds-width="boxed"]) {
   display: none;
 }
 
-.ds-shell-root[data-ds-brand="paces"][data-ds-sidebar-lines="true"] .ds-sidenav {
+.ds-shell-root[data-ds-brand="spark"][data-ds-sidebar-lines="true"] .ds-sidenav {
   --ds-nav-indent: 1.5rem;
 }
 

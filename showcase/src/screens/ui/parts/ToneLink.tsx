@@ -19,7 +19,7 @@ const linkHoverClass: Record<LinkTone, string> = {
   emphasis: "hover:text-ds-ink-muted-80",
 };
 
-/** Link colorido do Paces (`text-*` com hover) e utilitários de opacidade/sublinhado. */
+/** Link colorido do Spark (`text-*` com hover) e utilitários de opacidade/sublinhado. */
 export function ToneLink({ label, tone, className }: LinkSpec) {
   return (
     <a

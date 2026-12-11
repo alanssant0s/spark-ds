@@ -14,13 +14,13 @@ const ACTION_CLASS =
 export type PostActionsProps = {
   /** Quando definido, o rótulo vira "Likes(N)" em vez de "Like". */
   likes?: number;
-  /** Estado inicial do like (o Paces entrega alguns posts já curtidos). */
+  /** Estado inicial do like (o Spark entrega alguns posts já curtidos). */
   defaultLiked?: boolean;
 };
 
 /**
  * Barra "Reply · Like · Share"; o like alterna localmente entre "Like" e "Liked!".
- * Com `likes` (variante do post de citação) o Paces usa gap menor e "Share" sem ícone.
+ * Com `likes` (variante do post de citação) o Spark usa gap menor e "Share" sem ícone.
  */
 export function PostActions({ likes, defaultLiked = false }: PostActionsProps) {
   const [liked, setLiked] = useState(defaultLiked);

@@ -10,7 +10,7 @@ const ITEMS: GridEntry[] = [
   { id: MULTIPLE.id, title: MULTIPLE.title, content: <RadarUpdateContent spec={MULTIPLE} /> },
 ];
 
-/** Paces: charts-apex-radar. */
+/** Spark: charts-apex-radar. */
 export default function RadarScreen() {
   return <ChartGrid items={ITEMS} />;
 }

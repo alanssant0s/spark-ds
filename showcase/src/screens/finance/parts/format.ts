@@ -75,7 +75,7 @@ export function formatTime(iso: string): string {
   return timeFormatter.format(parseLocalDate(iso));
 }
 
-/** Intervalo curto do Paces: `Feb 2 - Feb 10, 2025`. */
+/** Intervalo curto do Spark: `Feb 2 - Feb 10, 2025`. */
 export function formatDateRange(startIso: string, endIso: string): string {
   return `${formatDate(startIso, "MMM d")} - ${formatDate(endIso, "MMM d, yyyy")}`;
 }

@@ -4,12 +4,12 @@ import { FINANCIAL_OVERVIEW_SERIES } from "@/data/dashboards/chartSeries";
 import { OVERVIEW_MENU, OVERVIEW_TOTALS } from "@/data/dashboards/finance";
 import { FINANCIAL_OVERVIEW_HEIGHT, buildFinanceOverview } from "../../charts/financeCharts";
 import { CardMenu } from "../CardMenu";
-import { PacesChart, type PacesChartBuilder } from "../PacesChart";
+import { SparkChart, type SparkChartBuilder } from "../SparkChart";
 import { TEXT_TONE } from "../tones";
 
 export type FinancialOverviewCardProps = {
   height?: number;
-  build?: PacesChartBuilder;
+  build?: SparkChartBuilder;
 };
 
 /** "Financial Overview": totais no topo e gráfico combinado de colunas, área e linha. */
@@ -28,7 +28,7 @@ export function FinancialOverviewCard({ height = FINANCIAL_OVERVIEW_HEIGHT, buil
         ))}
       </div>
       <div className="p-2.5">
-        <PacesChart type="line" series={FINANCIAL_OVERVIEW_SERIES} height={height} build={build} />
+        <SparkChart type="line" series={FINANCIAL_OVERVIEW_SERIES} height={height} build={build} />
       </div>
     </Card>
   );

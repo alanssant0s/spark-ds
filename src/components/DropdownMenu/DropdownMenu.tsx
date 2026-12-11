@@ -31,7 +31,7 @@ export type DropdownMenuProps = {
   header?: ReactNode;
   /**
    * `list` (padrão): lista com divisor sob o título.
-   * `menu`: menu de conta do Paces — itens com ícone, título sem divisor.
+   * `menu`: menu de conta do Spark — itens com ícone, título sem divisor.
    */
   variant?: "list" | "menu";
   className?: string;

@@ -5,7 +5,7 @@ import tabler from "@iconify-json/tabler/icons.json";
 import type { CSSProperties } from "react";
 
 /**
- * Coleções registradas offline, as mesmas famílias que o Paces usa
+ * Coleções registradas offline, as mesmas famílias que o Spark usa
  * (`tabler--*`, `lucide--*`, `ri--*`). Evita requisição ao Iconify em runtime.
  */
 addCollection(tabler as IconifyJSON);

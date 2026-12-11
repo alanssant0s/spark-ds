@@ -1,7 +1,7 @@
 import type { RichText } from "./richText";
 import type { Tone } from "./tones";
 
-/** Ordem dos swatches do Paces (Info antes de Warning; Dark e Light por último). */
+/** Ordem dos swatches do Spark (Info antes de Warning; Dark e Light por último). */
 export const SWATCH_TONES: readonly Tone[] = [
   "primary",
   "secondary",
@@ -21,7 +21,7 @@ export type BorderSide = "all" | "top" | "end" | "bottom" | "start";
 export const ADDITIVE_SIDES: readonly BorderSide[] = ["all", "top", "end", "bottom", "start"];
 export const SUBTRACTIVE_SIDES: readonly (BorderSide | "none")[] = ["none", "top", "end", "bottom", "start"];
 
-/** Cartão "Border Color": o primeiro quadrado repete `primary`, como no Paces. */
+/** Cartão "Border Color": o primeiro quadrado repete `primary`, como no Spark. */
 export const BORDER_COLOR_TONES: readonly Tone[] = [
   "primary",
   "primary",

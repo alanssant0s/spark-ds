@@ -49,7 +49,7 @@ export type WorldMapProps = {
   routes?: readonly MapRoute[];
   highlights?: readonly HighlightCode[];
   label: string;
-  /** Altura fixa do contêiner (206px no Paces); o mapa fica centralizado dentro dela. */
+  /** Altura fixa do contêiner (206px no Spark); o mapa fica centralizado dentro dela. */
   height?: number;
 };
 

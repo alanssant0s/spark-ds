@@ -1,7 +1,7 @@
 /** Data ISO `YYYY-MM-DD`. A formatação para exibição fica em `screens/crm/parts/format.ts`. */
 export type IsoDate = string;
 
-/** Tons semânticos do Paces, mapeados para os tokens `ds-*` na camada de tela. */
+/** Tons semânticos do Spark, mapeados para os tokens `ds-*` na camada de tela. */
 export type Tone = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "dark" | "neutral";
 
 /** Empresas que aparecem com logotipo nas tabelas do CRM. */

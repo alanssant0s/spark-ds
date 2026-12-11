@@ -23,7 +23,7 @@ const ITEMS: GridEntry[] = [
   chartItem(pickSpec(areaCharts, "area-chart-nullvalues")),
 ];
 
-/** Paces: charts-apex-area. */
+/** Spark: charts-apex-area. */
 export default function AreaScreen() {
   return <ChartGrid items={ITEMS} />;
 }

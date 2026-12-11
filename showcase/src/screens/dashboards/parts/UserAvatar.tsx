@@ -2,7 +2,7 @@ import { Avatar, type AvatarProps } from "@ds";
 
 const USERS_BASE = `${import.meta.env.BASE_URL}images/users`;
 
-/** Foto de cada pessoa do feed (arquivos copiados do Paces); sem entrada cai nas iniciais do DS. */
+/** Foto de cada pessoa do feed (arquivos copiados do Spark); sem entrada cai nas iniciais do DS. */
 const USER_PHOTO: Readonly<Record<string, string>> = {
   "Lina Alves": "user-10.jpg",
   "Yasmin Alves": "user-4.jpg",

@@ -19,7 +19,7 @@ export type PipelineDeal = {
   company: string;
   owner: string;
   dueDate: IsoDate;
-  /** Texto exato da data quando o Paces não usa o formato padrão (`5 Jul, 2025`). */
+  /** Texto exato da data quando o Spark não usa o formato padrão (`5 Jul, 2025`). */
   dueLabel?: string;
   comments?: number;
   tasks?: number;

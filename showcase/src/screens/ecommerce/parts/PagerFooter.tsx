@@ -22,7 +22,7 @@ function visiblePages(page: number, totalPages: number): number[] {
   return [...wanted].filter((value) => value >= 1 && value <= totalPages).sort((a, b) => a - b);
 }
 
-/** Rodapé de listagem do Paces: "Showing 1 to 8 of 10 products" e botões de 30px com `gap-1.5`. */
+/** Rodapé de listagem do Spark: "Showing 1 to 8 of 10 products" e botões de 30px com `gap-1.5`. */
 export function PagerFooter({ page, totalPages, onPageChange, summary, className = "" }: PagerFooterProps) {
   return (
     <div className={`flex items-center gap-4 py-0.75 ${summary ? "justify-between" : "justify-end"} ${className}`}>

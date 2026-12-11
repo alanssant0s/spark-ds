@@ -1,5 +1,5 @@
 /**
- * Ajustes de medida dos campos do DS para o visual do Paces
+ * Ajustes de medida dos campos do DS para o visual do Spark
  * (altura 37px, raio 4px, padding 12px). O sufixo `!` vence as classes base do DS.
  */
 export type FieldSize = "sm" | "md" | "lg";

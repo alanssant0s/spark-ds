@@ -62,7 +62,7 @@ function selectionSummary(rows: number, cells: number): string | undefined {
 }
 
 /**
- * Tabela cliente no estilo DataTables do Paces: busca, tamanho de página, ordenação,
+ * Tabela cliente no estilo DataTables do Spark: busca, tamanho de página, ordenação,
  * paginação, seleção, colunas visíveis, linhas filhas e filtros por coluna.
  */
 export function DataTable<T>({

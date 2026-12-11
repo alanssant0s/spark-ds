@@ -8,7 +8,7 @@ export type LabeledFieldProps = {
   className?: string;
 };
 
-/** Rótulo `form-label` do Paces (14px/600, 8px de respiro) sobre um controle sem rótulo próprio. */
+/** Rótulo `form-label` do Spark (14px/600, 8px de respiro) sobre um controle sem rótulo próprio. */
 export function LabeledField({ label, htmlFor, children, className }: LabeledFieldProps) {
   return (
     <div className={className}>

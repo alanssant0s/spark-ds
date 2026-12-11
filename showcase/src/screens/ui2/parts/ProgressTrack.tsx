@@ -9,7 +9,7 @@ export type ProgressTrackProps = {
   className?: string;
 };
 
-/** Trilha do Paces (`bg-default-100`, cantos de 4px). O `ProgressBar` do DS tem altura fixa e poucos tons. */
+/** Trilha do Spark (`bg-default-100`, cantos de 4px). O `ProgressBar` do DS tem altura fixa e poucos tons. */
 export function ProgressTrack({ height = "h-4", children, className }: ProgressTrackProps) {
   return (
     <div className={cn("flex w-full overflow-hidden rounded-ds-xs bg-ds-canvas-parchment", height, className)}>

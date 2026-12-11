@@ -11,7 +11,7 @@ export type TableFooterProps = TablePagerProps & {
   summary: string;
 };
 
-/** Rodapé de card com tabela: resumo à esquerda e paginação à direita (`card-footer` do Paces). */
+/** Rodapé de card com tabela: resumo à esquerda e paginação à direita (`card-footer` do Spark). */
 const NUMBER_PATTERN = /(\d+)/;
 
 export function TableFooter({ summary, embedded = false, ...pager }: TableFooterProps) {

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { cn } from "@ds/lib/cn";
 import { Icon } from "@/components/Icon";
 import type { CardSurface } from "../../../../data/ui/cards";
-import { CardTitle, PacesCard, PacesCardBody, PacesCardHeader } from "../PacesCard";
+import { CardTitle, SparkCard, SparkCardBody, SparkCardHeader } from "../SparkCard";
 
 export type CardTool = "collapse" | "refresh" | "close" | "code";
 
@@ -54,8 +54,8 @@ export function ActionToolsCard({ title, tools, surface = "default", dashed = fa
   };
 
   return (
-    <PacesCard surface={surface}>
-      <PacesCardHeader dashed={dashed || colored}>
+    <SparkCard surface={surface}>
+      <SparkCardHeader dashed={dashed || colored}>
         <CardTitle as="h4" className={cn(colored && "text-ds-on-primary")}>
           {title}
         </CardTitle>
@@ -80,13 +80,13 @@ export function ActionToolsCard({ title, tools, surface = "default", dashed = fa
             </button>
           ))}
         </div>
-      </PacesCardHeader>
-      {collapsed ? null : <PacesCardBody>{children}</PacesCardBody>}
+      </SparkCardHeader>
+      {collapsed ? null : <SparkCardBody>{children}</SparkCardBody>}
       {showCode && code ? (
         <pre className="overflow-x-auto border-t border-ds-hairline bg-ds-canvas-parchment p-4 font-mono text-ds-caption text-ds-ink">
           <code>{code}</code>
         </pre>
       ) : null}
-    </PacesCard>
+    </SparkCard>
   );
 }

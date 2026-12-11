@@ -10,7 +10,7 @@ export type AddressFieldsProps = {
   defaultPhoneCode: string;
 };
 
-/** `!` vence o padding e o raio fixos do `TextArea` do DS (raio 4px, 8px/12px no Paces). */
+/** `!` vence o padding e o raio fixos do `TextArea` do DS (raio 4px, 8px/12px no Spark). */
 const ADDRESS_AREA_CLASS = "mb-3 rounded-ds-xs! px-3! py-2! tracking-normal!";
 
 /** Bloco de endereço da fatura: nome, endereço e telefone com código do país (select e input colados, `input-group`). */

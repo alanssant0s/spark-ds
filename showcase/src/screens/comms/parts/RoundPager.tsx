@@ -13,7 +13,7 @@ export type RoundPagerProps = {
 const BASE =
   "inline-flex size-8.5 items-center justify-center rounded-ds-full text-ds-caption font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-primary-focus disabled:opacity-50";
 
-/** Paginação circular do blog/fórum do Paces. */
+/** Paginação circular do blog/fórum do Spark. */
 export function RoundPager({ page, totalPages, onPageChange, items, guillemets = false }: RoundPagerProps) {
   const entries: Array<number | "gap"> = items ?? Array.from({ length: totalPages }, (_, index) => index + 1);
   return (

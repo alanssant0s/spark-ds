@@ -42,7 +42,7 @@ export type InputFieldProps = Omit<TextFieldProps, "size" | "error" | "hint" | "
   trailing?: ReactNode;
 };
 
-/** `TextField` do DS com a medida e os estados visuais do Paces. */
+/** `TextField` do DS com a medida e os estados visuais do Spark. */
 export function InputField({
   fieldSize = "md",
   tone = "default",

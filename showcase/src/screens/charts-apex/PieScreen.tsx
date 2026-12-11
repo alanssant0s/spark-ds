@@ -9,7 +9,7 @@ const ITEMS: GridEntry[] = [
   { id: UPDATE.id, title: UPDATE.title, content: <DonutUpdateContent spec={UPDATE} /> },
 ];
 
-/** Paces: charts-apex-pie. */
+/** Spark: charts-apex-pie. */
 export default function PieScreen() {
   return <ChartGrid items={ITEMS} />;
 }

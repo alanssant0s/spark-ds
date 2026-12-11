@@ -12,7 +12,7 @@ import { UiCard } from "./parts/UiCard";
 
 const BODY_TEXT = "font-ds-text text-ds-body text-ds-ink";
 
-/** Texto compartilhado entre "Disabled Elements" e "Hover Elements" (idêntico no Paces). */
+/** Texto compartilhado entre "Disabled Elements" e "Hover Elements" (idêntico no Spark). */
 function WrapperExplanation() {
   return (
     <>

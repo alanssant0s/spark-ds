@@ -11,7 +11,7 @@ export type ChartPalette = {
   mutedText: string;
   hairline: string;
   fontFamily: string;
-  /** Fonte dos títulos/legendas (Google Sans no Paces). */
+  /** Fonte dos títulos/legendas (Google Sans no Spark). */
   secondaryFontFamily: string;
   /** Ordem padrão das séries: primary, success, secondary, info, warning, danger. */
   series: string[];

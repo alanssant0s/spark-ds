@@ -1,7 +1,7 @@
 import { affix, inThousandsKRaw, quarterLabel, quarterWithYear } from "./formatters";
 import { role, type ChartSpec } from "./types";
 
-/** Gráficos de `charts-apex-column` (Paces), na ordem do original. */
+/** Gráficos de `charts-apex-column` (Spark), na ordem do original. */
 export const columnCharts: ChartSpec[] = [
   {
     id: "basic-column",
